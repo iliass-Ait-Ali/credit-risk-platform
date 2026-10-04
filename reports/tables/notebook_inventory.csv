@@ -1,0 +1,5 @@
+notebook,size_MB,cells,code_cells,markdown_cells,code_lines,cells_with_stored_error,embedded_images,execution_counts,kernel,python
+01_EDA.ipynb,5.12,38,19,19,806,1,10,"[None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None]",.venv (3.13.0),3.13.0
+02_Preprocessing.ipynb,0.54,37,19,18,665,1,8,"[None, 57, 58, 59, 41, 60, 61, 62, 63, 64, 65, 66, 67, 50, 68, 69, 70, None, 72]",.venv (3.13.0),3.13.0
+03_Modeling.ipynb,0.57,41,22,19,898,2,6,"[None, 2, 3, 4, 5, 6, 7, 8, 9, 10, None, None, None, None, None, None, None, None, None, None, None, None]",.venv (3.13.0),3.13.0
+04_SHAP_Interpretability.ipynb,3.08,29,16,13,625,0,7,"[None, 2, 3, 4, 5, 6, 7, 8, None, 9, 10, 11, 12, 13, 14, 15]",Python 3,3.13.0

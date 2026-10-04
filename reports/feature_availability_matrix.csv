@@ -1,0 +1,109 @@
+feature_name,source_table,definition,aggregation,availability_time,potential_leakage,decision,reason
+FLAG_DAYS_EMPLOYED_ANOMALY,application_train,1 when DAYS_EMPLOYED carries the not-employed sentinel 365243,row-level indicator,pre-application,NONE,KEEP,the sentinel itself is informative (18.01% of applications); it is surfaced as an explicit flag instead of being imputed away as V0 did
+EMPLOYED_YEARS,application_train,"years of employment, NULL when the not-employed sentinel is set",row-level derivation,pre-application,NONE,KEEP,nullif removes the sentinel so it can never be averaged as 1000 years
+AGE_YEARS,application_train,applicant age in years at application,row-level derivation,pre-application,NONE,KEEP,DAYS_BIRTH is bounded at -7489: always strictly before the application
+EMPLOYED_LIFE_RATIO,application_train,share of life spent in the current employment,row-level ratio,pre-application,NONE,KEEP,sentinel-aware numerator; nullif guards a zero birth offset
+CREDIT_INCOME_RATIO,application_train,requested credit as a multiple of annual income,row-level ratio,pre-application,NONE,KEEP,both terms are stated on the application form itself
+ANNUITY_INCOME_RATIO,application_train,repayment burden: annuity as a share of annual income,row-level ratio,pre-application,NONE,KEEP,the classic affordability measure; both terms are on the form
+CREDIT_TERM,application_train,"annuity over credit, i.e. the implied repayment rate per period",row-level ratio,pre-application,NONE,KEEP,V0 called the inverse of this CREDIT_DURATION and its src/ module disagreed with its notebook; here the formula is fixed and tested
+CREDIT_GOODS_RATIO,application_train,credit granted relative to the price of the financed goods,row-level ratio,pre-application,NONE,KEEP,278 applications have a null or zero goods price; nullif keeps those NULL
+DOWN_PAYMENT_RATIO,application_train,implied down payment as a share of the goods price,row-level ratio,pre-application,NONE,KEEP,skin in the game; negative values mean credit exceeds the goods price
+INCOME_PER_PERSON,application_train,household income per family member,row-level ratio,pre-application,NONE,KEEP,2 applications report zero or null family members; nullif guards them
+CREDIT_PER_PERSON,application_train,requested credit per family member,row-level ratio,pre-application,NONE,KEEP,normalises the request by household size
+CHILDREN_RATIO,application_train,children as a share of the household,row-level ratio,pre-application,NONE,KEEP,dependency proxy stated on the application form
+EXT_SOURCE_MEAN,application_train,mean of the available external risk scores,row-level reduction,pre-application,LOW,KEEP,"the three external scores are undocumented third-party values whose construction cannot be audited (KNOWN_LIMITATIONS §2); they are the strongest predictors in the dataset and are kept, but the opacity is recorded rather than ignored. Nulls are filtered, not zero-filled: EXT_SOURCE_1 is missing on 56.4% of applications"
+EXT_SOURCE_MIN,application_train,weakest available external risk score,row-level reduction,pre-application,LOW,KEEP,same opacity caveat as EXT_SOURCE_MEAN; the worst score carries signal
+EXT_SOURCE_MAX,application_train,strongest available external risk score,row-level reduction,pre-application,LOW,KEEP,same opacity caveat as EXT_SOURCE_MEAN
+EXT_SOURCE_COUNT,application_train,how many of the three external scores are present,row-level count,pre-application,NONE,KEEP,missingness of an external score is itself informative and must be modelled explicitly rather than hidden by imputation
+DOCUMENT_COUNT,application_train,number of supporting documents provided (FLAG_DOCUMENT_2..21),row-level sum,pre-application,NONE,KEEP,documents are submitted with the application
+CONTACT_COUNT,application_train,number of contact channels the applicant provided,row-level sum,pre-application,NONE,KEEP,contactability proxy recorded on the application form
+REGION_MISMATCH_COUNT,application_train,how many registered/living/working locations disagree,row-level sum,pre-application,NONE,KEEP,address-stability proxy derived from the form's own flags
+YEARS_LAST_PHONE_CHANGE,application_train,years since the applicant last changed phone number,row-level derivation,pre-application,NONE,KEEP,DAYS_LAST_PHONE_CHANGE max is 0: never after the application
+BUREAU_COUNT,bureau,number of credits reported to the credit bureau,count,pre-application,NONE,KEEP,bureau records predate the application (DAYS_CREDIT <= 0)
+BUREAU_ACTIVE_COUNT,bureau,bureau credits currently open,conditional count,pre-application,NONE,KEEP,status as reported before the application
+BUREAU_CLOSED_COUNT,bureau,bureau credits already repaid and closed,conditional count,pre-application,NONE,KEEP,status as reported before the application
+BUREAU_ACTIVE_RATIO,bureau,share of bureau credits still open,ratio,pre-application,NONE,KEEP,derived from pre-application statuses
+BUREAU_BAD_DEBT_COUNT,bureau,bureau credits flagged as bad debt,conditional count,pre-application,NONE,KEEP,rare (21 rows dataset-wide) but a direct default signal
+BUREAU_SOLD_COUNT,bureau,bureau credits sold to a third party,conditional count,pre-application,NONE,KEEP,sale of a debt is a distress signal known before application
+BUREAU_CREDIT_TYPE_NUNIQUE,bureau,variety of bureau credit products held,distinct count,pre-application,NONE,KEEP,product mix known at application
+BUREAU_AMT_CREDIT_SUM_TOTAL,bureau,total historical credit granted by other institutions,sum,pre-application,NONE,KEEP,amounts as reported before the application
+BUREAU_AMT_CREDIT_SUM_MAX,bureau,largest single bureau credit,max,pre-application,NONE,KEEP,amounts as reported before the application
+BUREAU_AMT_DEBT_TOTAL,bureau,total outstanding debt at other institutions,sum,pre-application,NONE,KEEP,outstanding balances as last reported before the application
+BUREAU_DEBT_CREDIT_RATIO,bureau,outstanding debt as a share of credit granted,ratio,pre-application,NONE,KEEP,nullif guards the zero-credit case rather than emitting inf
+BUREAU_AMT_OVERDUE_TOTAL,bureau,total amount currently overdue at other institutions,sum,pre-application,NONE,KEEP,overdue amounts reported before the application
+BUREAU_AMT_OVERDUE_MAX,bureau,worst overdue amount ever recorded on any bureau credit,max,pre-application,NONE,KEEP,"historical maximum, recorded before the application"
+BUREAU_DAY_OVERDUE_MAX,bureau,worst days-past-due currently open on a bureau credit,max,pre-application,NONE,KEEP,delinquency state as reported before the application
+BUREAU_OVERDUE_ACCOUNT_COUNT,bureau,bureau credits currently in arrears,conditional count,pre-application,NONE,KEEP,delinquency state as reported before the application
+BUREAU_DAYS_CREDIT_MAX,bureau,"recency of the most recent bureau credit (days, negative)",max,pre-application,NONE,KEEP,DAYS_CREDIT is bounded at 0 in the data; no future values
+BUREAU_DAYS_CREDIT_MIN,bureau,"age of the oldest bureau credit (days, negative)",min,pre-application,NONE,KEEP,length of credit history known at application
+BUREAU_RECENT_12M_COUNT,bureau,bureau credits opened in the 12 months before application,windowed count,pre-application,NONE,KEEP,credit-seeking intensity; window ends at the application date
+BUREAU_RECENT_24M_COUNT,bureau,bureau credits opened in the 24 months before application,windowed count,pre-application,NONE,KEEP,credit-seeking intensity; window ends at the application date
+BUREAU_DURATION_MEAN,bureau,mean agreed duration of bureau credits (days),mean of difference,contractual,LOW,KEEP,"DAYS_CREDIT_ENDDATE can point past the application (max +31,199) because it is the agreed end of the contract, which is known when the contract is signed - a scheduled date, not an observed outcome"
+BUREAU_PROLONG_SUM,bureau,total number of times bureau credits were prolonged,sum,pre-application,NONE,KEEP,prolongation is a distress signal recorded before application
+BUREAU_ANNUITY_SUM,bureau,total annuity committed to other institutions,sum,pre-application,NONE,KEEP,existing repayment burden at application time
+BUREAU_DAYS_CREDIT_UPDATE_MAX,bureau,recency of the last bureau refresh for this applicant,max,post-application,LEAKAGE,DROP,"measured: DAYS_CREDIT_UPDATE reaches +372, i.e. 17 bureau rows (17 applicants) were refreshed AFTER the application date. The value would not have existed at scoring time, so the feature is declared and dropped rather than silently used"
+BB_MONTHS_COUNT,bureau_balance + bureau,observed bureau-months across all the applicant's credits,count,pre-application,LOW,KEEP,"MONTHS_BALANCE spans -96..0; month 0 is the application month (610,965 of 27.3M rows) and is the bureau's own reporting month, known when the bureau file is pulled"
+BB_DPD_MONTHS,bureau_balance + bureau,bureau-months in any days-past-due bucket (status 1-5),conditional count,pre-application,LOW,KEEP,"shares the MONTHS_BALANCE=0 caveat: month 0 is the bureau's own reporting month for the application (610,965 of 27.3M rows), known when the file is pulled, so it is kept rather than trimmed - delinquency history reported before the application"
+BB_DPD_RATIO,bureau_balance + bureau,share of observed bureau-months spent delinquent,ratio,pre-application,LOW,KEEP,"shares the MONTHS_BALANCE=0 caveat: month 0 is the bureau's own reporting month for the application (610,965 of 27.3M rows), known when the file is pulled, so it is kept rather than trimmed - normalises delinquency by how much history the applicant has"
+BB_WORST_STATUS,bureau_balance + bureau,"worst DPD bucket ever reported (0=none, 5=write-off)",max,pre-application,LOW,KEEP,"shares the MONTHS_BALANCE=0 caveat: month 0 is the bureau's own reporting month for the application (610,965 of 27.3M rows), known when the file is pulled, so it is kept rather than trimmed - 'C' (closed) and 'X' (unknown) map to 0, not to a DPD level"
+BB_STATUS_5_MONTHS,bureau_balance + bureau,bureau-months in the worst bucket (120+ DPD / written off),conditional count,pre-application,LOW,KEEP,"shares the MONTHS_BALANCE=0 caveat: month 0 is the bureau's own reporting month for the application (610,965 of 27.3M rows), known when the file is pulled, so it is kept rather than trimmed - strongest delinquency signal available in the bureau file"
+BB_CLOSED_RATIO,bureau_balance + bureau,share of bureau-months where the credit was already closed,ratio,pre-application,NONE,KEEP,proxy for how much of the history is settled
+BB_UNKNOWN_RATIO,bureau_balance + bureau,share of bureau-months with unknown status,ratio,pre-application,NONE,KEEP,data-quality signal: 21% of all bureau-months are 'X'
+BB_RECENT_12M_DPD_MONTHS,bureau_balance + bureau,delinquent bureau-months in the year before application,windowed conditional count,pre-application,LOW,KEEP,"shares the MONTHS_BALANCE=0 caveat: month 0 is the bureau's own reporting month for the application (610,965 of 27.3M rows), known when the file is pulled, so it is kept rather than trimmed - recent delinquency weighs more than old delinquency"
+PREV_COUNT,previous_application,number of previous applications to this lender,count,pre-application,NONE,KEEP,DAYS_DECISION is strictly negative (max -1)
+PREV_APPROVED_COUNT,previous_application,previous applications that were approved,conditional count,pre-application,NONE,KEEP,decision taken before the current application
+PREV_REFUSED_COUNT,previous_application,previous applications the lender refused,conditional count,pre-application,NONE,KEEP,"the lender's own prior risk judgement, known at application"
+PREV_CANCELED_COUNT,previous_application,previous applications cancelled,conditional count,pre-application,NONE,KEEP,decision taken before the current application
+PREV_UNUSED_COUNT,previous_application,approved offers the client never drew down,conditional count,pre-application,NONE,KEEP,decision taken before the current application
+PREV_APPROVAL_RATE,previous_application,share of previous applications approved,ratio,pre-application,NONE,KEEP,"denominator is the group size, always positive"
+PREV_REFUSAL_RATE,previous_application,share of previous applications refused,ratio,pre-application,NONE,KEEP,"denominator is the group size, always positive"
+PREV_AMT_APPLICATION_MEAN,previous_application,mean amount requested in previous applications,mean,pre-application,NONE,KEEP,historical request sizes
+PREV_AMT_APPLICATION_MAX,previous_application,largest amount ever requested,max,pre-application,NONE,KEEP,historical request sizes
+PREV_AMT_CREDIT_SUM,previous_application,total credit previously granted by this lender,sum,pre-application,NONE,KEEP,historical granted amounts
+PREV_CREDIT_APPLICATION_RATIO,previous_application,how much of what the client asked for was actually granted,ratio,pre-application,NONE,KEEP,lender's historical willingness to lend to this client
+PREV_AMT_ANNUITY_MEAN,previous_application,mean annuity of previous contracts,mean,pre-application,NONE,KEEP,historical repayment burden
+PREV_RATE_DOWN_PAYMENT_MEAN,previous_application,mean down-payment rate on previous contracts,mean,pre-application,NONE,KEEP,skin-in-the-game proxy from prior contracts
+PREV_CNT_PAYMENT_MEAN,previous_application,mean agreed term of previous contracts (instalments),mean,pre-application,NONE,KEEP,term agreed at the time of each previous contract
+PREV_DAYS_DECISION_MAX,previous_application,"recency of the most recent previous decision (days, negative)",max,pre-application,NONE,KEEP,DAYS_DECISION max is -1: strictly before the application
+PREV_RECENT_12M_COUNT,previous_application,applications to this lender in the year before,windowed count,pre-application,NONE,KEEP,recent credit-seeking intensity with this lender
+PREV_CONTRACT_TYPE_NUNIQUE,previous_application,variety of previous product types,distinct count,pre-application,NONE,KEEP,product mix known at application
+PREV_CHANNEL_NUNIQUE,previous_application,variety of acquisition channels used previously,distinct count,pre-application,NONE,KEEP,channel recorded at the time of each previous application
+INST_COUNT,installments_payments,number of instalment payment events on previous loans,count,pre-application,NONE,KEEP,DAYS_INSTALMENT and DAYS_ENTRY_PAYMENT are both <= -1
+INST_DPD_MEAN,installments_payments,mean days late per instalment (early payment counts as 0),mean of clipped difference,pre-application,NONE,KEEP,payment behaviour observed before the application; instalments with no payment date stay NULL rather than being averaged in as punctual
+INST_DPD_MAX,installments_payments,worst lateness ever observed on an instalment (days),max of clipped difference,pre-application,NONE,KEEP,payment behaviour observed before the application
+INST_EARLY_DAYS_MEAN,installments_payments,mean days paid ahead of the due date,mean of clipped difference,pre-application,NONE,KEEP,"paying early is a distinct, favourable behaviour"
+INST_LATE_COUNT,installments_payments,instalments paid after the due date,conditional count,pre-application,NONE,KEEP,payment behaviour observed before the application
+INST_LATE_RATIO,installments_payments,share of instalments paid late,ratio,pre-application,NONE,KEEP,normalises lateness by how many instalments were observed
+INST_LATE_30_COUNT,installments_payments,instalments more than 30 days late,conditional count,pre-application,NONE,KEEP,serious-delinquency counter
+INST_LATE_60_COUNT,installments_payments,instalments more than 60 days late,conditional count,pre-application,NONE,KEEP,serious-delinquency counter
+INST_PAYMENT_RATIO_MEAN,installments_payments,mean paid amount as a share of the amount due,mean of ratio,pre-application,NONE,KEEP,nullif guards zero-value instalments
+INST_PAYMENT_RATIO_MIN,installments_payments,worst single underpayment ratio,min of ratio,pre-application,NONE,KEEP,captures the single worst payment event
+INST_UNDERPAY_COUNT,installments_payments,instalments where less than the due amount was paid,conditional count,pre-application,NONE,KEEP,payment behaviour observed before the application
+INST_MISSING_PAYMENT_COUNT,installments_payments,"instalment rows with no recorded payment (2,905 dataset-wide)",conditional count,pre-application,NONE,KEEP,a missing payment record is itself informative; kept explicit
+INST_AMT_PAYMENT_SUM,installments_payments,total amount repaid on previous loans,sum,pre-application,NONE,KEEP,cumulative repayment volume before the application
+INST_RECENT_12M_LATE_COUNT,installments_payments,late instalments in the year before application,windowed conditional count,pre-application,NONE,KEEP,recent behaviour weighs more than old behaviour
+CC_MONTHS_COUNT,credit_card_balance,observed card-months,count,pre-application,NONE,KEEP,MONTHS_BALANCE spans -96..-1: strictly before the application
+CC_CARD_COUNT,credit_card_balance,number of distinct credit cards held,distinct count,pre-application,NONE,KEEP,contracts opened before the application
+CC_BALANCE_MEAN,credit_card_balance,mean revolving balance carried,mean,pre-application,NONE,KEEP,monthly balances observed before the application
+CC_BALANCE_MAX,credit_card_balance,highest revolving balance ever carried,max,pre-application,NONE,KEEP,monthly balances observed before the application
+CC_LIMIT_MEAN,credit_card_balance,mean granted card limit,mean,pre-application,NONE,KEEP,limits set before the application
+CC_UTILISATION_MEAN,credit_card_balance,mean balance-to-limit utilisation,mean of ratio,pre-application,NONE,KEEP,19.6% of card-months have a zero or missing limit; nullif makes those months NULL instead of infinite
+CC_UTILISATION_MAX,credit_card_balance,peak utilisation ever reached,max of ratio,pre-application,NONE,KEEP,maxed-out cards are a distress signal
+CC_DRAWINGS_ATM_SUM,credit_card_balance,total cash withdrawn at ATMs on the cards,sum,pre-application,NONE,KEEP,cash-advance behaviour is a known risk marker
+CC_DRAWINGS_TOTAL_SUM,credit_card_balance,total drawn on the cards,sum,pre-application,NONE,KEEP,spending volume before the application
+CC_MIN_PAYMENT_RATIO_MEAN,credit_card_balance,mean payment relative to the minimum required payment,mean of ratio,pre-application,NONE,KEEP,paying only the minimum is a distinct behaviour
+CC_SK_DPD_MAX,credit_card_balance,worst days-past-due on any card month,max,pre-application,NONE,KEEP,delinquency observed before the application
+CC_SK_DPD_DEF_MAX,credit_card_balance,worst DPD ignoring tolerance amounts,max,pre-application,NONE,KEEP,stricter delinquency measure than SK_DPD
+CC_DPD_MONTHS,credit_card_balance,card-months spent in arrears,conditional count,pre-application,NONE,KEEP,delinquency observed before the application
+CC_ACTIVE_MONTHS,credit_card_balance,card-months with an active contract,conditional count,pre-application,NONE,KEEP,contract status observed before the application
+CC_RECENT_12M_UTILISATION_MEAN,credit_card_balance,mean utilisation in the year before application,windowed mean of ratio,pre-application,NONE,KEEP,recent utilisation weighs more than old utilisation
+POS_MONTHS_COUNT,POS_CASH_balance,observed POS/cash contract-months,count,pre-application,NONE,KEEP,MONTHS_BALANCE spans -96..-1: strictly before the application
+POS_CONTRACT_COUNT,POS_CASH_balance,number of distinct POS/cash contracts,distinct count,pre-application,NONE,KEEP,contracts opened before the application
+POS_SK_DPD_MAX,POS_CASH_balance,worst days-past-due on any POS/cash month,max,pre-application,NONE,KEEP,delinquency observed before the application
+POS_SK_DPD_DEF_MAX,POS_CASH_balance,worst DPD ignoring tolerance amounts,max,pre-application,NONE,KEEP,stricter delinquency measure than SK_DPD
+POS_DPD_MONTHS,POS_CASH_balance,POS/cash months spent in arrears,conditional count,pre-application,NONE,KEEP,delinquency observed before the application
+POS_DPD_RATIO,POS_CASH_balance,share of POS/cash months spent in arrears,ratio,pre-application,NONE,KEEP,normalises delinquency by observed history length
+POS_COMPLETED_MONTHS,POS_CASH_balance,contract-months marked completed,conditional count,pre-application,NONE,KEEP,successful completion is a favourable signal
+POS_ACTIVE_MONTHS,POS_CASH_balance,contract-months with an active contract,conditional count,pre-application,NONE,KEEP,contract status observed before the application
+POS_INSTALMENT_FUTURE_MIN,POS_CASH_balance,fewest instalments remaining on any observed month,min,pre-application,NONE,KEEP,contractual remaining term as observed before application
+POS_RECENT_12M_DPD_MONTHS,POS_CASH_balance,arrears months in the year before application,windowed conditional count,pre-application,NONE,KEEP,recent delinquency weighs more than old delinquency

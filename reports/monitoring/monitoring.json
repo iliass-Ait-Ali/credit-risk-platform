@@ -1,0 +1,357 @@
+{
+  "generated_at": "2026-08-19T19:13:31+00:00",
+  "runtime_seconds": 23.5,
+  "model": "lightgbm",
+  "reference": "train split",
+  "current": "test split (genuine held-out data)",
+  "held_out_evaluation": {
+    "feature_drift": [
+      {
+        "feature": "CC_UTILISATION_MEAN",
+        "psi": 0.0006723026731322156,
+        "verdict": "STABLE",
+        "reference_mean": 0.3256782288756376,
+        "current_mean": 0.33019630959535823,
+        "reference_null_share": 0.7198199370058256,
+        "current_null_share": 0.7203963057711485
+      },
+      {
+        "feature": "BUREAU_COUNT",
+        "psi": 0.00038423149540461643,
+        "verdict": "STABLE",
+        "reference_mean": 5.553289309608232,
+        "current_mean": 5.589603734334568,
+        "reference_null_share": 0.14313986007488688,
+        "current_null_share": 0.1454277414039804
+      },
+      {
+        "feature": "AMT_INCOME_TOTAL",
+        "psi": 0.0003837810042960279,
+        "verdict": "STABLE",
+        "reference_mean": 168899.3985251419,
+        "current_mean": 167891.68021733945,
+        "reference_null_share": 0.0,
+        "current_null_share": 0.0
+      },
+      {
+        "feature": "EXT_SOURCE_1",
+        "psi": 0.0003793270031502482,
+        "verdict": "STABLE",
+        "reference_mean": 0.5026454273061185,
+        "current_mean": 0.5006559094644778,
+        "reference_null_share": 0.563500543533806,
+        "current_null_share": 0.5645839656592812
+      },
+      {
+        "feature": "AMT_ANNUITY",
+        "psi": 0.0003508725833677096,
+        "verdict": "STABLE",
+        "reference_mean": 27123.211024390243,
+        "current_mean": 27041.107538538257,
+        "reference_null_share": 3.7164704679965434e-05,
+        "current_null_share": 6.50392403416728e-05
+      },
+      {
+        "feature": "EMPLOYED_YEARS",
+        "psi": 0.0002820599476988905,
+        "verdict": "STABLE",
+        "reference_mean": 6.530578460033392,
+        "current_mean": 6.503453992835749,
+        "reference_null_share": 0.1796681191872079,
+        "current_null_share": 0.18215323245024498
+      },
+      {
+        "feature": "AGE_YEARS",
+        "psi": 0.0002482408888372056,
+        "verdict": "STABLE",
+        "reference_mean": 43.89675402108401,
+        "current_mean": 43.914831389293674,
+        "reference_null_share": 0.0,
+        "current_null_share": 0.0
+      },
+      {
+        "feature": "EXT_SOURCE_2",
+        "psi": 0.00022104552742075015,
+        "verdict": "STABLE",
+        "reference_mean": 0.5143900799614286,
+        "current_mean": 0.5135282398894542,
+        "reference_null_share": 0.002178780811862974,
+        "current_null_share": 0.001972856957030742
+      },
+      {
+        "feature": "AMT_CREDIT",
+        "psi": 0.00022005312906394795,
+        "verdict": "STABLE",
+        "reference_mean": 599671.2413057819,
+        "current_mean": 595615.3910267528,
+        "reference_null_share": 0.0,
+        "current_null_share": 0.0
+      },
+      {
+        "feature": "EXT_SOURCE_3",
+        "psi": 0.00021746366211525738,
+        "verdict": "STABLE",
+        "reference_mean": 0.5109849722601777,
+        "current_mean": 0.5106075443004143,
+        "reference_null_share": 0.19809716712038578,
+        "current_null_share": 0.20125308936391623
+      },
+      {
+        "feature": "CREDIT_INCOME_RATIO",
+        "psi": 0.00016759393228950504,
+        "verdict": "STABLE",
+        "reference_mean": 3.961382013503757,
+        "current_mean": 3.9484929496395305,
+        "reference_null_share": 0.0,
+        "current_null_share": 0.0
+      },
+      {
+        "feature": "ANNUITY_INCOME_RATIO",
+        "psi": 0.00014670238823108117,
+        "verdict": "STABLE",
+        "reference_mean": 0.18097576065307383,
+        "current_mean": 0.18094322537330215,
+        "reference_null_share": 3.7164704679965434e-05,
+        "current_null_share": 6.50392403416728e-05
+      },
+      {
+        "feature": "EXT_SOURCE_MEAN",
+        "psi": 0.00013203494223337162,
+        "verdict": "STABLE",
+        "reference_mean": 0.5093504000356948,
+        "current_mean": 0.5085475382924944,
+        "reference_null_share": 0.0005435338059444945,
+        "current_null_share": 0.0005636734162944977
+      },
+      {
+        "feature": "INST_LATE_RATIO",
+        "psi": 0.00011943401300010842,
+        "verdict": "STABLE",
+        "reference_mean": 0.07596834393353986,
+        "current_mean": 0.0750452651427628,
+        "reference_null_share": 0.0515056350983471,
+        "current_null_share": 0.0515977973377271
+      }
+    ],
+    "categorical_drift": [
+      {
+        "feature": "OCCUPATION_TYPE",
+        "psi": 0.0003307891513505998,
+        "verdict": "STABLE",
+        "reference_levels": 18,
+        "current_levels": 18,
+        "unseen_levels": []
+      },
+      {
+        "feature": "NAME_INCOME_TYPE",
+        "psi": 0.00020790484350793366,
+        "verdict": "STABLE",
+        "reference_levels": 8,
+        "current_levels": 8,
+        "unseen_levels": []
+      },
+      {
+        "feature": "NAME_FAMILY_STATUS",
+        "psi": 0.00014907772429042173,
+        "verdict": "STABLE",
+        "reference_levels": 6,
+        "current_levels": 5,
+        "unseen_levels": []
+      },
+      {
+        "feature": "NAME_CONTRACT_TYPE",
+        "psi": 0.00011869078277936962,
+        "verdict": "STABLE",
+        "reference_levels": 2,
+        "current_levels": 2,
+        "unseen_levels": []
+      },
+      {
+        "feature": "NAME_EDUCATION_TYPE",
+        "psi": 7.169993036154322e-05,
+        "verdict": "STABLE",
+        "reference_levels": 5,
+        "current_levels": 5,
+        "unseen_levels": []
+      },
+      {
+        "feature": "CODE_GENDER",
+        "psi": 1.2642582903504762e-05,
+        "verdict": "STABLE",
+        "reference_levels": 3,
+        "current_levels": 3,
+        "unseen_levels": []
+      }
+    ],
+    "score_drift": {
+      "psi": 0.00034562176586138235,
+      "verdict": "STABLE",
+      "reference_mean": 0.08075235146589467,
+      "current_mean": 0.08037508929414013,
+      "mean_shift": -0.00037726217175454435,
+      "reference_p95": 0.2748840698977078,
+      "current_p95": 0.269460670268989
+    },
+    "data_quality": {
+      "rows": 46126,
+      "missing_columns": [],
+      "unexpected_columns": [],
+      "schema_intact": true,
+      "largest_missingness_changes": [
+        {
+          "feature": "BB_MONTHS_COUNT",
+          "null_share_delta": -0.0045604771163307856
+        },
+        {
+          "feature": "BB_DPD_MONTHS",
+          "null_share_delta": -0.0045604771163307856
+        },
+        {
+          "feature": "BB_DPD_RATIO",
+          "null_share_delta": -0.0045604771163307856
+        },
+        {
+          "feature": "BB_WORST_STATUS",
+          "null_share_delta": -0.0045604771163307856
+        },
+        {
+          "feature": "BB_STATUS_5_MONTHS",
+          "null_share_delta": -0.0045604771163307856
+        },
+        {
+          "feature": "BB_CLOSED_RATIO",
+          "null_share_delta": -0.0045604771163307856
+        },
+        {
+          "feature": "BB_UNKNOWN_RATIO",
+          "null_share_delta": -0.0045604771163307856
+        },
+        {
+          "feature": "BB_RECENT_12M_DPD_MONTHS",
+          "null_share_delta": -0.0045604771163307856
+        },
+        {
+          "feature": "BUREAU_ANNUITY_SUM",
+          "null_share_delta": -0.00440345692392119
+        },
+        {
+          "feature": "EXT_SOURCE_3",
+          "null_share_delta": 0.0031559222435304513
+        }
+      ]
+    },
+    "performance": {
+      "dataset": "test",
+      "n": 46126,
+      "n_events": 3723,
+      "event_rate": 0.08071369726401596,
+      "threshold": 0.5,
+      "roc_auc": 0.7854388606353517,
+      "pr_auc": 0.2769783314678154,
+      "brier": 0.06599733132877188,
+      "log_loss": 0.23760906405661902,
+      "ks": 0.43808674664582925,
+      "gini": 0.5708777212707035,
+      "accuracy": 0.9198933356458396,
+      "balanced_accuracy": 0.5205440970141019,
+      "precision": 0.5463576158940397,
+      "recall": 0.0443190975020145,
+      "specificity": 0.9967690965261892,
+      "f1": 0.08198757763975155,
+      "tn": 42266,
+      "fp": 137,
+      "fn": 3558,
+      "tp": 165,
+      "mean_predicted_score": 0.08037508929414013,
+      "calibration_bias": -0.0003386079698758371,
+      "top_decile_event_rate": 0.2952525471493605,
+      "top_decile_lift": 3.6580228283135647,
+      "extras": {}
+    }
+  },
+  "drift_simulations": [
+    {
+      "name": "income_shock",
+      "description": "all declared incomes fall 30% (recession-like)",
+      "expectation": "income PSI major; derived ratios and score distribution shift",
+      "max_feature_psi": 0.8127263535935585,
+      "max_categorical_psi": 0.0003307891513505998,
+      "worst_categorical": "OCCUPATION_TYPE",
+      "worst_feature": "AMT_INCOME_TOTAL",
+      "worst_feature_verdict": "MAJOR",
+      "score_psi": 0.00044812295474481247,
+      "score_verdict": "STABLE",
+      "score_mean_shift": -0.00029220592226877895,
+      "max_missingness_delta": 0.0045604771163307856,
+      "detected": true,
+      "label": "DRIFT SIMULATION - synthetic perturbation, not observed production drift"
+    },
+    {
+      "name": "credit_inflation",
+      "description": "requested credit amounts rise 40%",
+      "expectation": "credit PSI major; affordability ratios worsen; scores rise",
+      "max_feature_psi": 0.4149387779657183,
+      "max_categorical_psi": 0.0003307891513505998,
+      "worst_categorical": "OCCUPATION_TYPE",
+      "worst_feature": "AMT_CREDIT",
+      "worst_feature_verdict": "MAJOR",
+      "score_psi": 0.000687000962067719,
+      "score_verdict": "STABLE",
+      "score_mean_shift": 0.0005038803397939412,
+      "max_missingness_delta": 0.0045604771163307856,
+      "detected": true,
+      "label": "DRIFT SIMULATION - synthetic perturbation, not observed production drift"
+    },
+    {
+      "name": "missingness_surge",
+      "description": "an upstream feed fails: 35% of external scores go missing",
+      "expectation": "missingness delta detected without any distribution shift in the values",
+      "max_feature_psi": 0.0006723026731322156,
+      "max_categorical_psi": 0.0003307891513505998,
+      "worst_categorical": "OCCUPATION_TYPE",
+      "worst_feature": "CC_UTILISATION_MEAN",
+      "worst_feature_verdict": "STABLE",
+      "score_psi": 0.0015820720745057721,
+      "score_verdict": "STABLE",
+      "score_mean_shift": -0.00025281714954746015,
+      "max_missingness_delta": 0.34818760690872846,
+      "detected": true,
+      "label": "DRIFT SIMULATION - synthetic perturbation, not observed production drift"
+    },
+    {
+      "name": "external_score_degradation",
+      "description": "the external bureau recalibrates and every score drops 0.15",
+      "expectation": "the strongest driver shifts; score drift should be the largest of all",
+      "max_feature_psi": 2.4743785311209874,
+      "max_categorical_psi": 0.0003307891513505998,
+      "worst_categorical": "OCCUPATION_TYPE",
+      "worst_feature": "EXT_SOURCE_2",
+      "worst_feature_verdict": "MAJOR",
+      "score_psi": 0.0027654151540092357,
+      "score_verdict": "STABLE",
+      "score_mean_shift": 0.0024087408920016318,
+      "max_missingness_delta": 0.0045604771163307856,
+      "detected": true,
+      "label": "DRIFT SIMULATION - synthetic perturbation, not observed production drift"
+    },
+    {
+      "name": "population_mix_change",
+      "description": "30% of applicants reclassified to the lowest education band",
+      "expectation": "categorical mix change; modest score drift",
+      "max_feature_psi": 0.0006723026731322156,
+      "max_categorical_psi": 1.0516216772302434,
+      "worst_categorical": "NAME_EDUCATION_TYPE",
+      "worst_feature": "CC_UTILISATION_MEAN",
+      "worst_feature_verdict": "STABLE",
+      "score_psi": 0.001214230463107053,
+      "score_verdict": "STABLE",
+      "score_mean_shift": 0.0006436148430404298,
+      "max_missingness_delta": 0.0045604771163307856,
+      "detected": true,
+      "label": "DRIFT SIMULATION - synthetic perturbation, not observed production drift"
+    }
+  ],
+  "all_perturbations_detected": true,
+  "label": "DRIFT SIMULATION - synthetic perturbation, not observed production drift",
+  "status": "PASS"
+}

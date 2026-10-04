@@ -1,0 +1,128 @@
+{
+  "E1": {
+    "n_numeric": 104,
+    "max_rel_median_shift_pct": 0.9174311926605505,
+    "n_cols_shift_gt_1pct": 0,
+    "cols_with_unseen_categories": 0
+  },
+  "E2": {
+    "original": {
+      "variant": "ORIGINAL: impute/encode before split",
+      "n_features": 153,
+      "fit_seconds": 6.92,
+      "val_auc": 0.7662678549612179,
+      "test_auc": 0.7711093656025646,
+      "test_pr_auc": 0.253060875354899,
+      "test_recall": 0.677765843179377,
+      "test_precision": 0.17969528691442405,
+      "test_brier": 0.18380532452928464,
+      "test_logloss": 0.5451394265753639,
+      "mean_pred": 0.3919762298714211,
+      "base_rate": 0.08073362672621241
+    },
+    "leakage_free": {
+      "variant": "LEAKAGE-FREE: impute/encode on train only",
+      "n_features": 153,
+      "fit_seconds": 7.16,
+      "val_auc": 0.7660541239596239,
+      "test_auc": 0.7703392563903922,
+      "test_pr_auc": 0.25221463668445,
+      "test_recall": 0.6766917293233082,
+      "test_precision": 0.1783691959229898,
+      "test_brier": 0.18395607978742073,
+      "test_logloss": 0.5454633017591077,
+      "mean_pred": 0.39228706224272986,
+      "base_rate": 0.08073362672621241
+    },
+    "delta_test_auc": -0.0007701092121723541
+  },
+  "E3": [
+    {
+      "variant": "A: class_weight=balanced (the shipped model)",
+      "test_auc": 0.7711093656025646,
+      "test_pr_auc": 0.253060875354899,
+      "brier": 0.18380532452928464,
+      "logloss": 0.5451394265753639,
+      "mean_pred": 0.3919762298714211,
+      "base_rate": 0.08073362672621241,
+      "calib_bias": 0.3112426031452087,
+      "recall_at_050": 0.677765843179377,
+      "precision_at_050": 0.17969528691442405,
+      "accuracy_at_050": 0.7241962408134065
+    },
+    {
+      "variant": "B: identical model, no class weighting",
+      "test_auc": 0.7704129571725122,
+      "test_pr_auc": 0.2559053306850217,
+      "brier": 0.06717889574813034,
+      "logloss": 0.24269494598545788,
+      "mean_pred": 0.08026488192376603,
+      "base_rate": 0.08073362672621241,
+      "calib_bias": -0.0004687448024463803,
+      "recall_at_050": 0.018796992481203006,
+      "precision_at_050": 0.5882352941176471,
+      "accuracy_at_050": 0.9197216380861535
+    },
+    {
+      "variant": "C: A + isotonic recalibration on validation",
+      "test_auc": 0.7708444879806929,
+      "test_pr_auc": 0.2444130445593382,
+      "brier": 0.06733539454981534,
+      "logloss": 0.24363250116923998,
+      "mean_pred": 0.08057599925788352,
+      "base_rate": 0.08073362672621241,
+      "calib_bias": -0.00015762746832889696,
+      "recall_at_050": 0.014500537056928034,
+      "precision_at_050": 0.5934065934065934,
+      "accuracy_at_050": 0.9196349209790361
+    },
+    {
+      "variant": "D: A + Platt/sigmoid recalibration on validation",
+      "test_auc": 0.7711093656025646,
+      "test_pr_auc": 0.253060875354899,
+      "brier": 0.06737917481790859,
+      "logloss": 0.2429939984872648,
+      "mean_pred": 0.0805016579023837,
+      "base_rate": 0.08073362672621241,
+      "calib_bias": -0.00023196882382871264,
+      "recall_at_050": 0.0,
+      "precision_at_050": 0.0,
+      "accuracy_at_050": 0.9192663732737876
+    }
+  ],
+  "E4": [
+    {
+      "variant": "class_weight=balanced, original train",
+      "n_train": 215257,
+      "fit_seconds": 7.3,
+      "test_auc": 0.7711093656025646,
+      "test_pr_auc": 0.253060875354899,
+      "brier": 0.18380532452928464,
+      "mean_pred": 0.3919762298714211,
+      "recall_at_050": 0.677765843179377,
+      "precision_at_050": 0.17969528691442405
+    },
+    {
+      "variant": "SMOTE-balanced train, no class weight",
+      "n_train": 395760,
+      "fit_seconds": 16.6,
+      "test_auc": 0.756520410405066,
+      "test_pr_auc": 0.23106322021696957,
+      "brier": 0.06847593798775943,
+      "mean_pred": 0.08897501938205356,
+      "recall_at_050": 0.020945220193340493,
+      "precision_at_050": 0.484472049689441
+    },
+    {
+      "variant": "SMOTE-balanced train + class weight",
+      "n_train": 395760,
+      "fit_seconds": 17.7,
+      "test_auc": 0.756520410405066,
+      "test_pr_auc": 0.23106322021696957,
+      "brier": 0.06847593798775943,
+      "mean_pred": 0.08897501938205356,
+      "recall_at_050": 0.020945220193340493,
+      "precision_at_050": 0.484472049689441
+    }
+  ]
+}

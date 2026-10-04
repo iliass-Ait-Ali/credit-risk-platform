@@ -1,0 +1,24 @@
+# Canonical experimental protocol (Phase 5).
+# Every training/evaluation run in the platform reads this file. Changing a
+# value here changes the science: record the reason in DECISIONS.md.
+
+random_seed: 42
+target: TARGET
+id_column: SK_ID_CURR
+primary_metric: roc_auc
+secondary_metrics:
+  - pr_auc
+  - brier
+  - log_loss
+  - ks
+
+# Stratified random split. The Home Credit release carries no absolute
+# application date, so an out-of-time split is NOT available; see
+# KNOWN_LIMITATIONS.md. These fractions match the frozen V0 split so that V0
+# and V2 numbers stay comparable.
+split:
+  train: 0.70
+  validation: 0.15
+  test: 0.15
+
+n_bootstrap: 1000

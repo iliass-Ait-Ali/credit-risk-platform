@@ -1,0 +1,2292 @@
+{
+  "generated_at": "2026-08-19T17:57:31+00:00",
+  "runtime_seconds": 1.5,
+  "tables": {
+    "application_features": {
+      "contract": "gold.application_features",
+      "notes": "the labelled modelling table produced by scripts/build_gold.py",
+      "counts": {
+        "PASS": 124,
+        "FAIL": 0,
+        "SKIP": 0
+      },
+      "results": [
+        {
+          "table": "gold.application_features",
+          "column": null,
+          "check": "row_count",
+          "status": "PASS",
+          "observed": 307511,
+          "expected": 307511,
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": null,
+          "check": "column_count",
+          "status": "PASS",
+          "observed": 235,
+          "expected": 235,
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "SK_ID_CURR",
+          "check": "primary_key_unique",
+          "status": "PASS",
+          "observed": 307511,
+          "expected": 307511,
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "BUREAU_DAYS_CREDIT_UPDATE_MAX",
+          "check": "forbidden_column_absent",
+          "status": "PASS",
+          "observed": "absent",
+          "expected": "absent",
+          "detail": "dropped on availability grounds or is the label itself"
+        },
+        {
+          "table": "gold.application_features",
+          "column": "CREDIT_INCOME_RATIO",
+          "check": "finite",
+          "status": "PASS",
+          "observed": 0,
+          "expected": 0,
+          "detail": "a ratio without a nullif guard shows up here"
+        },
+        {
+          "table": "gold.application_features",
+          "column": "ANNUITY_INCOME_RATIO",
+          "check": "finite",
+          "status": "PASS",
+          "observed": 0,
+          "expected": 0,
+          "detail": "a ratio without a nullif guard shows up here"
+        },
+        {
+          "table": "gold.application_features",
+          "column": "CREDIT_TERM",
+          "check": "finite",
+          "status": "PASS",
+          "observed": 0,
+          "expected": 0,
+          "detail": "a ratio without a nullif guard shows up here"
+        },
+        {
+          "table": "gold.application_features",
+          "column": "CREDIT_GOODS_RATIO",
+          "check": "finite",
+          "status": "PASS",
+          "observed": 0,
+          "expected": 0,
+          "detail": "a ratio without a nullif guard shows up here"
+        },
+        {
+          "table": "gold.application_features",
+          "column": "DOWN_PAYMENT_RATIO",
+          "check": "finite",
+          "status": "PASS",
+          "observed": 0,
+          "expected": 0,
+          "detail": "a ratio without a nullif guard shows up here"
+        },
+        {
+          "table": "gold.application_features",
+          "column": "INCOME_PER_PERSON",
+          "check": "finite",
+          "status": "PASS",
+          "observed": 0,
+          "expected": 0,
+          "detail": "a ratio without a nullif guard shows up here"
+        },
+        {
+          "table": "gold.application_features",
+          "column": "CREDIT_PER_PERSON",
+          "check": "finite",
+          "status": "PASS",
+          "observed": 0,
+          "expected": 0,
+          "detail": "a ratio without a nullif guard shows up here"
+        },
+        {
+          "table": "gold.application_features",
+          "column": "CHILDREN_RATIO",
+          "check": "finite",
+          "status": "PASS",
+          "observed": 0,
+          "expected": 0,
+          "detail": "a ratio without a nullif guard shows up here"
+        },
+        {
+          "table": "gold.application_features",
+          "column": "EMPLOYED_LIFE_RATIO",
+          "check": "finite",
+          "status": "PASS",
+          "observed": 0,
+          "expected": 0,
+          "detail": "a ratio without a nullif guard shows up here"
+        },
+        {
+          "table": "gold.application_features",
+          "column": "BUREAU_DEBT_CREDIT_RATIO",
+          "check": "finite",
+          "status": "PASS",
+          "observed": 0,
+          "expected": 0,
+          "detail": "a ratio without a nullif guard shows up here"
+        },
+        {
+          "table": "gold.application_features",
+          "column": "CC_UTILISATION_MEAN",
+          "check": "finite",
+          "status": "PASS",
+          "observed": 0,
+          "expected": 0,
+          "detail": "a ratio without a nullif guard shows up here"
+        },
+        {
+          "table": "gold.application_features",
+          "column": "CC_UTILISATION_MAX",
+          "check": "finite",
+          "status": "PASS",
+          "observed": 0,
+          "expected": 0,
+          "detail": "a ratio without a nullif guard shows up here"
+        },
+        {
+          "table": "gold.application_features",
+          "column": "INST_PAYMENT_RATIO_MEAN",
+          "check": "finite",
+          "status": "PASS",
+          "observed": 0,
+          "expected": 0,
+          "detail": "a ratio without a nullif guard shows up here"
+        },
+        {
+          "table": "gold.application_features",
+          "column": "SK_ID_CURR",
+          "check": "not_null",
+          "status": "PASS",
+          "observed": 0,
+          "expected": 0,
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "SK_ID_CURR",
+          "check": "unique",
+          "status": "PASS",
+          "observed": 307511,
+          "expected": 307511,
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "SK_ID_CURR",
+          "check": "minimum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": ">= 100000",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "TARGET",
+          "check": "not_null",
+          "status": "PASS",
+          "observed": 0,
+          "expected": 0,
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "TARGET",
+          "check": "minimum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": ">= 0",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "TARGET",
+          "check": "maximum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": "<= 1",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "CODE_GENDER",
+          "check": "not_null",
+          "status": "PASS",
+          "observed": 0,
+          "expected": 0,
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "CODE_GENDER",
+          "check": "allowed_values",
+          "status": "PASS",
+          "observed": null,
+          "expected": [
+            "M",
+            "F",
+            "XNA"
+          ],
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "NAME_CONTRACT_TYPE",
+          "check": "not_null",
+          "status": "PASS",
+          "observed": 0,
+          "expected": 0,
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "NAME_CONTRACT_TYPE",
+          "check": "allowed_values",
+          "status": "PASS",
+          "observed": null,
+          "expected": [
+            "Cash loans",
+            "Revolving loans"
+          ],
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "NAME_EDUCATION_TYPE",
+          "check": "not_null",
+          "status": "PASS",
+          "observed": 0,
+          "expected": 0,
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "NAME_EDUCATION_TYPE",
+          "check": "allowed_values",
+          "status": "PASS",
+          "observed": null,
+          "expected": [
+            "Secondary / secondary special",
+            "Higher education",
+            "Incomplete higher",
+            "Lower secondary",
+            "Academic degree"
+          ],
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "NAME_FAMILY_STATUS",
+          "check": "not_null",
+          "status": "PASS",
+          "observed": 0,
+          "expected": 0,
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "NAME_FAMILY_STATUS",
+          "check": "allowed_values",
+          "status": "PASS",
+          "observed": null,
+          "expected": [
+            "Married",
+            "Single / not married",
+            "Civil marriage",
+            "Separated",
+            "Widow",
+            "Unknown"
+          ],
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "AMT_INCOME_TOTAL",
+          "check": "not_null",
+          "status": "PASS",
+          "observed": 0,
+          "expected": 0,
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "AMT_INCOME_TOTAL",
+          "check": "minimum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": ">= 0",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "AMT_CREDIT",
+          "check": "not_null",
+          "status": "PASS",
+          "observed": 0,
+          "expected": 0,
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "AMT_CREDIT",
+          "check": "minimum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": ">= 0",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "AMT_ANNUITY",
+          "check": "max_null_share",
+          "status": "PASS",
+          "observed": 3.9e-05,
+          "expected": 0.001,
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "AMT_ANNUITY",
+          "check": "minimum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": ">= 0",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "AMT_GOODS_PRICE",
+          "check": "max_null_share",
+          "status": "PASS",
+          "observed": 0.000904,
+          "expected": 0.01,
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "AMT_GOODS_PRICE",
+          "check": "minimum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": ">= 0",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "DAYS_BIRTH",
+          "check": "not_null",
+          "status": "PASS",
+          "observed": 0,
+          "expected": 0,
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "DAYS_BIRTH",
+          "check": "maximum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": "<= 0",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "DAYS_REGISTRATION",
+          "check": "maximum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": "<= 0",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "DAYS_ID_PUBLISH",
+          "check": "maximum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": "<= 0",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "CNT_CHILDREN",
+          "check": "not_null",
+          "status": "PASS",
+          "observed": 0,
+          "expected": 0,
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "CNT_CHILDREN",
+          "check": "minimum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": ">= 0",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "CNT_FAM_MEMBERS",
+          "check": "minimum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": ">= 0",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "EXT_SOURCE_1",
+          "check": "minimum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": ">= 0",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "EXT_SOURCE_1",
+          "check": "maximum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": "<= 1",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "EXT_SOURCE_2",
+          "check": "minimum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": ">= 0",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "EXT_SOURCE_2",
+          "check": "maximum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": "<= 1",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "EXT_SOURCE_3",
+          "check": "minimum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": ">= 0",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "EXT_SOURCE_3",
+          "check": "maximum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": "<= 1",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "FLAG_DAYS_EMPLOYED_ANOMALY",
+          "check": "not_null",
+          "status": "PASS",
+          "observed": 0,
+          "expected": 0,
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "FLAG_DAYS_EMPLOYED_ANOMALY",
+          "check": "minimum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": ">= 0",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "FLAG_DAYS_EMPLOYED_ANOMALY",
+          "check": "maximum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": "<= 1",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "AGE_YEARS",
+          "check": "not_null",
+          "status": "PASS",
+          "observed": 0,
+          "expected": 0,
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "AGE_YEARS",
+          "check": "minimum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": ">= 18",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "AGE_YEARS",
+          "check": "maximum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": "<= 100",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "EMPLOYED_YEARS",
+          "check": "minimum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": ">= 0",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "EMPLOYED_YEARS",
+          "check": "maximum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": "<= 100",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "EXT_SOURCE_MEAN",
+          "check": "minimum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": ">= 0",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "EXT_SOURCE_MEAN",
+          "check": "maximum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": "<= 1",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "EXT_SOURCE_MIN",
+          "check": "minimum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": ">= 0",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "EXT_SOURCE_MIN",
+          "check": "maximum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": "<= 1",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "EXT_SOURCE_MAX",
+          "check": "minimum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": ">= 0",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "EXT_SOURCE_MAX",
+          "check": "maximum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": "<= 1",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "EXT_SOURCE_COUNT",
+          "check": "not_null",
+          "status": "PASS",
+          "observed": 0,
+          "expected": 0,
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "EXT_SOURCE_COUNT",
+          "check": "minimum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": ">= 0",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "EXT_SOURCE_COUNT",
+          "check": "maximum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": "<= 3",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "CREDIT_INCOME_RATIO",
+          "check": "max_null_share",
+          "status": "PASS",
+          "observed": 0.0,
+          "expected": 0.001,
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "CREDIT_INCOME_RATIO",
+          "check": "minimum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": ">= 0",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "ANNUITY_INCOME_RATIO",
+          "check": "minimum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": ">= 0",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "CREDIT_TERM",
+          "check": "minimum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": ">= 0",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "CREDIT_TERM",
+          "check": "maximum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": "<= 1",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "CHILDREN_RATIO",
+          "check": "minimum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": ">= 0",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "CHILDREN_RATIO",
+          "check": "maximum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": "<= 1",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "DOCUMENT_COUNT",
+          "check": "not_null",
+          "status": "PASS",
+          "observed": 0,
+          "expected": 0,
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "DOCUMENT_COUNT",
+          "check": "minimum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": ">= 0",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "DOCUMENT_COUNT",
+          "check": "maximum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": "<= 20",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "CONTACT_COUNT",
+          "check": "not_null",
+          "status": "PASS",
+          "observed": 0,
+          "expected": 0,
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "CONTACT_COUNT",
+          "check": "minimum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": ">= 0",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "CONTACT_COUNT",
+          "check": "maximum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": "<= 6",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "REGION_MISMATCH_COUNT",
+          "check": "not_null",
+          "status": "PASS",
+          "observed": 0,
+          "expected": 0,
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "REGION_MISMATCH_COUNT",
+          "check": "minimum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": ">= 0",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "REGION_MISMATCH_COUNT",
+          "check": "maximum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": "<= 6",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "BUREAU_COUNT",
+          "check": "minimum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": ">= 1",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "BUREAU_ACTIVE_RATIO",
+          "check": "minimum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": ">= 0",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "BUREAU_ACTIVE_RATIO",
+          "check": "maximum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": "<= 1",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "BUREAU_DAYS_CREDIT_MAX",
+          "check": "maximum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": "<= 0",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "BB_DPD_RATIO",
+          "check": "minimum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": ">= 0",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "BB_DPD_RATIO",
+          "check": "maximum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": "<= 1",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "BB_WORST_STATUS",
+          "check": "minimum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": ">= 0",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "BB_WORST_STATUS",
+          "check": "maximum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": "<= 5",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "PREV_COUNT",
+          "check": "minimum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": ">= 1",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "PREV_APPROVAL_RATE",
+          "check": "minimum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": ">= 0",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "PREV_APPROVAL_RATE",
+          "check": "maximum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": "<= 1",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "PREV_REFUSAL_RATE",
+          "check": "minimum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": ">= 0",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "PREV_REFUSAL_RATE",
+          "check": "maximum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": "<= 1",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "PREV_DAYS_DECISION_MAX",
+          "check": "maximum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": "<= -1",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "INST_COUNT",
+          "check": "minimum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": ">= 1",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "INST_LATE_RATIO",
+          "check": "minimum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": ">= 0",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "INST_LATE_RATIO",
+          "check": "maximum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": "<= 1",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "INST_DPD_MEAN",
+          "check": "minimum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": ">= 0",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "CC_UTILISATION_MEAN",
+          "check": "maximum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": "<= 50",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "POS_DPD_RATIO",
+          "check": "minimum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": ">= 0",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "POS_DPD_RATIO",
+          "check": "maximum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": "<= 1",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "HAS_BUREAU_HISTORY",
+          "check": "not_null",
+          "status": "PASS",
+          "observed": 0,
+          "expected": 0,
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "HAS_BUREAU_HISTORY",
+          "check": "minimum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": ">= 0",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "HAS_BUREAU_HISTORY",
+          "check": "maximum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": "<= 1",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "HAS_BUREAU_BALANCE_HISTORY",
+          "check": "not_null",
+          "status": "PASS",
+          "observed": 0,
+          "expected": 0,
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "HAS_BUREAU_BALANCE_HISTORY",
+          "check": "minimum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": ">= 0",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "HAS_BUREAU_BALANCE_HISTORY",
+          "check": "maximum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": "<= 1",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "HAS_PREVIOUS_APPLICATION_HISTORY",
+          "check": "not_null",
+          "status": "PASS",
+          "observed": 0,
+          "expected": 0,
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "HAS_PREVIOUS_APPLICATION_HISTORY",
+          "check": "minimum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": ">= 0",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "HAS_PREVIOUS_APPLICATION_HISTORY",
+          "check": "maximum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": "<= 1",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "HAS_INSTALLMENTS_PAYMENTS_HISTORY",
+          "check": "not_null",
+          "status": "PASS",
+          "observed": 0,
+          "expected": 0,
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "HAS_INSTALLMENTS_PAYMENTS_HISTORY",
+          "check": "minimum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": ">= 0",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "HAS_INSTALLMENTS_PAYMENTS_HISTORY",
+          "check": "maximum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": "<= 1",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "HAS_CREDIT_CARD_BALANCE_HISTORY",
+          "check": "not_null",
+          "status": "PASS",
+          "observed": 0,
+          "expected": 0,
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "HAS_CREDIT_CARD_BALANCE_HISTORY",
+          "check": "minimum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": ">= 0",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "HAS_CREDIT_CARD_BALANCE_HISTORY",
+          "check": "maximum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": "<= 1",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "HAS_POS_CASH_BALANCE_HISTORY",
+          "check": "not_null",
+          "status": "PASS",
+          "observed": 0,
+          "expected": 0,
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "HAS_POS_CASH_BALANCE_HISTORY",
+          "check": "minimum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": ">= 0",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_features",
+          "column": "HAS_POS_CASH_BALANCE_HISTORY",
+          "check": "maximum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": "<= 1",
+          "detail": ""
+        }
+      ],
+      "failures": [],
+      "status": "PASS"
+    },
+    "application_scoring": {
+      "contract": "gold.application_scoring",
+      "notes": "the unlabelled scoring table; must carry no TARGET at all",
+      "counts": {
+        "PASS": 122,
+        "FAIL": 0,
+        "SKIP": 0
+      },
+      "results": [
+        {
+          "table": "gold.application_scoring",
+          "column": null,
+          "check": "row_count",
+          "status": "PASS",
+          "observed": 48744,
+          "expected": 48744,
+          "detail": ""
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": null,
+          "check": "column_count",
+          "status": "PASS",
+          "observed": 234,
+          "expected": 234,
+          "detail": ""
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "SK_ID_CURR",
+          "check": "primary_key_unique",
+          "status": "PASS",
+          "observed": 48744,
+          "expected": 48744,
+          "detail": ""
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "TARGET",
+          "check": "forbidden_column_absent",
+          "status": "PASS",
+          "observed": "absent",
+          "expected": "absent",
+          "detail": "dropped on availability grounds or is the label itself"
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "BUREAU_DAYS_CREDIT_UPDATE_MAX",
+          "check": "forbidden_column_absent",
+          "status": "PASS",
+          "observed": "absent",
+          "expected": "absent",
+          "detail": "dropped on availability grounds or is the label itself"
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "CREDIT_INCOME_RATIO",
+          "check": "finite",
+          "status": "PASS",
+          "observed": 0,
+          "expected": 0,
+          "detail": "a ratio without a nullif guard shows up here"
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "ANNUITY_INCOME_RATIO",
+          "check": "finite",
+          "status": "PASS",
+          "observed": 0,
+          "expected": 0,
+          "detail": "a ratio without a nullif guard shows up here"
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "CREDIT_TERM",
+          "check": "finite",
+          "status": "PASS",
+          "observed": 0,
+          "expected": 0,
+          "detail": "a ratio without a nullif guard shows up here"
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "CREDIT_GOODS_RATIO",
+          "check": "finite",
+          "status": "PASS",
+          "observed": 0,
+          "expected": 0,
+          "detail": "a ratio without a nullif guard shows up here"
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "DOWN_PAYMENT_RATIO",
+          "check": "finite",
+          "status": "PASS",
+          "observed": 0,
+          "expected": 0,
+          "detail": "a ratio without a nullif guard shows up here"
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "INCOME_PER_PERSON",
+          "check": "finite",
+          "status": "PASS",
+          "observed": 0,
+          "expected": 0,
+          "detail": "a ratio without a nullif guard shows up here"
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "CREDIT_PER_PERSON",
+          "check": "finite",
+          "status": "PASS",
+          "observed": 0,
+          "expected": 0,
+          "detail": "a ratio without a nullif guard shows up here"
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "CHILDREN_RATIO",
+          "check": "finite",
+          "status": "PASS",
+          "observed": 0,
+          "expected": 0,
+          "detail": "a ratio without a nullif guard shows up here"
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "EMPLOYED_LIFE_RATIO",
+          "check": "finite",
+          "status": "PASS",
+          "observed": 0,
+          "expected": 0,
+          "detail": "a ratio without a nullif guard shows up here"
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "BUREAU_DEBT_CREDIT_RATIO",
+          "check": "finite",
+          "status": "PASS",
+          "observed": 0,
+          "expected": 0,
+          "detail": "a ratio without a nullif guard shows up here"
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "CC_UTILISATION_MEAN",
+          "check": "finite",
+          "status": "PASS",
+          "observed": 0,
+          "expected": 0,
+          "detail": "a ratio without a nullif guard shows up here"
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "CC_UTILISATION_MAX",
+          "check": "finite",
+          "status": "PASS",
+          "observed": 0,
+          "expected": 0,
+          "detail": "a ratio without a nullif guard shows up here"
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "INST_PAYMENT_RATIO_MEAN",
+          "check": "finite",
+          "status": "PASS",
+          "observed": 0,
+          "expected": 0,
+          "detail": "a ratio without a nullif guard shows up here"
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "SK_ID_CURR",
+          "check": "not_null",
+          "status": "PASS",
+          "observed": 0,
+          "expected": 0,
+          "detail": ""
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "SK_ID_CURR",
+          "check": "unique",
+          "status": "PASS",
+          "observed": 48744,
+          "expected": 48744,
+          "detail": ""
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "SK_ID_CURR",
+          "check": "minimum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": ">= 100000",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "CODE_GENDER",
+          "check": "not_null",
+          "status": "PASS",
+          "observed": 0,
+          "expected": 0,
+          "detail": ""
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "CODE_GENDER",
+          "check": "allowed_values",
+          "status": "PASS",
+          "observed": null,
+          "expected": [
+            "M",
+            "F",
+            "XNA"
+          ],
+          "detail": ""
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "NAME_CONTRACT_TYPE",
+          "check": "not_null",
+          "status": "PASS",
+          "observed": 0,
+          "expected": 0,
+          "detail": ""
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "NAME_CONTRACT_TYPE",
+          "check": "allowed_values",
+          "status": "PASS",
+          "observed": null,
+          "expected": [
+            "Cash loans",
+            "Revolving loans"
+          ],
+          "detail": ""
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "NAME_EDUCATION_TYPE",
+          "check": "not_null",
+          "status": "PASS",
+          "observed": 0,
+          "expected": 0,
+          "detail": ""
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "NAME_EDUCATION_TYPE",
+          "check": "allowed_values",
+          "status": "PASS",
+          "observed": null,
+          "expected": [
+            "Secondary / secondary special",
+            "Higher education",
+            "Incomplete higher",
+            "Lower secondary",
+            "Academic degree"
+          ],
+          "detail": ""
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "NAME_FAMILY_STATUS",
+          "check": "not_null",
+          "status": "PASS",
+          "observed": 0,
+          "expected": 0,
+          "detail": ""
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "NAME_FAMILY_STATUS",
+          "check": "allowed_values",
+          "status": "PASS",
+          "observed": null,
+          "expected": [
+            "Married",
+            "Single / not married",
+            "Civil marriage",
+            "Separated",
+            "Widow",
+            "Unknown"
+          ],
+          "detail": ""
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "AMT_INCOME_TOTAL",
+          "check": "not_null",
+          "status": "PASS",
+          "observed": 0,
+          "expected": 0,
+          "detail": ""
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "AMT_INCOME_TOTAL",
+          "check": "minimum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": ">= 0",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "AMT_CREDIT",
+          "check": "not_null",
+          "status": "PASS",
+          "observed": 0,
+          "expected": 0,
+          "detail": ""
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "AMT_CREDIT",
+          "check": "minimum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": ">= 0",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "AMT_ANNUITY",
+          "check": "max_null_share",
+          "status": "PASS",
+          "observed": 0.000492,
+          "expected": 0.001,
+          "detail": ""
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "AMT_ANNUITY",
+          "check": "minimum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": ">= 0",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "AMT_GOODS_PRICE",
+          "check": "max_null_share",
+          "status": "PASS",
+          "observed": 0.0,
+          "expected": 0.01,
+          "detail": ""
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "AMT_GOODS_PRICE",
+          "check": "minimum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": ">= 0",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "DAYS_BIRTH",
+          "check": "not_null",
+          "status": "PASS",
+          "observed": 0,
+          "expected": 0,
+          "detail": ""
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "DAYS_BIRTH",
+          "check": "maximum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": "<= 0",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "DAYS_REGISTRATION",
+          "check": "maximum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": "<= 0",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "DAYS_ID_PUBLISH",
+          "check": "maximum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": "<= 0",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "CNT_CHILDREN",
+          "check": "not_null",
+          "status": "PASS",
+          "observed": 0,
+          "expected": 0,
+          "detail": ""
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "CNT_CHILDREN",
+          "check": "minimum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": ">= 0",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "CNT_FAM_MEMBERS",
+          "check": "minimum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": ">= 0",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "EXT_SOURCE_1",
+          "check": "minimum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": ">= 0",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "EXT_SOURCE_1",
+          "check": "maximum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": "<= 1",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "EXT_SOURCE_2",
+          "check": "minimum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": ">= 0",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "EXT_SOURCE_2",
+          "check": "maximum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": "<= 1",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "EXT_SOURCE_3",
+          "check": "minimum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": ">= 0",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "EXT_SOURCE_3",
+          "check": "maximum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": "<= 1",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "FLAG_DAYS_EMPLOYED_ANOMALY",
+          "check": "not_null",
+          "status": "PASS",
+          "observed": 0,
+          "expected": 0,
+          "detail": ""
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "FLAG_DAYS_EMPLOYED_ANOMALY",
+          "check": "minimum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": ">= 0",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "FLAG_DAYS_EMPLOYED_ANOMALY",
+          "check": "maximum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": "<= 1",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "AGE_YEARS",
+          "check": "not_null",
+          "status": "PASS",
+          "observed": 0,
+          "expected": 0,
+          "detail": ""
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "AGE_YEARS",
+          "check": "minimum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": ">= 18",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "AGE_YEARS",
+          "check": "maximum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": "<= 100",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "EMPLOYED_YEARS",
+          "check": "minimum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": ">= 0",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "EMPLOYED_YEARS",
+          "check": "maximum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": "<= 100",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "EXT_SOURCE_MEAN",
+          "check": "minimum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": ">= 0",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "EXT_SOURCE_MEAN",
+          "check": "maximum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": "<= 1",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "EXT_SOURCE_MIN",
+          "check": "minimum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": ">= 0",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "EXT_SOURCE_MIN",
+          "check": "maximum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": "<= 1",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "EXT_SOURCE_MAX",
+          "check": "minimum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": ">= 0",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "EXT_SOURCE_MAX",
+          "check": "maximum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": "<= 1",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "EXT_SOURCE_COUNT",
+          "check": "not_null",
+          "status": "PASS",
+          "observed": 0,
+          "expected": 0,
+          "detail": ""
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "EXT_SOURCE_COUNT",
+          "check": "minimum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": ">= 0",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "EXT_SOURCE_COUNT",
+          "check": "maximum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": "<= 3",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "CREDIT_INCOME_RATIO",
+          "check": "max_null_share",
+          "status": "PASS",
+          "observed": 0.0,
+          "expected": 0.001,
+          "detail": ""
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "CREDIT_INCOME_RATIO",
+          "check": "minimum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": ">= 0",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "ANNUITY_INCOME_RATIO",
+          "check": "minimum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": ">= 0",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "CREDIT_TERM",
+          "check": "minimum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": ">= 0",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "CREDIT_TERM",
+          "check": "maximum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": "<= 1",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "CHILDREN_RATIO",
+          "check": "minimum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": ">= 0",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "CHILDREN_RATIO",
+          "check": "maximum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": "<= 1",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "DOCUMENT_COUNT",
+          "check": "not_null",
+          "status": "PASS",
+          "observed": 0,
+          "expected": 0,
+          "detail": ""
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "DOCUMENT_COUNT",
+          "check": "minimum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": ">= 0",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "DOCUMENT_COUNT",
+          "check": "maximum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": "<= 20",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "CONTACT_COUNT",
+          "check": "not_null",
+          "status": "PASS",
+          "observed": 0,
+          "expected": 0,
+          "detail": ""
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "CONTACT_COUNT",
+          "check": "minimum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": ">= 0",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "CONTACT_COUNT",
+          "check": "maximum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": "<= 6",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "REGION_MISMATCH_COUNT",
+          "check": "not_null",
+          "status": "PASS",
+          "observed": 0,
+          "expected": 0,
+          "detail": ""
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "REGION_MISMATCH_COUNT",
+          "check": "minimum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": ">= 0",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "REGION_MISMATCH_COUNT",
+          "check": "maximum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": "<= 6",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "BUREAU_COUNT",
+          "check": "minimum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": ">= 1",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "BUREAU_ACTIVE_RATIO",
+          "check": "minimum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": ">= 0",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "BUREAU_ACTIVE_RATIO",
+          "check": "maximum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": "<= 1",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "BUREAU_DAYS_CREDIT_MAX",
+          "check": "maximum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": "<= 0",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "BB_DPD_RATIO",
+          "check": "minimum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": ">= 0",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "BB_DPD_RATIO",
+          "check": "maximum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": "<= 1",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "BB_WORST_STATUS",
+          "check": "minimum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": ">= 0",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "BB_WORST_STATUS",
+          "check": "maximum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": "<= 5",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "PREV_COUNT",
+          "check": "minimum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": ">= 1",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "PREV_APPROVAL_RATE",
+          "check": "minimum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": ">= 0",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "PREV_APPROVAL_RATE",
+          "check": "maximum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": "<= 1",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "PREV_REFUSAL_RATE",
+          "check": "minimum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": ">= 0",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "PREV_REFUSAL_RATE",
+          "check": "maximum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": "<= 1",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "PREV_DAYS_DECISION_MAX",
+          "check": "maximum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": "<= -1",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "INST_COUNT",
+          "check": "minimum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": ">= 1",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "INST_LATE_RATIO",
+          "check": "minimum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": ">= 0",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "INST_LATE_RATIO",
+          "check": "maximum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": "<= 1",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "INST_DPD_MEAN",
+          "check": "minimum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": ">= 0",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "CC_UTILISATION_MEAN",
+          "check": "maximum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": "<= 50",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "POS_DPD_RATIO",
+          "check": "minimum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": ">= 0",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "POS_DPD_RATIO",
+          "check": "maximum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": "<= 1",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "HAS_BUREAU_HISTORY",
+          "check": "not_null",
+          "status": "PASS",
+          "observed": 0,
+          "expected": 0,
+          "detail": ""
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "HAS_BUREAU_HISTORY",
+          "check": "minimum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": ">= 0",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "HAS_BUREAU_HISTORY",
+          "check": "maximum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": "<= 1",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "HAS_BUREAU_BALANCE_HISTORY",
+          "check": "not_null",
+          "status": "PASS",
+          "observed": 0,
+          "expected": 0,
+          "detail": ""
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "HAS_BUREAU_BALANCE_HISTORY",
+          "check": "minimum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": ">= 0",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "HAS_BUREAU_BALANCE_HISTORY",
+          "check": "maximum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": "<= 1",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "HAS_PREVIOUS_APPLICATION_HISTORY",
+          "check": "not_null",
+          "status": "PASS",
+          "observed": 0,
+          "expected": 0,
+          "detail": ""
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "HAS_PREVIOUS_APPLICATION_HISTORY",
+          "check": "minimum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": ">= 0",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "HAS_PREVIOUS_APPLICATION_HISTORY",
+          "check": "maximum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": "<= 1",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "HAS_INSTALLMENTS_PAYMENTS_HISTORY",
+          "check": "not_null",
+          "status": "PASS",
+          "observed": 0,
+          "expected": 0,
+          "detail": ""
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "HAS_INSTALLMENTS_PAYMENTS_HISTORY",
+          "check": "minimum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": ">= 0",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "HAS_INSTALLMENTS_PAYMENTS_HISTORY",
+          "check": "maximum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": "<= 1",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "HAS_CREDIT_CARD_BALANCE_HISTORY",
+          "check": "not_null",
+          "status": "PASS",
+          "observed": 0,
+          "expected": 0,
+          "detail": ""
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "HAS_CREDIT_CARD_BALANCE_HISTORY",
+          "check": "minimum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": ">= 0",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "HAS_CREDIT_CARD_BALANCE_HISTORY",
+          "check": "maximum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": "<= 1",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "HAS_POS_CASH_BALANCE_HISTORY",
+          "check": "not_null",
+          "status": "PASS",
+          "observed": 0,
+          "expected": 0,
+          "detail": ""
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "HAS_POS_CASH_BALANCE_HISTORY",
+          "check": "minimum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": ">= 0",
+          "detail": ""
+        },
+        {
+          "table": "gold.application_scoring",
+          "column": "HAS_POS_CASH_BALANCE_HISTORY",
+          "check": "maximum",
+          "status": "PASS",
+          "observed": 0,
+          "expected": "<= 1",
+          "detail": ""
+        }
+      ],
+      "failures": [],
+      "status": "PASS"
+    }
+  },
+  "totals": {
+    "PASS": 246,
+    "FAIL": 0,
+    "SKIP": 0
+  },
+  "status": "PASS"
+}

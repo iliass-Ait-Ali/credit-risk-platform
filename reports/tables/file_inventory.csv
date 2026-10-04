@@ -1,0 +1,193 @@
+path,ext,size_bytes,size_human,mtime,md5,origin
+reports/diagrams/D01_system_context.png,.png,204211,199.4 KB,2026-08-18 11:06,799192b890a9b7c6d46dd06edbb1b691,ADDED BY THIS AUDIT
+reports/diagrams/D02_repository_map.png,.png,312817,305.5 KB,2026-08-18 11:06,afa388a2229176c2dda984991979b7da,ADDED BY THIS AUDIT
+reports/diagrams/D03_data_pipeline.mmd,.mmd,569,0.6 KB,2026-08-18 11:06,737231609a2213a666729965374fda12,ADDED BY THIS AUDIT
+reports/diagrams/D03_data_pipeline.png,.png,215873,210.8 KB,2026-08-18 11:06,121e626bf126ac7245738ec09aefd9bd,ADDED BY THIS AUDIT
+reports/diagrams/D04_preprocessing_pipeline.png,.png,330018,322.3 KB,2026-08-18 11:06,7bb37ef5a071c43b83041d5838ded899,ADDED BY THIS AUDIT
+reports/diagrams/D05_training_pipeline.mmd,.mmd,521,0.5 KB,2026-08-18 11:06,9e3647960a3d87b67f6fca985e24ef58,ADDED BY THIS AUDIT
+reports/diagrams/D05_training_pipeline.png,.png,265641,259.4 KB,2026-08-18 11:06,89e6b5db146b9c8db2d27e108b5635a9,ADDED BY THIS AUDIT
+reports/diagrams/D06_inference_path.png,.png,210506,205.6 KB,2026-08-18 11:06,85b12e6dd85eb2a6bc3164eb02117f1f,ADDED BY THIS AUDIT
+reports/diagrams/D07_artifact_provenance.png,.png,234500,229.0 KB,2026-08-18 11:06,95842b514806b481e8beabff80d711d1,ADDED BY THIS AUDIT
+reports/diagrams/D08_execution_forensics.png,.png,217350,212.3 KB,2026-08-18 11:06,fc346f5e7134c584174c2fd24fada1a5,ADDED BY THIS AUDIT
+reports/evidence/app_train_categorical_profile.csv,.csv,2722,2.7 KB,2026-08-18 10:41,ab76cc1160ad9132ba261983529abe04,ADDED BY THIS AUDIT
+reports/evidence/app_train_missing_profile.csv,.csv,5646,5.5 KB,2026-08-18 10:41,66c358dea839d9d1fd631ff0262b1eb0,ADDED BY THIS AUDIT
+reports/evidence/app_train_numeric_describe.csv,.csv,10129,9.9 KB,2026-08-18 10:41,c0f500694aebc7270be552d48d088503,ADDED BY THIS AUDIT
+reports/evidence/app_train_target_correlations.csv,.csv,4260,4.2 KB,2026-08-18 10:41,b1eaa23bd40634defd06c0dabf890f53,ADDED BY THIS AUDIT
+reports/evidence/dataset_forensics.json,.json,14543,14.2 KB,2026-08-18 10:41,3ca2d8625c4d52e7772dc2054a80310e,ADDED BY THIS AUDIT
+reports/evidence/eda_extras.json,.json,2919,2.9 KB,2026-08-18 11:08,30bfba92f3237bc68792554392136840,ADDED BY THIS AUDIT
+reports/evidence/experiments.json,.json,4383,4.3 KB,2026-08-18 10:53,0a08659c59759099c6234ae2fa7bee6d,ADDED BY THIS AUDIT
+reports/evidence/fairness.json,.json,5463,5.3 KB,2026-08-18 10:45,f59eeefe28cf9a61e7c2e4e9a63e4f6a,ADDED BY THIS AUDIT
+reports/evidence/model_artifacts.json,.json,6575,6.4 KB,2026-08-18 10:41,81f2fe695a8d89fd538c061b4f348d14,ADDED BY THIS AUDIT
+reports/evidence/predicted_probabilities.npz,.npz,3282985,3.1 MB,2026-08-18 10:42,77a4885cc84173133f3b935fe9821a51,ADDED BY THIS AUDIT
+reports/evidence/shap_recheck.json,.json,198,0.2 KB,2026-08-18 11:09,11c80b48e7729377ec81ae88d606d36d,ADDED BY THIS AUDIT
+reports/evidence/threshold_calibration.json,.json,1173,1.1 KB,2026-08-18 10:44,8985242ea9b7d7f8517fbc1a3dd52611,ADDED BY THIS AUDIT
+reports/figures_new/F01_target_distribution.png,.png,65627,64.1 KB,2026-08-18 10:58,3dc56080bbab738818b86c4e6e6b77a0,ADDED BY THIS AUDIT
+reports/figures_new/F02_missingness.png,.png,103835,101.4 KB,2026-08-18 10:58,b4a8dd8da283f3eb4aebdd3d2153492f,ADDED BY THIS AUDIT
+reports/figures_new/F03_ext_source_by_target.png,.png,37197,36.3 KB,2026-08-18 10:58,13a77cb5fbd9881a02f7f52381ae2d7e,ADDED BY THIS AUDIT
+reports/figures_new/F04_default_rate_segments.png,.png,74948,73.2 KB,2026-08-18 10:58,f7773b91da25b46418fe8c1a213fa3e7,ADDED BY THIS AUDIT
+reports/figures_new/F05_roc_pr_all_models.png,.png,142085,138.8 KB,2026-08-18 10:58,10933bc1951b3d241ab42544142150f9,ADDED BY THIS AUDIT
+reports/figures_new/F06_model_ranking_ci.png,.png,57072,55.7 KB,2026-08-18 10:58,e02ce1b00bc1516852b41cf524cd6eca,ADDED BY THIS AUDIT
+reports/figures_new/F07_overfitting_gap.png,.png,63288,61.8 KB,2026-08-18 10:58,cba551253487d17fbef9c4fcedb1971e,ADDED BY THIS AUDIT
+reports/figures_new/F08_calibration.png,.png,87372,85.3 KB,2026-08-18 10:58,9bc51a6ecd0632a1ef667ca2df7ef41b,ADDED BY THIS AUDIT
+reports/figures_new/F09_calibration_experiment.png,.png,76081,74.3 KB,2026-08-18 10:58,de74308f49d784a06e270ce96cd4c273,ADDED BY THIS AUDIT
+reports/figures_new/F10_threshold_cost.png,.png,124368,121.5 KB,2026-08-18 10:58,13d2bb49290b97c400fd2d2e8d8044c4,ADDED BY THIS AUDIT
+reports/figures_new/F11_gains_lift.png,.png,100008,97.7 KB,2026-08-18 10:58,c13ef010cd6272052d56ca369fbbffc9,ADDED BY THIS AUDIT
+reports/figures_new/F12_confusion_matrices.png,.png,52274,51.0 KB,2026-08-18 10:58,d63c0bfeec29f3bdf6c08b3a383d85d2,ADDED BY THIS AUDIT
+reports/figures_new/F13_importance_gain_vs_shap.png,.png,130334,127.3 KB,2026-08-18 10:58,f26daf2b72ef97d638c44757cf79f440,ADDED BY THIS AUDIT
+reports/figures_new/F14_fairness_subgroups.png,.png,72769,71.1 KB,2026-08-18 10:59,39b5bfd5e5c72422fc836e223a045ac5,ADDED BY THIS AUDIT
+reports/figures_new/F15_experiments.png,.png,64898,63.4 KB,2026-08-18 10:59,5e8ae34778ec773992e07d4f48ce205d,ADDED BY THIS AUDIT
+reports/figures_new/F16_repo_composition.png,.png,44809,43.8 KB,2026-08-18 10:59,136fbd0c6c4b7cb3f79a34b88a6ebc3a,ADDED BY THIS AUDIT
+reports/figures_new/F17_shap_beeswarm.png,.png,206385,201.5 KB,2026-08-18 11:09,da5bb7518d10dc5f4462e28df16f89e1,ADDED BY THIS AUDIT
+reports/logs/audit_01_dataset.log,.log,2743,2.7 KB,2026-08-18 10:41,d06d3ef3a76472894d570711be7dc892,ADDED BY THIS AUDIT
+reports/logs/audit_02_models.log,.log,2837,2.8 KB,2026-08-18 10:41,35f6a73297390886760b9707ddc3225d,ADDED BY THIS AUDIT
+reports/logs/audit_03_reevaluate.log,.log,2875,2.8 KB,2026-08-18 10:42,746781844bdf29bbb650629f4676cf1c,ADDED BY THIS AUDIT
+reports/logs/audit_04.log,.log,4560,4.5 KB,2026-08-18 10:44,4cf7f4f3f653bf15b4489f766f351104,ADDED BY THIS AUDIT
+reports/logs/audit_05.log,.log,2957,2.9 KB,2026-08-18 10:45,699a0b056d8fe22c44d80d7142c17506,ADDED BY THIS AUDIT
+reports/logs/audit_06_smoketest.log,.log,6954,6.8 KB,2026-08-18 10:47,bb8c12b89bee75e85a69678e1486fd46,ADDED BY THIS AUDIT
+reports/logs/audit_06_smoketest_cp1252_FAILURE.log,.log,2041,2.0 KB,2026-08-18 10:47,aa6b2580cb8b35c69114b873ffd15259,ADDED BY THIS AUDIT
+reports/logs/audit_07.log,.log,4289,4.2 KB,2026-08-18 10:53,f02942365bba702271973bced1ea9f87,ADDED BY THIS AUDIT
+reports/logs/audit_08.log,.log,2979,2.9 KB,2026-08-18 10:54,f88f583e52b08147ffb44dac53cfbb7b,ADDED BY THIS AUDIT
+reports/logs/audit_11.log,.log,0,0.0 KB,2026-08-18 11:12,d41d8cd98f00b204e9800998ecf8427e,ADDED BY THIS AUDIT
+reports/logs/audit_12.log,.log,7154,7.0 KB,2026-08-18 11:08,a4dbc655e1add55bdcdf3b451f3a0f33,ADDED BY THIS AUDIT
+reports/logs/audit_13.log,.log,3578,3.5 KB,2026-08-18 11:09,142d27e867ec0c1c1a66f91cf0b756d2,ADDED BY THIS AUDIT
+reports/logs/smoke_test_tmp.pkl,.pkl,38452,37.6 KB,2026-08-18 10:47,13e1b261d52a644215942eb4b084d774,ADDED BY THIS AUDIT
+reports/report_sources/audit_01_dataset.py,.py,4851,4.7 KB,2026-08-18 10:40,4e3f9a8ac8c5a1dff8d574c7b1ee85f7,ADDED BY THIS AUDIT
+reports/report_sources/audit_02_models.py,.py,2768,2.7 KB,2026-08-18 10:41,a298c8a73dd50fd7c749f6fb01c78880,ADDED BY THIS AUDIT
+reports/report_sources/audit_03_reevaluate.py,.py,4548,4.4 KB,2026-08-18 10:42,68b696d7be4dc9add75a840c44c1abfa,ADDED BY THIS AUDIT
+reports/report_sources/audit_04_threshold_calibration.py,.py,4361,4.3 KB,2026-08-18 10:43,5a74f22c590ca9e948878418bcfe7c83,ADDED BY THIS AUDIT
+reports/report_sources/audit_05_fairness.py,.py,3633,3.5 KB,2026-08-18 10:45,1b1bd488fc608b1ec8fa3f623a4c5acf,ADDED BY THIS AUDIT
+reports/report_sources/audit_06_module_smoketest.py,.py,8306,8.1 KB,2026-08-18 10:46,9a399004ba7b5192c2885cde451eeb69,ADDED BY THIS AUDIT
+reports/report_sources/audit_07_leakage_calibration_experiments.py,.py,11411,11.1 KB,2026-08-18 10:51,b7336466e4b093006466ce3f9fa29725,ADDED BY THIS AUDIT
+reports/report_sources/audit_08_data_dictionary.py,.py,8508,8.3 KB,2026-08-18 10:54,8256fae5d15cebe2d8c30c452118964e,ADDED BY THIS AUDIT
+reports/report_sources/audit_09_figures.py,.py,20666,20.2 KB,2026-08-18 10:58,980bda679d620639cf1b6f8c8953a3b9,ADDED BY THIS AUDIT
+reports/report_sources/audit_10_diagrams.py,.py,25565,25.0 KB,2026-08-18 11:06,998a5e0f1484a157a16c1fb60cd82f88,ADDED BY THIS AUDIT
+reports/report_sources/audit_11_inventory.py,.py,7473,7.3 KB,2026-08-18 11:12,d2f0935b2201d738d66c11017d5bb7f3,ADDED BY THIS AUDIT
+reports/report_sources/audit_12_contradictions.py,.py,9391,9.2 KB,2026-08-18 11:08,2906c3b9ab0e58c3387c7bda49cac225,ADDED BY THIS AUDIT
+reports/report_sources/audit_13_shap_recheck.py,.py,5053,4.9 KB,2026-08-18 11:09,07e5b0062116e9438ef077a09da75066,ADDED BY THIS AUDIT
+reports/report_sources/builder.py,.py,16673,16.3 KB,2026-08-18 11:11,7875e6eed9fcf65cb3bc7c12866edae0,ADDED BY THIS AUDIT
+reports/tables/calibration_lightgbm_test.csv,.csv,443,0.4 KB,2026-08-18 10:43,fd35b24a9efe94e6a5d67aa74604f757,ADDED BY THIS AUDIT
+reports/tables/capability_search.csv,.csv,776,0.8 KB,2026-08-18 11:07,59efb194157ae5aaa269c9756292d202,ADDED BY THIS AUDIT
+reports/tables/data_dictionary_application_train.csv,.csv,35846,35.0 KB,2026-08-18 10:54,57a0600df0ae3d18c7c4342255d4f944,ADDED BY THIS AUDIT
+reports/tables/documentation_vs_reality.csv,.csv,5072,5.0 KB,2026-08-18 11:08,53376e5cb48d8606549c06a257323610,ADDED BY THIS AUDIT
+reports/tables/engineered_features_dictionary.csv,.csv,1684,1.6 KB,2026-08-18 10:54,c5b3ca49cb8ab3889d492bb4cad271c6,ADDED BY THIS AUDIT
+reports/tables/experiment_calibration.csv,.csv,1063,1.0 KB,2026-08-18 10:52,5dfbfc2c792f0c2913d666a0d4c455e4,ADDED BY THIS AUDIT
+reports/tables/experiment_leakage_free_retrain.csv,.csv,575,0.6 KB,2026-08-18 10:52,762c3fe7c44d6a51631da50997be68f3,ADDED BY THIS AUDIT
+reports/tables/experiment_smote_vs_classweight.csv,.csv,599,0.6 KB,2026-08-18 10:53,4e4ed7791113b746da7485455bad627e,ADDED BY THIS AUDIT
+reports/tables/fairness_subgroups_test.csv,.csv,2508,2.4 KB,2026-08-18 10:45,ced5ebace76b402b7459cfdeb2b6a107,ADDED BY THIS AUDIT
+reports/tables/file_inventory.csv,.csv,21793,21.3 KB,2026-08-18 11:07,10a28a25da9554f8e068890201950449,ADDED BY THIS AUDIT
+reports/tables/file_inventory_by_extension.csv,.csv,373,0.4 KB,2026-08-18 11:07,019e84ed4c45fb340350418237b50e68,ADDED BY THIS AUDIT
+reports/tables/leakage_median_shift.csv,.csv,5950,5.8 KB,2026-08-18 10:51,029cf834df6a4ffc38c3e11df1dc2e40,ADDED BY THIS AUDIT
+reports/tables/leakage_unseen_categories.csv,.csv,477,0.5 KB,2026-08-18 10:51,ef22db03a63c8c47d400a000674187ac,ADDED BY THIS AUDIT
+reports/tables/model_hyperparameters.csv,.csv,1738,1.7 KB,2026-08-18 10:41,466310fa023a754d0bd9709ae7af17d9,ADDED BY THIS AUDIT
+reports/tables/notebook_inventory.csv,.csv,764,0.7 KB,2026-08-18 11:07,65dc12024f3b8801d0ceabf132330574,ADDED BY THIS AUDIT
+reports/tables/python_code_inventory.csv,.csv,1012,1.0 KB,2026-08-18 11:07,18a5cfff429650beb6acb646fdeb6427,ADDED BY THIS AUDIT
+reports/tables/raw_table_usage.csv,.csv,422,0.4 KB,2026-08-18 10:54,d28adbfca79f69e00f9caeec5011eaf5,ADDED BY THIS AUDIT
+reports/tables/recomputed_metrics_all_models.csv,.csv,3023,3.0 KB,2026-08-18 10:42,e0c2f5117f2c7d7e294fcd7144800f3b,ADDED BY THIS AUDIT
+reports/tables/recorded_vs_recomputed_test.csv,.csv,367,0.4 KB,2026-08-18 10:42,3cb1804bbc7645e05ce98a0f01874b39,ADDED BY THIS AUDIT
+reports/tables/recorded_vs_recomputed_validation.csv,.csv,648,0.6 KB,2026-08-18 10:42,18e3c289a14137f516ef500a1c07dc42,ADDED BY THIS AUDIT
+reports/tables/repository_composition_mb.csv,.csv,163,0.2 KB,2026-08-18 10:59,48218d4b4f007f2896eb8c09b8accfea,ADDED BY THIS AUDIT
+reports/tables/risk_deciles_lightgbm_test.csv,.csv,1642,1.6 KB,2026-08-18 10:43,dae4e44282115ba8a52e40cc478265b6,ADDED BY THIS AUDIT
+reports/tables/shap_directionality.csv,.csv,12257,12.0 KB,2026-08-18 11:09,536db9eac772a695ab61e4ba4d14decd,ADDED BY THIS AUDIT
+reports/tables/shap_reason_codes_examples.csv,.csv,660,0.6 KB,2026-08-18 11:09,eae6b73875926f2c6b229689e439ae5b,ADDED BY THIS AUDIT
+reports/tables/shap_reproduction_check.csv,.csv,11820,11.5 KB,2026-08-18 11:09,10051bb86c46671cba2adc45b87dc607,ADDED BY THIS AUDIT
+reports/tables/src_module_smoketest.csv,.csv,3878,3.8 KB,2026-08-18 10:47,838e95bdcffa28d2fcdb448aca74da6c,ADDED BY THIS AUDIT
+reports/tables/test_auc_bootstrap_ci.csv,.csv,548,0.5 KB,2026-08-18 10:44,c622a660340116b64ea9b1c5a21d9799,ADDED BY THIS AUDIT
+reports/tables/threshold_sweep_lightgbm_test.csv,.csv,2952,2.9 KB,2026-08-18 10:43,ddab97a11268d37a02dbe7c318879095,ADDED BY THIS AUDIT
+COMMANDS.md,.md,6623,6.5 KB,2026-08-18 10:27,bb1fca80abf990354f9c8abea9062f97,original project
+CREER_ARCHIVE.bat,.bat,2566,2.5 KB,2026-08-18 10:27,52f2be6193b02c1a88d5d8ab8893344e,original project
+Claude Master Prompt — Maximum-Detail Project Report.md,.md,27661,27.0 KB,2026-08-18 10:34,5483d1778226e44dd7629e215395a615,original project
+FICHIERS_A_PARTAGER.md,.md,5192,5.1 KB,2026-08-18 10:27,6c2078346aca134c28eb7a1d7aabb739,original project
+GUIDE_INSTALLATION.md,.md,4753,4.6 KB,2026-08-18 10:27,1ab17c5d72a81b3e97d66faa23b554b7,original project
+INSTALLER.bat,.bat,1068,1.0 KB,2026-08-18 10:27,da4f62b8df50a891e96fe27801a97860,original project
+PROJECT_SUMMARY.md,.md,10291,10.0 KB,2026-08-18 10:27,25da51d733af261dc613143883473019,original project
+QUICKSTART.md,.md,7585,7.4 KB,2026-08-18 10:27,cfadba84f51a174ff06edd0b49200575,original project
+README.md,.md,4928,4.8 KB,2026-08-18 10:27,b4979476cf02a399852ec10ba5b1fc0f,original project
+config.py,.py,7111,6.9 KB,2026-08-18 10:27,5114d824dbcfa312c65ea5aa01aabb2e,original project
+data/features/.placeholder,,110,0.1 KB,2026-08-18 10:26,417c6d8ac5e0d0eb79987ca712c02272,original project
+data/features/feature_names.json,.json,3818,3.7 KB,2026-08-18 10:26,4c80db208f788ff29633b29eba54ef00,original project
+data/home-credit-default-risk.zip,.zip,721616255,688.2 MB,2026-08-18 10:26,"(skipped, >60MB)",original project
+data/processed/.placeholder,,157,0.2 KB,2026-08-18 10:26,0e27effaed996ece0966b4322496397c,original project
+data/processed/X_test_scaled.csv,.csv,50168714,47.8 MB,2026-08-18 10:26,966e6be35dc990f809adc761f9fe225e,original project
+data/processed/X_train_balanced.csv,.csv,475714968,453.7 MB,2026-08-18 10:26,"(skipped, >60MB)",original project
+data/processed/X_train_scaled.csv,.csv,234260994,223.4 MB,2026-08-18 10:26,"(skipped, >60MB)",original project
+data/processed/X_val_scaled.csv,.csv,50198321,47.9 MB,2026-08-18 10:26,6e629e1131b5ffd2d94de8d8314835f3,original project
+data/processed/eda_config.json,.json,8363,8.2 KB,2026-08-18 10:26,8b253834d9b66df5872ebaead810a4fa,original project
+data/processed/label_encoders.joblib,.joblib,2629,2.6 KB,2026-08-18 10:26,c10baa9788749cf27d9c07907236e55c,original project
+data/processed/scaler.joblib,.joblib,6863,6.7 KB,2026-08-18 10:26,b1122d597b1649a7d43116c2f306fa81,original project
+data/processed/y_test.csv,.csv,138389,135.1 KB,2026-08-18 10:26,738cf62bf15e276461a4182a4cd24d4a,original project
+data/processed/y_train.csv,.csv,645779,630.6 KB,2026-08-18 10:26,adc62b045e6952b5ceae192fc587e30f,original project
+data/processed/y_train_balanced.csv,.csv,1187288,1.1 MB,2026-08-18 10:26,9b7fafd6cb628528167961a9ff705d19,original project
+data/processed/y_val.csv,.csv,138389,135.1 KB,2026-08-18 10:26,592ef69bc0730236ec62bc304d7bcddf,original project
+data/raw/.placeholder,,195,0.2 KB,2026-08-18 10:26,0430606a08d9cba6ba1cfec67d284045,original project
+data/raw/home-credit-default-risk/HomeCredit_columns_description.csv,.csv,37383,36.5 KB,2026-08-18 10:26,1710cac7b2f63dcf9a225cbdf0e25b58,original project
+data/raw/home-credit-default-risk/POS_CASH_balance.csv,.csv,392703158,374.5 MB,2026-08-18 10:26,"(skipped, >60MB)",original project
+data/raw/home-credit-default-risk/application_test.csv,.csv,26567651,25.3 MB,2026-08-18 10:26,42c2c6b7683003bae1b99c469f79497f,original project
+data/raw/home-credit-default-risk/application_train.csv,.csv,166133370,158.4 MB,2026-08-18 10:26,"(skipped, >60MB)",original project
+data/raw/home-credit-default-risk/bureau.csv,.csv,170016717,162.1 MB,2026-08-18 10:26,"(skipped, >60MB)",original project
+data/raw/home-credit-default-risk/bureau_balance.csv,.csv,375592889,358.2 MB,2026-08-18 10:26,"(skipped, >60MB)",original project
+data/raw/home-credit-default-risk/credit_card_balance.csv,.csv,424582605,404.9 MB,2026-08-18 10:26,"(skipped, >60MB)",original project
+data/raw/home-credit-default-risk/installments_payments.csv,.csv,723118349,689.6 MB,2026-08-18 10:26,"(skipped, >60MB)",original project
+data/raw/home-credit-default-risk/previous_application.csv,.csv,404973293,386.2 MB,2026-08-18 10:27,"(skipped, >60MB)",original project
+data/raw/home-credit-default-risk/sample_submission.csv,.csv,536202,523.6 KB,2026-08-18 10:27,4f23e27d0cb110fe0aeb41fbdfa1f8c1,original project
+examples.py,.py,17104,16.7 KB,2026-08-18 10:27,d9ab435fcc9f0aac1b1d084d49f825fe,original project
+gitignore,,1552,1.5 KB,2026-08-18 10:27,94e0da5e7b6cf494f70ada6c5504903d,original project
+install.sh,.sh,1002,1.0 KB,2026-08-18 10:27,236d22c770f32ffb889a00a8ae878dab,original project
+models/.placeholder,,125,0.1 KB,2026-08-18 10:27,e564307ae3f9daa5e0e4a0d86914bd19,original project
+models/best_model.joblib,.joblib,1082100,1.0 MB,2026-08-18 10:27,5719fef90a8d96c0866ab937399064bf,original project
+models/catboost.joblib,.joblib,355885,347.5 KB,2026-08-18 10:27,3bc0b53d34e6c33b3b38cafe9793732c,original project
+models/decision_tree.joblib,.joblib,102089,99.7 KB,2026-08-18 10:27,184cd1b42ceab7a81386a1273293dcb0,original project
+models/lightgbm.joblib,.joblib,1082100,1.0 MB,2026-08-18 10:27,5719fef90a8d96c0866ab937399064bf,original project
+models/logistic_regression.joblib,.joblib,6015,5.9 KB,2026-08-18 10:27,ba7480cb93b53f6f2d61eb775bf30e2e,original project
+models/random_forest.joblib,.joblib,88000377,83.9 MB,2026-08-18 10:27,"(skipped, >60MB)",original project
+models/xgboost.joblib,.joblib,1326267,1.3 MB,2026-08-18 10:27,7aedc1f43b6dee86783e2f45b5408027,original project
+notebooks/01_EDA.ipynb,.ipynb,5370509,5.1 MB,2026-08-18 10:27,a9a716a1cf9ecf6fb9c2d60c45cde1b6,original project
+notebooks/02_Preprocessing.ipynb,.ipynb,564487,551.3 KB,2026-08-18 10:27,e1afa9f01b0aab7dddcc3869dfc8d66e,original project
+notebooks/03_Modeling.ipynb,.ipynb,592867,579.0 KB,2026-08-18 10:27,388f8b3eb54f83546234fd3820471abe,original project
+notebooks/04_SHAP_Interpretability.ipynb,.ipynb,3232199,3.1 MB,2026-08-18 10:27,9a8b6ebef62742548111923791b0de05,original project
+notebooks/catboost_info/catboost_training.json,.json,29133,28.5 KB,2026-08-18 10:27,1270f17e75b9ac5b19993f4817f6bb9c,original project
+notebooks/catboost_info/learn/events.out.tfevents,.tfevents,16370,16.0 KB,2026-08-18 10:27,e7890bbd595936f7a8c482fccce1c95e,original project
+notebooks/catboost_info/learn_error.tsv,.tsv,4954,4.8 KB,2026-08-18 10:27,a1c32681627e09dd7bc881dbacdd2708,original project
+notebooks/catboost_info/time_left.tsv,.tsv,4203,4.1 KB,2026-08-18 10:27,09f10bacc6c622a733ac385b17b05dea,original project
+reports/figures/.placeholder,,84,0.1 KB,2026-08-18 10:27,e90414e9e9b6f97d90c7d0e3977b57a6,original project
+reports/figures/01_target_distribution.png,.png,162112,158.3 KB,2026-08-18 10:27,a0d8282a1738a4a8550ff4108734c74a,original project
+reports/figures/02_missing_values.png,.png,291084,284.3 KB,2026-08-18 10:27,23750b90ce41e71d4a6239786d5eb90b,original project
+reports/figures/03_numerical_distributions.png,.png,630118,615.3 KB,2026-08-18 10:27,b515aa0b86bd52f3c7f06bfc4bcd5ef6,original project
+reports/figures/04_outliers_boxplots.png,.png,493139,481.6 KB,2026-08-18 10:27,ea44980c4b792a536799f923c9bfa6e3,original project
+reports/figures/05_categorical_distributions.png,.png,332660,324.9 KB,2026-08-18 10:27,0cbef6a29832544662474a6b3016653d,original project
+reports/figures/06_bivariate_numerical.png,.png,603669,589.5 KB,2026-08-18 10:27,f9efb027766a2ac4e0e1c557a1ad7445,original project
+reports/figures/07_bivariate_categorical.png,.png,429875,419.8 KB,2026-08-18 10:27,7f897a6e5078940a8d702dd344d42601,original project
+reports/figures/08_correlation_analysis.png,.png,223444,218.2 KB,2026-08-18 10:27,d938d6582ab81d0f542283b6836aca48,original project
+reports/figures/09_days_employed_anomaly.png,.png,94594,92.4 KB,2026-08-18 10:27,e6e26de6ac555e155d23ad8553e7fa7f,original project
+reports/figures/11_age_segment_analysis.png,.png,154916,151.3 KB,2026-08-18 10:27,eab65251b6ea29ead79d7dcd162a54c4,original project
+reports/figures/auc_confidence_intervals.png,.png,51272,50.1 KB,2026-08-18 10:27,aa79f3c7a33cab592ace1c0514b3aa86,original project
+reports/figures/cross_validation_results.png,.png,79317,77.5 KB,2026-08-18 10:27,d040051177917b753d0771058b20234b,original project
+reports/figures/feature_importance.png,.png,167698,163.8 KB,2026-08-18 10:27,25464ca0d4ef507ca794cb842dd9d64c,original project
+reports/figures/learning_curves.png,.png,74932,73.2 KB,2026-08-18 10:27,c1304766c037a0c55495557c13341d8d,original project
+reports/figures/shap_by_risk_group.png,.png,81703,79.8 KB,2026-08-18 10:27,cc3107d1fc2f995c84a9abe9e40ef093,original project
+reports/figures/shap_decision_plot.png,.png,148734,145.2 KB,2026-08-18 10:27,02f290c43635f6fd5a81c852256fa5ac,original project
+reports/figures/shap_dependence_plots.png,.png,436247,426.0 KB,2026-08-18 10:27,024894896947a71900d7822440258122,original project
+reports/figures/shap_force_high_risk.png,.png,84820,82.8 KB,2026-08-18 10:27,eb0e0d0bdd3bb9dfd903b3dc7dab7ea1,original project
+reports/figures/shap_waterfall_examples.png,.png,270639,264.3 KB,2026-08-18 10:27,0db2606dc0a769130a0f5583aee1581d,original project
+reports/figures/shap_waterfall_high_risk.png,.png,165897,162.0 KB,2026-08-18 10:27,7f6548c8370e5337f877e978cf6b27f3,original project
+reports/figures/shap_waterfall_low_risk.png,.png,162746,158.9 KB,2026-08-18 10:27,b629695babb6d8dc0555542b6c5a9d7b,original project
+reports/figures/top_features_effect.png,.png,3255890,3.1 MB,2026-08-18 10:27,75c1a17d10b71bf7aa01599b40219fa2,original project
+reports/results/.placeholder,,130,0.1 KB,2026-08-18 10:27,2e3c11b2eb20904778ee0d790f11659d,original project
+reports/results/auc_confidence_intervals.csv,.csv,585,0.6 KB,2026-08-18 10:27,0a3f26f629bf22a85477f14897418de7,original project
+reports/results/confusion_matrix.png,.png,59457,58.1 KB,2026-08-18 10:27,1000b525414bdddd1c9a4c40eede6932,original project
+reports/results/cross_validation_results.csv,.csv,713,0.7 KB,2026-08-18 10:27,eb1771a7699a3df8f84560bb7e83d5ed,original project
+reports/results/feature_importance.csv,.csv,3958,3.9 KB,2026-08-18 10:27,d0c0657f2bcb2f52a6306b68d1a8cdbb,original project
+reports/results/interpretability_summary.json,.json,308,0.3 KB,2026-08-18 10:27,f57be095de7b4d0b8c83c680d33ab22b,original project
+reports/results/model_comparison.png,.png,158908,155.2 KB,2026-08-18 10:27,fdabe1bbeb6c6041f0d7b70e461aac31,original project
+reports/results/model_comparison_results.csv,.csv,1606,1.6 KB,2026-08-18 10:27,b3119afbe533f447e58edcf29e05b9b3,original project
+reports/results/roc_pr_curves.png,.png,221575,216.4 KB,2026-08-18 10:27,0dfff628e12381236538973d7a31e740,original project
+reports/results/shap_feature_importance.csv,.csv,6426,6.3 KB,2026-08-18 10:27,b59afca60b87eb322b0262ef545b402f,original project
+reports/results/statistical_tests.csv,.csv,1075,1.0 KB,2026-08-18 10:27,1d812119c31f049257e3871654c1bbc0,original project
+reports/results/test_metrics.csv,.csv,176,0.2 KB,2026-08-18 10:27,e2175d42124f59ef9b141bc8a6aa5f71,original project
+requirements.txt,.txt,553,0.5 KB,2026-08-18 10:27,5b69c4521669aef6b32e88d196b44676,original project
+requirements_share.txt,.txt,749,0.7 KB,2026-08-18 10:27,8d72bedde46113b34ea3f1569ccb3670,original project
+src/__init__.py,.py,134,0.1 KB,2026-08-18 10:27,8abd6f940bcd1743a7ab245463645ab7,original project
+src/data_processing.py,.py,11067,10.8 KB,2026-08-18 10:27,f18f3b27de46a2f344928ea5a6185418,original project
+src/evaluation.py,.py,14856,14.5 KB,2026-08-18 10:27,b216992110eb5d6680a132e0025c69f6,original project
+src/feature_engineering.py,.py,13294,13.0 KB,2026-08-18 10:27,b0c6465bbe290a54c8843c83f1924825,original project
+src/modeling.py,.py,12463,12.2 KB,2026-08-18 10:27,23fdc468e45cccd151a9984b216e7b6b,original project
+src/visualization.py,.py,14143,13.8 KB,2026-08-18 10:27,0cf36afc38d995399b60a6e12e66907d,original project

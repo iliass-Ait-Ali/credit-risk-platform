@@ -1,0 +1,33 @@
+# Phase 1 - frozen Legacy V0 baseline.
+#
+# These are the numbers the V0 notebooks produced and that the platform must
+# keep reproducing bit-for-bit. `scripts/reproduce_baseline.py` recomputes them
+# from data/processed/*.csv + models/best_model.joblib and fails if any value
+# drifts beyond `tolerance`.
+
+model_file: best_model.joblib
+model_label: legacy_v0_lightgbm
+decision_threshold: 0.50   # V0 default, chosen without business justification
+tolerance: 1.0e-9
+
+expected_metrics:
+  test_roc_auc: 0.7711093656025646
+  test_pr_auc: 0.253060875354899
+  test_accuracy: 0.7241962408134065
+  test_precision: 0.17969528691442405
+  test_recall: 0.677765843179377
+  test_f1: 0.2840742824985931
+
+expected_shapes:
+  train_rows: 215257
+  validation_rows: 46127
+  test_rows: 46127
+  n_features: 153
+
+# Challenger artefacts persisted by V0, re-scored for the record.
+challenger_models:
+  - xgboost.joblib
+  - catboost.joblib
+  - logistic_regression.joblib
+  - random_forest.joblib
+  - decision_tree.joblib

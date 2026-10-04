@@ -1,0 +1,25 @@
+# Phase 10/11 - simulated decision policy and its cost assumptions.
+#
+# EVERYTHING IN THIS FILE IS SIMULATED. The Home Credit dataset contains no
+# lender underwriting policy, no pricing and no approval history, so these
+# numbers demonstrate a method - they are not banking economics.
+
+version: "policy-v1"
+
+# Simulated cost of each error, in arbitrary units.
+# false_negative: accepting an applicant who then has payment difficulty
+# false_positive: refusing an applicant who would have repaid (lost margin)
+costs:
+  false_negative: 10.0
+  false_positive: 1.0
+  true_positive: 0.0
+  true_negative: 0.0
+  currency: "simulated units"
+
+# The FN:FP ratios explored in the sensitivity analysis. The chosen threshold
+# depends on this assumption, so the dependence is published rather than hidden.
+sensitivity_ratios: [2, 5, 10, 20, 50]
+
+# How the decline threshold relates to the cost-optimal review threshold.
+# 2.0 means "decline at twice the risk at which we start reviewing".
+decline_multiplier: 2.0

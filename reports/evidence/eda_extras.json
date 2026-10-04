@@ -1,0 +1,96 @@
+{
+  "AMT_INCOME_TOTAL": {
+    "min": 25650.0,
+    "median": 147150.0,
+    "mean": 168797.9192969845,
+    "max": 117000000.0,
+    "p99": 472500.0,
+    "skew": 391.5596541041876
+  },
+  "AMT_CREDIT": {
+    "min": 45000.0,
+    "median": 513531.0,
+    "max": 4050000.0,
+    "skew": 1.2347784971349398
+  },
+  "AMT_ANNUITY": {
+    "missing": 12,
+    "median": 24903.0,
+    "max": 258025.5
+  },
+  "CNT_CHILDREN": {
+    "max": 19,
+    "over5": 42
+  },
+  "CNT_FAM_MEMBERS": {
+    "max": 20.0,
+    "missing": 2
+  },
+  "DAYS_BIRTH_years": {
+    "min": 20.517808219178082,
+    "max": 69.12054794520547
+  },
+  "age_default_rate": {
+    "<25": 0.12303643391726293,
+    "25-35": 0.10673287046001494,
+    "35-45": 0.08404727436694591,
+    "45-55": 0.07057950540120153,
+    "55-65": 0.054145488151033073,
+    "65+": 0.037270146859187954
+  },
+  "contract_type": {
+    "Cash loans": 0.08345912763449208,
+    "Revolving loans": 0.05478329177909082
+  },
+  "education_default_rate": {
+    "Academic degree": 0.018292682926829267,
+    "Higher education": 0.05355115344028425,
+    "Incomplete higher": 0.08484966429891992,
+    "Lower secondary": 0.10927672955974843,
+    "Secondary / secondary special": 0.08939928843221562
+  },
+  "family_status_default_rate": {
+    "Civil marriage": 0.09944584382871537,
+    "Married": 0.07559868045939562,
+    "Separated": 0.0819423368740516,
+    "Single / not married": 0.0980767538068832,
+    "Unknown": 0.0,
+    "Widow": 0.058242168075584286
+  },
+  "housing_default_rate": {
+    "Co-op apartment": 0.07932263814616755,
+    "House / apartment": 0.07795710746588094,
+    "Municipal apartment": 0.08539747831530001,
+    "Office apartment": 0.06572411157814291,
+    "Rented apartment": 0.12313050604384347,
+    "With parents": 0.1169811320754717
+  },
+  "income_type_default_rate": {
+    "Commercial associate": 0.07484256531270508,
+    "Pensioner": 0.053863660994906255,
+    "State servant": 0.05754964751416855,
+    "Working": 0.09588471664126369
+  },
+  "own_car_default_rate": {
+    "N": 0.08500226685852831,
+    "Y": 0.07243730100299273
+  },
+  "n_flag_document_cols": 20,
+  "flag_document_3_rate": 0.7100233812774177,
+  "flag_mobil_constant": 2,
+  "high_corr_pairs_gt_0.8": 112,
+  "top_collinear_pairs": {
+    "DAYS_EMPLOYED ~ FLAG_EMP_PHONE": 0.9998,
+    "YEARS_BUILD_AVG ~ YEARS_BUILD_MEDI": 0.9985,
+    "OBS_30_CNT_SOCIAL_CIRCLE ~ OBS_60_CNT_SOCIAL_CIRCLE": 0.9985,
+    "FLOORSMIN_AVG ~ FLOORSMIN_MEDI": 0.9972,
+    "FLOORSMAX_AVG ~ FLOORSMAX_MEDI": 0.997,
+    "ENTRANCES_AVG ~ ENTRANCES_MEDI": 0.9969,
+    "ELEVATORS_AVG ~ ELEVATORS_MEDI": 0.9961,
+    "COMMONAREA_AVG ~ COMMONAREA_MEDI": 0.996,
+    "LIVINGAREA_AVG ~ LIVINGAREA_MEDI": 0.9956,
+    "APARTMENTS_AVG ~ APARTMENTS_MEDI": 0.9951,
+    "BASEMENTAREA_AVG ~ BASEMENTAREA_MEDI": 0.9943,
+    "LIVINGAPARTMENTS_AVG ~ LIVINGAPARTMENTS_MEDI": 0.9938
+  }
+}

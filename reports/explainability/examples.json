@@ -1,0 +1,272 @@
+{
+  "highest_risk": {
+    "base_value": -2.9184685690795082,
+    "sum_of_contributions": 4.1496990870905694,
+    "raw_score": 0.7740338711322095,
+    "risk_increasing": [
+      {
+        "feature": "EXT_SOURCE_MEAN",
+        "value": 0.09880254495298978,
+        "contribution": 1.347507327121983,
+        "direction": "increases_risk",
+        "reason": "Weak external credit score",
+        "rank": 1
+      },
+      {
+        "feature": "PREV_CNT_PAYMENT_MEAN",
+        "value": 36.75,
+        "contribution": 0.3156042031938937,
+        "direction": "increases_risk",
+        "reason": "PREV_CNT_PAYMENT_MEAN raises the score",
+        "rank": 2
+      },
+      {
+        "feature": "EXT_SOURCE_MIN",
+        "value": 0.07905969599457675,
+        "contribution": 0.2848668393161632,
+        "direction": "increases_risk",
+        "reason": "Weak worst-case external score",
+        "rank": 3
+      },
+      {
+        "feature": "CREDIT_GOODS_RATIO",
+        "value": 1.4224,
+        "contribution": 0.24736767118523217,
+        "direction": "increases_risk",
+        "reason": "Credit exceeds the goods value",
+        "rank": 4
+      },
+      {
+        "feature": "EXT_SOURCE_MAX",
+        "value": 0.1185453939114028,
+        "contribution": 0.24531685505933679,
+        "direction": "increases_risk",
+        "reason": "Weak best-case external score",
+        "rank": 5
+      }
+    ],
+    "risk_reducing": [
+      {
+        "feature": "PREV_AMT_ANNUITY_MEAN",
+        "value": 20829.650625000002,
+        "contribution": -0.060269363001960154,
+        "direction": "reduces_risk",
+        "reason": "PREV_AMT_ANNUITY_MEAN lowers the score",
+        "rank": 1
+      },
+      {
+        "feature": "INST_AMT_PAYMENT_SUM",
+        "value": 1029315.105,
+        "contribution": -0.04746254876457221,
+        "direction": "reduces_risk",
+        "reason": "INST_AMT_PAYMENT_SUM lowers the score",
+        "rank": 2
+      },
+      {
+        "feature": "INST_RECENT_12M_LATE_COUNT",
+        "value": 0.0,
+        "contribution": -0.035725299630238044,
+        "direction": "reduces_risk",
+        "reason": "No recent late payments",
+        "rank": 3
+      },
+      {
+        "feature": "INST_LATE_RATIO",
+        "value": 0.0,
+        "contribution": -0.02627042713285158,
+        "direction": "reduces_risk",
+        "reason": "Consistently punctual instalments",
+        "rank": 4
+      },
+      {
+        "feature": "ANNUITY_INCOME_RATIO",
+        "value": 0.14735555555555555,
+        "contribution": -0.021992671165098492,
+        "direction": "reduces_risk",
+        "reason": "Comfortable repayment burden",
+        "rank": 5
+      }
+    ],
+    "calibrated_risk": 0.7740338711322095
+  },
+  "lowest_risk": {
+    "base_value": -2.9184685690795082,
+    "sum_of_contributions": -3.2182715885184976,
+    "raw_score": 0.002157295805069478,
+    "risk_increasing": [
+      {
+        "feature": "BUREAU_DEBT_CREDIT_RATIO",
+        "value": 0.9786576923076923,
+        "contribution": 0.14902725109341797,
+        "direction": "increases_risk",
+        "reason": "High outstanding external debt",
+        "rank": 1
+      },
+      {
+        "feature": "BUREAU_AMT_DEBT_TOTAL",
+        "value": 5725147.5,
+        "contribution": 0.056165774398101706,
+        "direction": "increases_risk",
+        "reason": "Large external debt balance",
+        "rank": 2
+      },
+      {
+        "feature": "POS_ACTIVE_MONTHS",
+        "value": 11.0,
+        "contribution": 0.055687895330034286,
+        "direction": "increases_risk",
+        "reason": "POS_ACTIVE_MONTHS raises the score",
+        "rank": 3
+      },
+      {
+        "feature": "EXT_SOURCE_1",
+        "value": null,
+        "contribution": 0.05189766579046974,
+        "direction": "increases_risk",
+        "reason": "Weak external score (source 1)",
+        "rank": 4
+      },
+      {
+        "feature": "INST_PAYMENT_RATIO_MEAN",
+        "value": 0.9166666666666666,
+        "contribution": 0.04684019120935076,
+        "direction": "increases_risk",
+        "reason": "Habitual underpayment",
+        "rank": 5
+      }
+    ],
+    "risk_reducing": [
+      {
+        "feature": "EXT_SOURCE_MEAN",
+        "value": 0.7960184070321916,
+        "contribution": -0.6461873023233263,
+        "direction": "reduces_risk",
+        "reason": "Strong external credit score",
+        "rank": 1
+      },
+      {
+        "feature": "BUREAU_AMT_CREDIT_SUM_MAX",
+        "value": 5850000.0,
+        "contribution": -0.46970649662554187,
+        "direction": "reduces_risk",
+        "reason": "BUREAU_AMT_CREDIT_SUM_MAX lowers the score",
+        "rank": 2
+      },
+      {
+        "feature": "CREDIT_TERM",
+        "value": 0.09941696113074205,
+        "contribution": -0.44431823789759933,
+        "direction": "reduces_risk",
+        "reason": "Instalment load spread over a long term",
+        "rank": 3
+      },
+      {
+        "feature": "EXT_SOURCE_2",
+        "value": 0.7960184070321916,
+        "contribution": -0.3656248674520933,
+        "direction": "reduces_risk",
+        "reason": "Strong external score (source 2)",
+        "rank": 4
+      },
+      {
+        "feature": "NAME_EDUCATION_TYPE",
+        "value": 1.0,
+        "contribution": -0.2365746237382271,
+        "direction": "reduces_risk",
+        "reason": "Higher education",
+        "rank": 5
+      }
+    ],
+    "calibrated_risk": 0.002157295805069478
+  },
+  "median_risk": {
+    "base_value": -2.9184685690795082,
+    "sum_of_contributions": -0.09600959701999637,
+    "raw_score": 0.04677606716212815,
+    "risk_increasing": [
+      {
+        "feature": "PREV_CNT_PAYMENT_MEAN",
+        "value": 21.6,
+        "contribution": 0.10914680673774062,
+        "direction": "increases_risk",
+        "reason": "PREV_CNT_PAYMENT_MEAN raises the score",
+        "rank": 1
+      },
+      {
+        "feature": "PREV_CREDIT_APPLICATION_RATIO",
+        "value": 1.1643256767930585,
+        "contribution": 0.10117038280010801,
+        "direction": "increases_risk",
+        "reason": "Granted far less than requested",
+        "rank": 2
+      },
+      {
+        "feature": "CREDIT_GOODS_RATIO",
+        "value": 1.3366,
+        "contribution": 0.09319840105105384,
+        "direction": "increases_risk",
+        "reason": "Credit exceeds the goods value",
+        "rank": 3
+      },
+      {
+        "feature": "INST_LATE_RATIO",
+        "value": 0.192090395480226,
+        "contribution": 0.06897204467374503,
+        "direction": "increases_risk",
+        "reason": "Frequent late instalments",
+        "rank": 4
+      },
+      {
+        "feature": "CC_DRAWINGS_TOTAL_SUM",
+        "value": 0.0,
+        "contribution": 0.06574169941740812,
+        "direction": "increases_risk",
+        "reason": "CC_DRAWINGS_TOTAL_SUM raises the score",
+        "rank": 5
+      }
+    ],
+    "risk_reducing": [
+      {
+        "feature": "OWN_CAR_AGE",
+        "value": 3.0,
+        "contribution": -0.15674624122177533,
+        "direction": "reduces_risk",
+        "reason": "OWN_CAR_AGE lowers the score",
+        "rank": 1
+      },
+      {
+        "feature": "POS_ACTIVE_MONTHS",
+        "value": 77.0,
+        "contribution": -0.12389022334687785,
+        "direction": "reduces_risk",
+        "reason": "POS_ACTIVE_MONTHS lowers the score",
+        "rank": 2
+      },
+      {
+        "feature": "CREDIT_TERM",
+        "value": 0.042585665120454884,
+        "contribution": -0.08749620997066773,
+        "direction": "reduces_risk",
+        "reason": "Instalment load spread over a long term",
+        "rank": 3
+      },
+      {
+        "feature": "REGION_RATING_CLIENT_W_CITY",
+        "value": 1.0,
+        "contribution": -0.0852370361842334,
+        "direction": "reduces_risk",
+        "reason": "Lower-risk region rating",
+        "rank": 4
+      },
+      {
+        "feature": "BUREAU_DEBT_CREDIT_RATIO",
+        "value": 0.09806544200889523,
+        "contribution": -0.07383989489939019,
+        "direction": "reduces_risk",
+        "reason": "Low outstanding external debt",
+        "rank": 5
+      }
+    ],
+    "calibrated_risk": 0.04677606716212815
+  }
+}

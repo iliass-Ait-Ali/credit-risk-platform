@@ -1,0 +1,212 @@
+{
+  "generated_at": "2026-08-19T03:53:26+00:00",
+  "runtime_seconds": 0.2,
+  "duckdb_version": "1.5.5",
+  "memory_limit": "4GB",
+  "peak_rss_during_build_mb": 108.9,
+  "applicant_population": 307511,
+  "feature_summary": {
+    "declared": 88,
+    "kept": 87,
+    "dropped": 1,
+    "leakage_flagged": 1,
+    "low_risk_flagged": 7
+  },
+  "blocks": {
+    "bureau": {
+      "block": "bureau",
+      "applicants": 305811,
+      "applicants_in_population": 263491,
+      "features": 22,
+      "dropped_features": 1,
+      "parquet_bytes": 10169813,
+      "seconds": 0.04,
+      "parquet_sha256": "4babfbf540faa01196ef77edbb21314c545109de39dcebd9f6e366bd96b2a557",
+      "coverage": 0.856851,
+      "null_shares": {
+        "BUREAU_COUNT": 0.0,
+        "BUREAU_ACTIVE_COUNT": 0.0,
+        "BUREAU_CLOSED_COUNT": 0.0,
+        "BUREAU_ACTIVE_RATIO": 0.0,
+        "BUREAU_BAD_DEBT_COUNT": 0.0,
+        "BUREAU_SOLD_COUNT": 0.0,
+        "BUREAU_CREDIT_TYPE_NUNIQUE": 0.0,
+        "BUREAU_AMT_CREDIT_SUM_TOTAL": 7e-06,
+        "BUREAU_AMT_CREDIT_SUM_MAX": 7e-06,
+        "BUREAU_AMT_DEBT_TOTAL": 0.027376,
+        "BUREAU_DEBT_CREDIT_RATIO": 0.031127,
+        "BUREAU_AMT_OVERDUE_TOTAL": 0.0,
+        "BUREAU_AMT_OVERDUE_MAX": 0.303586,
+        "BUREAU_DAY_OVERDUE_MAX": 0.0,
+        "BUREAU_OVERDUE_ACCOUNT_COUNT": 0.0,
+        "BUREAU_DAYS_CREDIT_MAX": 0.0,
+        "BUREAU_DAYS_CREDIT_MIN": 0.0,
+        "BUREAU_RECENT_12M_COUNT": 0.0,
+        "BUREAU_RECENT_24M_COUNT": 0.0,
+        "BUREAU_DURATION_MEAN": 0.008453,
+        "BUREAU_PROLONG_SUM": 0.0,
+        "BUREAU_ANNUITY_SUM": 0.613408
+      },
+      "sql": "SELECT SK_ID_CURR,\n       count(*) AS BUREAU_COUNT,\n       count(*) FILTER (WHERE b.CREDIT_ACTIVE = 'Active') AS BUREAU_ACTIVE_COUNT,\n       count(*) FILTER (WHERE b.CREDIT_ACTIVE = 'Closed') AS BUREAU_CLOSED_COUNT,\n       count(*) FILTER (WHERE b.CREDIT_ACTIVE = 'Active') * 1.0 / count(*) AS BUREAU_ACTIVE_RATIO,\n       count(*) FILTER (WHERE b.CREDIT_ACTIVE = 'Bad debt') AS BUREAU_BAD_DEBT_COUNT,\n       count(*) FILTER (WHERE b.CREDIT_ACTIVE = 'Sold') AS BUREAU_SOLD_COUNT,\n       count(DISTINCT b.CREDIT_TYPE) AS BUREAU_CREDIT_TYPE_NUNIQUE,\n       sum(b.AMT_CREDIT_SUM) AS BUREAU_AMT_CREDIT_SUM_TOTAL,\n       max(b.AMT_CREDIT_SUM) AS BUREAU_AMT_CREDIT_SUM_MAX,\n       sum(b.AMT_CREDIT_SUM_DEBT) AS BUREAU_AMT_DEBT_TOTAL,\n       sum(b.AMT_CREDIT_SUM_DEBT) / nullif(sum(b.AMT_CREDIT_SUM), 0) AS BUREAU_DEBT_CREDIT_RATIO,\n       sum(b.AMT_CREDIT_SUM_OVERDUE) AS BUREAU_AMT_OVERDUE_TOTAL,\n       max(b.AMT_CREDIT_MAX_OVERDUE) AS BUREAU_AMT_OVERDUE_MAX,\n       max(b.CREDIT_DAY_OVERDUE) AS BUREAU_DAY_OVERDUE_MAX,\n       count(*) FILTER (WHERE b.CREDIT_DAY_OVERDUE > 0) AS BUREAU_OVERDUE_ACCOUNT_COUNT,\n       max(b.DAYS_CREDIT) AS BUREAU_DAYS_CREDIT_MAX,\n       min(b.DAYS_CREDIT) AS BUREAU_DAYS_CREDIT_MIN,\n       count(*) FILTER (WHERE b.DAYS_CREDIT >= -365) AS BUREAU_RECENT_12M_COUNT,\n       count(*) FILTER (WHERE b.DAYS_CREDIT >= -730) AS BUREAU_RECENT_24M_COUNT,\n       avg(b.DAYS_CREDIT_ENDDATE - b.DAYS_CREDIT) AS BUREAU_DURATION_MEAN,\n       sum(b.CNT_CREDIT_PROLONG) AS BUREAU_PROLONG_SUM,\n       sum(b.AMT_ANNUITY) AS BUREAU_ANNUITY_SUM\nFROM read_parquet('C:/Users/LEGIONE 5I PRO/Desktop/CreditRisk_ML_Project_Full/data/bronze/bureau.parquet') AS b\nGROUP BY SK_ID_CURR",
+      "source_tables": [
+        "bureau"
+      ]
+    },
+    "bureau_balance": {
+      "block": "bureau_balance",
+      "applicants": 134542,
+      "applicants_in_population": 92231,
+      "features": 8,
+      "dropped_features": 0,
+      "parquet_bytes": 1840642,
+      "seconds": 0.01,
+      "parquet_sha256": "76ba8c43ac08ee0914b6eb254729abdbc52721e995d5ba3a5b1f957b1ac09d84",
+      "coverage": 0.299927,
+      "null_shares": {
+        "BB_MONTHS_COUNT": 0.0,
+        "BB_DPD_MONTHS": 0.0,
+        "BB_DPD_RATIO": 0.0,
+        "BB_WORST_STATUS": 0.0,
+        "BB_STATUS_5_MONTHS": 0.0,
+        "BB_CLOSED_RATIO": 0.0,
+        "BB_UNKNOWN_RATIO": 0.0,
+        "BB_RECENT_12M_DPD_MONTHS": 0.0
+      },
+      "sql": "SELECT SK_ID_CURR,\n       count(*) AS BB_MONTHS_COUNT,\n       count(*) FILTER (WHERE bb.STATUS IN ('1', '2', '3', '4', '5')) AS BB_DPD_MONTHS,\n       count(*) FILTER (WHERE bb.STATUS IN ('1', '2', '3', '4', '5')) * 1.0 / count(*) AS BB_DPD_RATIO,\n       max(CASE WHEN bb.STATUS IN ('1', '2', '3', '4', '5') THEN CAST(bb.STATUS AS INTEGER) ELSE 0 END) AS BB_WORST_STATUS,\n       count(*) FILTER (WHERE bb.STATUS = '5') AS BB_STATUS_5_MONTHS,\n       count(*) FILTER (WHERE bb.STATUS = 'C') * 1.0 / count(*) AS BB_CLOSED_RATIO,\n       count(*) FILTER (WHERE bb.STATUS = 'X') * 1.0 / count(*) AS BB_UNKNOWN_RATIO,\n       count(*) FILTER (WHERE bb.STATUS IN ('1', '2', '3', '4', '5') AND bb.MONTHS_BALANCE >= -12) AS BB_RECENT_12M_DPD_MONTHS\nFROM read_parquet('C:/Users/LEGIONE 5I PRO/Desktop/CreditRisk_ML_Project_Full/data/bronze/bureau_balance.parquet') AS bb JOIN read_parquet('C:/Users/LEGIONE 5I PRO/Desktop/CreditRisk_ML_Project_Full/data/bronze/bureau.parquet') AS b USING (SK_ID_BUREAU)\nGROUP BY SK_ID_CURR",
+      "source_tables": [
+        "bureau_balance",
+        "bureau"
+      ]
+    },
+    "previous_application": {
+      "block": "previous_application",
+      "applicants": 338857,
+      "applicants_in_population": 291057,
+      "features": 18,
+      "dropped_features": 0,
+      "parquet_bytes": 12702889,
+      "seconds": 0.03,
+      "parquet_sha256": "e4d32320a908b1f19b1c26379775401c1d3e1ac047342518398be446378f8235",
+      "coverage": 0.946493,
+      "null_shares": {
+        "PREV_COUNT": 0.0,
+        "PREV_APPROVED_COUNT": 0.0,
+        "PREV_REFUSED_COUNT": 0.0,
+        "PREV_CANCELED_COUNT": 0.0,
+        "PREV_UNUSED_COUNT": 0.0,
+        "PREV_APPROVAL_RATE": 0.0,
+        "PREV_REFUSAL_RATE": 0.0,
+        "PREV_AMT_APPLICATION_MEAN": 0.0,
+        "PREV_AMT_APPLICATION_MAX": 0.0,
+        "PREV_AMT_CREDIT_SUM": 0.0,
+        "PREV_CREDIT_APPLICATION_RATIO": 0.003261,
+        "PREV_AMT_ANNUITY_MEAN": 0.001417,
+        "PREV_RATE_DOWN_PAYMENT_MEAN": 0.059329,
+        "PREV_CNT_PAYMENT_MEAN": 0.001411,
+        "PREV_DAYS_DECISION_MAX": 0.0,
+        "PREV_RECENT_12M_COUNT": 0.0,
+        "PREV_CONTRACT_TYPE_NUNIQUE": 0.0,
+        "PREV_CHANNEL_NUNIQUE": 0.0
+      },
+      "sql": "SELECT SK_ID_CURR,\n       count(*) AS PREV_COUNT,\n       count(*) FILTER (WHERE p.NAME_CONTRACT_STATUS = 'Approved') AS PREV_APPROVED_COUNT,\n       count(*) FILTER (WHERE p.NAME_CONTRACT_STATUS = 'Refused') AS PREV_REFUSED_COUNT,\n       count(*) FILTER (WHERE p.NAME_CONTRACT_STATUS = 'Canceled') AS PREV_CANCELED_COUNT,\n       count(*) FILTER (WHERE p.NAME_CONTRACT_STATUS = 'Unused offer') AS PREV_UNUSED_COUNT,\n       count(*) FILTER (WHERE p.NAME_CONTRACT_STATUS = 'Approved') * 1.0 / count(*) AS PREV_APPROVAL_RATE,\n       count(*) FILTER (WHERE p.NAME_CONTRACT_STATUS = 'Refused') * 1.0 / count(*) AS PREV_REFUSAL_RATE,\n       avg(p.AMT_APPLICATION) AS PREV_AMT_APPLICATION_MEAN,\n       max(p.AMT_APPLICATION) AS PREV_AMT_APPLICATION_MAX,\n       sum(p.AMT_CREDIT) AS PREV_AMT_CREDIT_SUM,\n       sum(p.AMT_CREDIT) / nullif(sum(p.AMT_APPLICATION), 0) AS PREV_CREDIT_APPLICATION_RATIO,\n       avg(p.AMT_ANNUITY) AS PREV_AMT_ANNUITY_MEAN,\n       avg(p.RATE_DOWN_PAYMENT) AS PREV_RATE_DOWN_PAYMENT_MEAN,\n       avg(p.CNT_PAYMENT) AS PREV_CNT_PAYMENT_MEAN,\n       max(p.DAYS_DECISION) AS PREV_DAYS_DECISION_MAX,\n       count(*) FILTER (WHERE p.DAYS_DECISION >= -365) AS PREV_RECENT_12M_COUNT,\n       count(DISTINCT p.NAME_CONTRACT_TYPE) AS PREV_CONTRACT_TYPE_NUNIQUE,\n       count(DISTINCT p.CHANNEL_TYPE) AS PREV_CHANNEL_NUNIQUE\nFROM read_parquet('C:/Users/LEGIONE 5I PRO/Desktop/CreditRisk_ML_Project_Full/data/bronze/previous_application.parquet') AS p\nGROUP BY SK_ID_CURR",
+      "source_tables": [
+        "previous_application"
+      ]
+    },
+    "installments_payments": {
+      "block": "installments_payments",
+      "applicants": 339587,
+      "applicants_in_population": 291643,
+      "features": 14,
+      "dropped_features": 0,
+      "parquet_bytes": 8334452,
+      "seconds": 0.03,
+      "parquet_sha256": "882e3f25f4d267157c3d996bc76c6e7d130dc1c5ffa5b862a7236c6e80cd6ea6",
+      "coverage": 0.948399,
+      "null_shares": {
+        "INST_COUNT": 0.0,
+        "INST_DPD_MEAN": 2.7e-05,
+        "INST_DPD_MAX": 2.7e-05,
+        "INST_EARLY_DAYS_MEAN": 2.7e-05,
+        "INST_LATE_COUNT": 0.0,
+        "INST_LATE_RATIO": 0.0,
+        "INST_LATE_30_COUNT": 0.0,
+        "INST_LATE_60_COUNT": 0.0,
+        "INST_PAYMENT_RATIO_MEAN": 3.5e-05,
+        "INST_PAYMENT_RATIO_MIN": 3.5e-05,
+        "INST_UNDERPAY_COUNT": 0.0,
+        "INST_MISSING_PAYMENT_COUNT": 0.0,
+        "INST_AMT_PAYMENT_SUM": 2.7e-05,
+        "INST_RECENT_12M_LATE_COUNT": 0.0
+      },
+      "sql": "SELECT SK_ID_CURR,\n       count(*) AS INST_COUNT,\n       avg(CASE WHEN (i.DAYS_ENTRY_PAYMENT - i.DAYS_INSTALMENT) IS NULL THEN NULL ELSE greatest((i.DAYS_ENTRY_PAYMENT - i.DAYS_INSTALMENT), 0) END) AS INST_DPD_MEAN,\n       max(CASE WHEN (i.DAYS_ENTRY_PAYMENT - i.DAYS_INSTALMENT) IS NULL THEN NULL ELSE greatest((i.DAYS_ENTRY_PAYMENT - i.DAYS_INSTALMENT), 0) END) AS INST_DPD_MAX,\n       avg(CASE WHEN (i.DAYS_ENTRY_PAYMENT - i.DAYS_INSTALMENT) IS NULL THEN NULL ELSE greatest(-(i.DAYS_ENTRY_PAYMENT - i.DAYS_INSTALMENT), 0) END) AS INST_EARLY_DAYS_MEAN,\n       count(*) FILTER (WHERE (i.DAYS_ENTRY_PAYMENT - i.DAYS_INSTALMENT) > 0) AS INST_LATE_COUNT,\n       count(*) FILTER (WHERE (i.DAYS_ENTRY_PAYMENT - i.DAYS_INSTALMENT) > 0) * 1.0 / count(*) AS INST_LATE_RATIO,\n       count(*) FILTER (WHERE (i.DAYS_ENTRY_PAYMENT - i.DAYS_INSTALMENT) > 30) AS INST_LATE_30_COUNT,\n       count(*) FILTER (WHERE (i.DAYS_ENTRY_PAYMENT - i.DAYS_INSTALMENT) > 60) AS INST_LATE_60_COUNT,\n       avg((i.AMT_PAYMENT / nullif(i.AMT_INSTALMENT, 0))) AS INST_PAYMENT_RATIO_MEAN,\n       min((i.AMT_PAYMENT / nullif(i.AMT_INSTALMENT, 0))) AS INST_PAYMENT_RATIO_MIN,\n       count(*) FILTER (WHERE i.AMT_PAYMENT < i.AMT_INSTALMENT) AS INST_UNDERPAY_COUNT,\n       count(*) FILTER (WHERE i.AMT_PAYMENT IS NULL) AS INST_MISSING_PAYMENT_COUNT,\n       sum(i.AMT_PAYMENT) AS INST_AMT_PAYMENT_SUM,\n       count(*) FILTER (WHERE (i.DAYS_ENTRY_PAYMENT - i.DAYS_INSTALMENT) > 0 AND i.DAYS_INSTALMENT >= -365) AS INST_RECENT_12M_LATE_COUNT\nFROM read_parquet('C:/Users/LEGIONE 5I PRO/Desktop/CreditRisk_ML_Project_Full/data/bronze/installments_payments.parquet') AS i\nGROUP BY SK_ID_CURR",
+      "source_tables": [
+        "installments_payments"
+      ]
+    },
+    "credit_card_balance": {
+      "block": "credit_card_balance",
+      "applicants": 103558,
+      "applicants_in_population": 86905,
+      "features": 15,
+      "dropped_features": 0,
+      "parquet_bytes": 4307137,
+      "seconds": 0.03,
+      "parquet_sha256": "f4582131d27020ac801855f5056814b9e491d0d65e9afe8cd8353e0d834d21ac",
+      "coverage": 0.282608,
+      "null_shares": {
+        "CC_MONTHS_COUNT": 0.0,
+        "CC_CARD_COUNT": 0.0,
+        "CC_BALANCE_MEAN": 0.0,
+        "CC_BALANCE_MAX": 0.0,
+        "CC_LIMIT_MEAN": 0.0,
+        "CC_UTILISATION_MEAN": 0.010748,
+        "CC_UTILISATION_MAX": 0.010748,
+        "CC_DRAWINGS_ATM_SUM": 0.302864,
+        "CC_DRAWINGS_TOTAL_SUM": 0.0,
+        "CC_MIN_PAYMENT_RATIO_MEAN": 0.32517,
+        "CC_SK_DPD_MAX": 0.0,
+        "CC_SK_DPD_DEF_MAX": 0.0,
+        "CC_DPD_MONTHS": 0.0,
+        "CC_ACTIVE_MONTHS": 0.0,
+        "CC_RECENT_12M_UTILISATION_MEAN": 0.180353
+      },
+      "sql": "SELECT SK_ID_CURR,\n       count(*) AS CC_MONTHS_COUNT,\n       count(DISTINCT c.SK_ID_PREV) AS CC_CARD_COUNT,\n       avg(c.AMT_BALANCE) AS CC_BALANCE_MEAN,\n       max(c.AMT_BALANCE) AS CC_BALANCE_MAX,\n       avg(c.AMT_CREDIT_LIMIT_ACTUAL) AS CC_LIMIT_MEAN,\n       avg((c.AMT_BALANCE / nullif(c.AMT_CREDIT_LIMIT_ACTUAL, 0))) AS CC_UTILISATION_MEAN,\n       max((c.AMT_BALANCE / nullif(c.AMT_CREDIT_LIMIT_ACTUAL, 0))) AS CC_UTILISATION_MAX,\n       sum(c.AMT_DRAWINGS_ATM_CURRENT) AS CC_DRAWINGS_ATM_SUM,\n       sum(c.AMT_DRAWINGS_CURRENT) AS CC_DRAWINGS_TOTAL_SUM,\n       avg(c.AMT_PAYMENT_CURRENT / nullif(c.AMT_INST_MIN_REGULARITY, 0)) AS CC_MIN_PAYMENT_RATIO_MEAN,\n       max(c.SK_DPD) AS CC_SK_DPD_MAX,\n       max(c.SK_DPD_DEF) AS CC_SK_DPD_DEF_MAX,\n       count(*) FILTER (WHERE c.SK_DPD > 0) AS CC_DPD_MONTHS,\n       count(*) FILTER (WHERE c.NAME_CONTRACT_STATUS = 'Active') AS CC_ACTIVE_MONTHS,\n       avg((c.AMT_BALANCE / nullif(c.AMT_CREDIT_LIMIT_ACTUAL, 0))) FILTER (WHERE c.MONTHS_BALANCE >= -12) AS CC_RECENT_12M_UTILISATION_MEAN\nFROM read_parquet('C:/Users/LEGIONE 5I PRO/Desktop/CreditRisk_ML_Project_Full/data/bronze/credit_card_balance.parquet') AS c\nGROUP BY SK_ID_CURR",
+      "source_tables": [
+        "credit_card_balance"
+      ]
+    },
+    "POS_CASH_balance": {
+      "block": "POS_CASH_balance",
+      "applicants": 337252,
+      "applicants_in_population": 289444,
+      "features": 10,
+      "dropped_features": 0,
+      "parquet_bytes": 2478214,
+      "seconds": 0.02,
+      "parquet_sha256": "5b1005c813ca2ab87e98ba6412e561a46e1122c3e35242a96f34b4afe6efd138",
+      "coverage": 0.941248,
+      "null_shares": {
+        "POS_MONTHS_COUNT": 0.0,
+        "POS_CONTRACT_COUNT": 0.0,
+        "POS_SK_DPD_MAX": 0.0,
+        "POS_SK_DPD_DEF_MAX": 0.0,
+        "POS_DPD_MONTHS": 0.0,
+        "POS_DPD_RATIO": 0.0,
+        "POS_COMPLETED_MONTHS": 0.0,
+        "POS_ACTIVE_MONTHS": 0.0,
+        "POS_INSTALMENT_FUTURE_MIN": 8.3e-05,
+        "POS_RECENT_12M_DPD_MONTHS": 0.0
+      },
+      "sql": "SELECT SK_ID_CURR,\n       count(*) AS POS_MONTHS_COUNT,\n       count(DISTINCT s.SK_ID_PREV) AS POS_CONTRACT_COUNT,\n       max(s.SK_DPD) AS POS_SK_DPD_MAX,\n       max(s.SK_DPD_DEF) AS POS_SK_DPD_DEF_MAX,\n       count(*) FILTER (WHERE s.SK_DPD > 0) AS POS_DPD_MONTHS,\n       count(*) FILTER (WHERE s.SK_DPD > 0) * 1.0 / count(*) AS POS_DPD_RATIO,\n       count(*) FILTER (WHERE s.NAME_CONTRACT_STATUS = 'Completed') AS POS_COMPLETED_MONTHS,\n       count(*) FILTER (WHERE s.NAME_CONTRACT_STATUS = 'Active') AS POS_ACTIVE_MONTHS,\n       min(s.CNT_INSTALMENT_FUTURE) AS POS_INSTALMENT_FUTURE_MIN,\n       count(*) FILTER (WHERE s.SK_DPD > 0 AND s.MONTHS_BALANCE >= -12) AS POS_RECENT_12M_DPD_MONTHS\nFROM read_parquet('C:/Users/LEGIONE 5I PRO/Desktop/CreditRisk_ML_Project_Full/data/bronze/POS_CASH_balance.parquet') AS s\nGROUP BY SK_ID_CURR",
+      "source_tables": [
+        "POS_CASH_balance"
+      ]
+    }
+  },
+  "totals": {
+    "features_kept": 87,
+    "parquet_bytes": 39833147
+  },
+  "status": "PASS"
+}

@@ -1,0 +1,116 @@
+{
+  "dimensions": [
+    {
+      "dimension": "Legacy baseline reproducibility",
+      "verdict": "PASS",
+      "evidence": "reports/baseline/baseline_metrics.json",
+      "detail": "V0 baseline reproduces exactly; test ROC-AUC 0.771109"
+    },
+    {
+      "dimension": "Data integrity",
+      "verdict": "PASS",
+      "evidence": "reports/data/bronze_manifest.json",
+      "detail": "8 raw tables profiled, every declared key verified"
+    },
+    {
+      "dimension": "Data contracts",
+      "verdict": "PASS",
+      "evidence": "reports/validation/data_validation.json",
+      "detail": "246 contract checks pass, 0 fail"
+    },
+    {
+      "dimension": "Leakage control",
+      "verdict": "PASS",
+      "evidence": "reports/data/gold_manifest.json",
+      "detail": "108 features assessed for availability, 1 dropped on measured evidence"
+    },
+    {
+      "dimension": "Experimental protocol",
+      "verdict": "PASS",
+      "evidence": "reports/validation/splits.json",
+      "detail": "stratified 70/15/15; event-rate spread 0.00002"
+    },
+    {
+      "dimension": "Discrimination",
+      "verdict": "REVIEW",
+      "evidence": "reports/models/benchmark.json",
+      "detail": "train-validation gap 0.0766 suggests overfitting"
+    },
+    {
+      "dimension": "Calibration",
+      "verdict": "PASS",
+      "evidence": "reports/calibration/calibration.json",
+      "detail": "method 'identity' selected out-of-fold; test bias -0.000339, ECE 0.004797"
+    },
+    {
+      "dimension": "Threshold / policy",
+      "verdict": "PASS",
+      "evidence": "reports/decisioning/threshold_lab.json",
+      "detail": "threshold 0.0830 chosen by expected-cost minimisation (37.9% cheaper than 0.50) under a simulated cost matrix"
+    },
+    {
+      "dimension": "Explainability",
+      "verdict": "REVIEW",
+      "evidence": "reports/explainability/validation.json",
+      "detail": "deterministic reason codes, 32.6% template coverage; the strongest drivers remain the undocumented EXT_SOURCE_* scores, which is an explainability ceiling this dataset cannot lift"
+    },
+    {
+      "dimension": "Subgroup performance",
+      "verdict": "REVIEW",
+      "evidence": "reports/fairness/validation.json",
+      "detail": "5 of 6 attributes trip the four-fifths screen (age_band, region_rating, education, family_status, gender); measurement published, no compliance conclusion drawn"
+    },
+    {
+      "dimension": "Inference contract",
+      "verdict": "PASS",
+      "evidence": "reports/validation/inference_contract.json",
+      "detail": "raw gold row scores end to end through the persisted artefact; column order and identifier are inert"
+    },
+    {
+      "dimension": "Hyperparameter optimisation",
+      "verdict": "PASS",
+      "evidence": "reports/tuning/study.json",
+      "detail": "study completed (25 trials); CV improvement +0.0066 did not transfer to validation (-0.000063), but the overfitting gap fell -0.0247. Champion unchanged - a tie on the selection metric is not a reason to swap what is serving"
+    },
+    {
+      "dimension": "Model registry",
+      "verdict": "PASS",
+      "evidence": "reports/registry/registry.json",
+      "detail": "7 versions registered, exactly one champion (lightgbm:43df9e05e0ab); 8 runs tracked in MLflow"
+    },
+    {
+      "dimension": "Audit trail",
+      "verdict": "PASS",
+      "evidence": "reports/validation/audit_summary.json",
+      "detail": "1 prediction(s) persisted with model and policy foreign keys; 1 human review(s), 1 override(s)"
+    },
+    {
+      "dimension": "Temporal / out-of-time validation",
+      "verdict": "NOT AVAILABLE",
+      "evidence": "-",
+      "detail": "the public Home Credit release carries only relative day offsets, so applications cannot be ordered on a calendar (ADR-005). A simulated date split would manufacture a claim the data cannot support"
+    },
+    {
+      "dimension": "Monitoring",
+      "verdict": "SIMULATED",
+      "evidence": "reports/monitoring/monitoring.json",
+      "detail": "drift measured on deliberately perturbed data; this platform has no production traffic and never will in its current form"
+    }
+  ],
+  "worst_severity": 2,
+  "blocking_dimensions": [
+    "Discrimination",
+    "Explainability",
+    "Subgroup performance"
+  ],
+  "global_status": "APPROVED FOR DEMONSTRATION ONLY",
+  "never_approved_for": "real credit decisions",
+  "counts": {
+    "FAIL": 0,
+    "NOT ASSESSED": 0,
+    "REVIEW": 3,
+    "SIMULATED": 1,
+    "NOT AVAILABLE": 1,
+    "PASS": 11
+  }
+}

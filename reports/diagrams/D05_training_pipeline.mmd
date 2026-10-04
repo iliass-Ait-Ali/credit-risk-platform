@@ -1,0 +1,9 @@
+flowchart LR
+  X["X_train_scaled 215,257 x 153"] --> M{"6 models fitted<br/>class_weight / scale_pos_weight"}
+  M --> V["validation 46,127<br/>rank by AUC, threshold 0.50"]
+  M -.-> T["RandomizedSearchCV<br/>ALL 60 FITS FAILED"]:::dead
+  T -.-> TT["'LightGBM Tuned'<br/>never executed"]:::dead
+  V --> W["Winner: LightGBM<br/>Val AUC 0.7663"]
+  W --> S["Test AUC 0.7711<br/>recall 0.678 precision 0.180"]
+  W --> P["best_model.joblib<br/>= lightgbm.joblib (same MD5)"]
+  classDef dead fill:#F4E2E0,stroke:#B3382C;

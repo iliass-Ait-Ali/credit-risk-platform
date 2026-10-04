@@ -1,0 +1,3 @@
+# Ce dossier contiendra les modèles entraînés
+# Format: .pkl, .joblib
+# Exemple: xgboost_model.pkl, lightgbm_final.pkl

@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "detail": "raw gold row scores end to end through the persisted artefact; column order and identifier are inert",
+  "checks": {
+    "artefact_loads": true,
+    "scores_raw_gold_rows": true,
+    "probabilities_in_range": true,
+    "column_order_invariant": true,
+    "identifier_is_inert": true
+  },
+  "seconds": 2.67
+}

@@ -1,0 +1,16 @@
+{
+  "deterministic_reason_codes": true,
+  "template_coverage": {
+    "features": 233,
+    "with_template": 76,
+    "coverage": 0.3261802575107296,
+    "suppressed": [
+      "AGE_YEARS",
+      "CNT_CHILDREN",
+      "CODE_GENDER",
+      "DAYS_BIRTH",
+      "NAME_FAMILY_STATUS"
+    ]
+  },
+  "model": "lightgbm"
+}

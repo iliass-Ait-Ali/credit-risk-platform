@@ -1,0 +1,83 @@
+{
+  "threshold": 0.083,
+  "disparities": [
+    {
+      "attribute": "age_band",
+      "groups_compared": 4,
+      "flag_rate_min": 0.13961280714817573,
+      "flag_rate_max": 0.48808642888856,
+      "flag_rate_gap": 0.3484736217403843,
+      "four_fifths_ratio": 0.28604115764106225,
+      "passes_four_fifths_screen": false,
+      "tpr_gap": 0.3967766543090505,
+      "fpr_gap": 0.3224450766334229,
+      "auc_gap": 0.04739236264771762,
+      "event_rate_gap": 0.05839637799844864
+    },
+    {
+      "attribute": "region_rating",
+      "groups_compared": 3,
+      "flag_rate_min": 0.1543596161869003,
+      "flag_rate_max": 0.434078748799561,
+      "flag_rate_gap": 0.2797191326126607,
+      "four_fifths_ratio": 0.3556027946859407,
+      "passes_four_fifths_screen": false,
+      "tpr_gap": 0.27016515416267406,
+      "fpr_gap": 0.2553102172878121,
+      "auc_gap": 0.009410778272891496,
+      "event_rate_gap": 0.06055426785654291
+    },
+    {
+      "attribute": "education",
+      "groups_compared": 4,
+      "flag_rate_min": 0.17817987342900438,
+      "flag_rate_max": 0.38394415357766143,
+      "flag_rate_gap": 0.20576428014865705,
+      "four_fifths_ratio": 0.46407757943099776,
+      "passes_four_fifths_screen": false,
+      "tpr_gap": 0.2158072209885682,
+      "fpr_gap": 0.18019312988353242,
+      "auc_gap": 0.014320949951734385,
+      "event_rate_gap": 0.05833876618246253
+    },
+    {
+      "attribute": "family_status",
+      "groups_compared": 5,
+      "flag_rate_min": 0.19291666666666665,
+      "flag_rate_max": 0.37775829314628084,
+      "flag_rate_gap": 0.1848416264796142,
+      "four_fifths_ratio": 0.5106881044487428,
+      "passes_four_fifths_screen": false,
+      "tpr_gap": 0.24516857102553247,
+      "fpr_gap": 0.16133153714237292,
+      "auc_gap": 0.01828296318146938,
+      "event_rate_gap": 0.05154190413561304
+    },
+    {
+      "attribute": "gender",
+      "groups_compared": 2,
+      "flag_rate_min": 0.25322341302555645,
+      "flag_rate_max": 0.39259493670886075,
+      "flag_rate_gap": 0.1393715236833043,
+      "four_fifths_ratio": 0.6449991819770743,
+      "passes_four_fifths_screen": false,
+      "tpr_gap": 0.09612005985388605,
+      "fpr_gap": 0.1281724556291447,
+      "auc_gap": 0.011378805776655398,
+      "event_rate_gap": 0.03347172508791886
+    },
+    {
+      "attribute": "income_band",
+      "groups_compared": 2,
+      "flag_rate_min": 0.28050380477564946,
+      "flag_rate_max": 0.3211092003439381,
+      "flag_rate_gap": 0.04060539556828863,
+      "four_fifths_ratio": 0.8735464585729825,
+      "passes_four_fifths_screen": true,
+      "tpr_gap": 0.04427771457808938,
+      "fpr_gap": 0.035548351136774015,
+      "auc_gap": 0.0063199112118135226,
+      "event_rate_gap": 0.010112119816683682
+    }
+  ]
+}

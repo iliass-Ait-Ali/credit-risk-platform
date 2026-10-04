@@ -1,0 +1,13 @@
+{
+  "predictions": 1,
+  "decisions": {
+    "DECLINE": 1
+  },
+  "explanations": 0,
+  "reviews": 1,
+  "overrides": 1,
+  "override_rate": 1.0,
+  "model_versions": 7,
+  "policy_versions": 1,
+  "mean_risk": 0.3155609283282531
+}

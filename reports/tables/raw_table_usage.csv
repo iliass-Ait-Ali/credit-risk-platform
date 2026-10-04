@@ -1,0 +1,10 @@
+table,used_by_pipeline
+application_train.csv,YES - the only table read by any notebook
+application_test.csv,"NO - present on disk, never loaded by any notebook or src module"
+bureau.csv,NO - a loader exists (DataLoader.load_bureau_data) but is never called
+bureau_balance.csv,NO
+credit_card_balance.csv,NO
+installments_payments.csv,NO
+POS_CASH_balance.csv,NO
+previous_application.csv,NO
+sample_submission.csv,NO

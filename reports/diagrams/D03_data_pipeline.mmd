@@ -1,0 +1,9 @@
+flowchart LR
+  A["application_train.csv<br/>307,511 x 122"] --> B["02_Preprocessing<br/>drop 17 / impute / encode<br/>+12 engineered = 153 features"]
+  U["7 other Kaggle tables<br/>bureau, previous_application, ...<br/>NEVER LOADED"]:::dead -.-> B
+  B --> C["Stratified split 70/15/15<br/>seed 42"]
+  C --> D["RobustScaler<br/>fit on train only"]
+  D --> E["data/processed/*.csv<br/>0.77 GB"]
+  D --> F["SMOTE 215,257 -> 395,760"]:::dead
+  F --> G["X_train_balanced.csv 475 MB<br/>loaded but never fitted on"]:::dead
+  classDef dead fill:#F4E2E0,stroke:#B3382C;

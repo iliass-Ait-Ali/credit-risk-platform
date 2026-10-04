@@ -1,0 +1,66 @@
+"""Operational database (Phase 18) and human-review audit trail (Phase 19).
+
+Stores platform lifecycle - what the platform did - not the Kaggle dataset.
+"""
+
+from database.models import (
+    STAGES,
+    Base,
+    ExplanationEvent,
+    HumanReview,
+    ModelVersion,
+    MonitoringSnapshot,
+    PolicyVersion,
+    PredictionEvent,
+    SystemEvent,
+    ValidationRun,
+)
+from database.repository import (
+    active_champion,
+    active_policy,
+    audit_trail,
+    database_url,
+    get_engine,
+    init_database,
+    payload_digest,
+    promote_model,
+    record_monitoring,
+    record_prediction,
+    record_review,
+    record_system_event,
+    record_validation_run,
+    register_model,
+    register_policy,
+    session_scope,
+    summary,
+)
+
+__all__ = [
+    "STAGES",
+    "Base",
+    "ExplanationEvent",
+    "HumanReview",
+    "ModelVersion",
+    "MonitoringSnapshot",
+    "PolicyVersion",
+    "PredictionEvent",
+    "SystemEvent",
+    "ValidationRun",
+    "active_champion",
+    "active_policy",
+    "audit_trail",
+    "database_url",
+    "get_engine",
+    "init_database",
+    "payload_digest",
+    "promote_model",
+    "record_monitoring",
+    "record_prediction",
+    "record_review",
+    "record_system_event",
+    "record_validation_run",
+    "register_model",
+    "register_policy",
+    "session_scope",
+    "summary",
+]

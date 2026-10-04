@@ -1,0 +1,47 @@
+item,status,detail
+import config,PASS,42
+DataLoader.load_application_data(train=True),PASS,"(307511, 122)"
+DataLoader.load_application_train()  [method called by 02_Preprocessing],FAIL,AttributeError: 'DataLoader' object has no attribute 'load_application_train'
+get_feature_types,PASS,"{'numerical': 106, 'categorical': 16}"
+DataCleaner.handle_missing_values(simple),PASS,0
+DataCleaner.handle_missing_values(drop),PASS,"(20000, 82)"
+DataCleaner.remove_outliers(iqr),PASS,1620000.0
+DataCleaner.encode_categorical(label),PASS,0
+DataCleaner.encode_categorical(onehot),PASS,"(20000, 226)"
+FinancialFeatures.create_ratios,PASS,"['CREDIT_INCOME_RATIO', 'ANNUITY_INCOME_RATIO', 'ANNUITY_CREDIT_RATIO', 'GOODS_CREDIT_RATIO', 'DOWN_PAYMENT', 'CREDIT_DURATION_YEARS']"
+FinancialFeatures.create_age_features,PASS,"['AGE_YEARS', 'AGE_GROUP', 'EMPLOYMENT_START_AGE', 'EMPLOYMENT_YEARS', 'AGE_AT_CREDIT_END']"
+FinancialFeatures.create_family_features,PASS,"['INCOME_PER_FAMILY_MEMBER', 'CHILDREN_RATIO', 'CREDIT_PER_FAMILY_MEMBER']"
+DocumentFeatures.create_document_count,PASS,"{'count': 20000.0, 'mean': 0.928, 'std': 0.343, 'min': 0.0, '25%': 1.0, '50%': 1.0, '75%': 1.0, 'max': 3.0}"
+ExternalSourceFeatures.create_external_source_features,PASS,"['EXT_SOURCE_MEAN', 'EXT_SOURCE_MIN', 'EXT_SOURCE_MAX', 'EXT_SOURCE_STD', 'EXT_SOURCE_PRODUCT']"
+TimeFeatures.create_time_since_features,PASS,"['YEARS_LAST_PHONE_CHANGE', 'YEARS_REGISTRATION', 'YEARS_ID_PUBLISH']"
+PolynomialFeatureCreator.create_polynomial_features,PASS,"(20000, 125)"
+FeatureEngineeringPipeline.apply_all_transformations,PASS,"((20000, 122), (20000, 145), {'float64': 86, 'int64': 42, 'object': 16, 'category': 1})"
+  -> AGE_GROUP dtype produced by the pipeline,PASS,category
+END-TO-END documented pipeline (examples.py Example 1 logic),FAIL,ValueError: could not convert string to float: '25-35'
+ModelFactory.create_model('logistic'),PASS,LogisticRegression
+ModelFactory.create_model('decision_tree'),PASS,DecisionTreeClassifier
+ModelFactory.create_model('rf'),PASS,RandomForestClassifier
+ModelFactory.create_model('gb'),PASS,GradientBoostingClassifier
+ModelFactory.create_model('xgb'),PASS,XGBClassifier
+ModelFactory.create_model('lgb'),PASS,LGBMClassifier
+ModelFactory.create_model('catboost'),PASS,CatBoostClassifier
+ModelFactory.create_model('mlp'),PASS,MLPClassifier
+ModelEvaluator.calculate_metrics,PASS,"{'accuracy': 0.504, 'precision': 0.542, 'recall': 0.497, 'f1_score': 0.518, 'roc_auc': 0.517, 'avg_precision': 0.556}"
+ModelEvaluator.get_classification_report,PASS,              precision    recall  f1-score   support    No 
+BusinessMetrics.calculate_business_cost,PASS,"{'false_positives': np.int64(226), 'false_negatives': np.int64(270), 'fp_cost': np.int64(226000), 'fn_cost': np.int64(1350000), 'total_cost': np.int64(1576000),"
+ConfusionMatrixPlotter.plot_confusion_matrix,PASS,Figure
+ROCCurvePlotter.plot_roc_curve,PASS,Figure
+ROCCurvePlotter.plot_multiple_roc_curves,PASS,Figure
+PrecisionRecallPlotter.plot_precision_recall_curve,PASS,Figure
+ModelComparison.create_comparison_table,PASS,"(2, 6)"
+ModelComparison.plot_model_comparison,PASS,Figure
+DataDistributionPlots.plot_numerical_distribution,PASS,Figure
+DataDistributionPlots.plot_categorical_distribution,PASS,Figure
+CorrelationPlots.plot_correlation_heatmap,PASS,Figure
+FeatureImportancePlots.plot_feature_importance,PASS,Figure
+FeatureImportancePlots.plot_feature_importance_comparison,PASS,Figure
+InteractivePlots.create_interactive_scatter,PASS,Figure
+InteractivePlots.create_interactive_histogram,PASS,Figure
+ReportGenerator.create_summary_report,PASS,Figure
+ModelSaver.save_model + load_model,PASS,True
+ModelTrainer.cross_validate_model,PASS,"{'mean_score': np.float64(0.5579493029499214), 'std_score': np.float64(0.018322091309148372), 'all_scores': array([0.57620363, 0.564748  , 0.53289627])}"

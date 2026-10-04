@@ -1,0 +1,255 @@
+{
+  "best_model": {
+    "file": "best_model.joblib",
+    "size_bytes": 1082100,
+    "md5": "5719fef90a8d96c0866ab937399064bf",
+    "class": "lightgbm.sklearn.LGBMClassifier",
+    "params": {
+      "boosting_type": "gbdt",
+      "class_weight": "balanced",
+      "colsample_bytree": 0.8,
+      "importance_type": "split",
+      "learning_rate": 0.05,
+      "max_depth": 6,
+      "min_child_samples": 20,
+      "min_child_weight": 0.001,
+      "min_split_gain": 0.0,
+      "n_estimators": 300,
+      "n_jobs": null,
+      "num_leaves": 31,
+      "objective": null,
+      "random_state": 42,
+      "reg_alpha": 0.0,
+      "reg_lambda": 0.0,
+      "subsample": 0.8,
+      "subsample_for_bin": 200000,
+      "subsample_freq": 0,
+      "verbose": -1
+    },
+    "n_features_in_": 153,
+    "feature_name_head": [
+      "NAME_CONTRACT_TYPE",
+      "FLAG_OWN_CAR",
+      "FLAG_OWN_REALTY",
+      "CNT_CHILDREN",
+      "AMT_INCOME_TOTAL"
+    ],
+    "n_feature_name_": 153,
+    "classes_": [
+      0,
+      1
+    ],
+    "n_estimators": 300,
+    "n_iter_": 300,
+    "best_iteration_": 0
+  },
+  "catboost": {
+    "file": "catboost.joblib",
+    "size_bytes": 355885,
+    "md5": "3bc0b53d34e6c33b3b38cafe9793732c",
+    "class": "catboost.core.CatBoostClassifier",
+    "params": {
+      "iterations": 300,
+      "learning_rate": 0.05,
+      "depth": 6,
+      "verbose": 0,
+      "auto_class_weights": "Balanced",
+      "random_state": 42
+    },
+    "n_features_in_": 0,
+    "classes_": [
+      0,
+      1
+    ],
+    "best_iteration_": "None",
+    "tree_count_": 300
+  },
+  "decision_tree": {
+    "file": "decision_tree.joblib",
+    "size_bytes": 102089,
+    "md5": "184cd1b42ceab7a81386a1273293dcb0",
+    "class": "sklearn.tree._classes.DecisionTreeClassifier",
+    "params": {
+      "ccp_alpha": 0.0,
+      "class_weight": "balanced",
+      "criterion": "gini",
+      "max_depth": 10,
+      "max_features": null,
+      "max_leaf_nodes": null,
+      "min_impurity_decrease": 0.0,
+      "min_samples_leaf": 10,
+      "min_samples_split": 20,
+      "min_weight_fraction_leaf": 0.0,
+      "monotonic_cst": null,
+      "random_state": 42,
+      "splitter": "best"
+    },
+    "n_features_in_": 153,
+    "classes_": [
+      0,
+      1
+    ]
+  },
+  "lightgbm": {
+    "file": "lightgbm.joblib",
+    "size_bytes": 1082100,
+    "md5": "5719fef90a8d96c0866ab937399064bf",
+    "class": "lightgbm.sklearn.LGBMClassifier",
+    "params": {
+      "boosting_type": "gbdt",
+      "class_weight": "balanced",
+      "colsample_bytree": 0.8,
+      "importance_type": "split",
+      "learning_rate": 0.05,
+      "max_depth": 6,
+      "min_child_samples": 20,
+      "min_child_weight": 0.001,
+      "min_split_gain": 0.0,
+      "n_estimators": 300,
+      "n_jobs": null,
+      "num_leaves": 31,
+      "objective": null,
+      "random_state": 42,
+      "reg_alpha": 0.0,
+      "reg_lambda": 0.0,
+      "subsample": 0.8,
+      "subsample_for_bin": 200000,
+      "subsample_freq": 0,
+      "verbose": -1
+    },
+    "n_features_in_": 153,
+    "feature_name_head": [
+      "NAME_CONTRACT_TYPE",
+      "FLAG_OWN_CAR",
+      "FLAG_OWN_REALTY",
+      "CNT_CHILDREN",
+      "AMT_INCOME_TOTAL"
+    ],
+    "n_feature_name_": 153,
+    "classes_": [
+      0,
+      1
+    ],
+    "n_estimators": 300,
+    "n_iter_": 300,
+    "best_iteration_": 0
+  },
+  "logistic_regression": {
+    "file": "logistic_regression.joblib",
+    "size_bytes": 6015,
+    "md5": "ba7480cb93b53f6f2d61eb775bf30e2e",
+    "class": "sklearn.linear_model._logistic.LogisticRegression",
+    "params": {
+      "C": 1.0,
+      "class_weight": "balanced",
+      "dual": false,
+      "fit_intercept": true,
+      "intercept_scaling": 1,
+      "l1_ratio": 0.0,
+      "max_iter": 1000,
+      "n_jobs": null,
+      "penalty": "deprecated",
+      "random_state": 42,
+      "solver": "lbfgs",
+      "tol": 0.0001,
+      "verbose": 0,
+      "warm_start": false
+    },
+    "n_features_in_": 153,
+    "classes_": [
+      0,
+      1
+    ],
+    "n_iter_": [
+      1000
+    ]
+  },
+  "random_forest": {
+    "file": "random_forest.joblib",
+    "size_bytes": 88000377,
+    "md5": "a2723cd951c6f69364ffec5bec72ff04",
+    "class": "sklearn.ensemble._forest.RandomForestClassifier",
+    "params": {
+      "bootstrap": true,
+      "ccp_alpha": 0.0,
+      "class_weight": "balanced",
+      "criterion": "gini",
+      "max_depth": 15,
+      "max_features": "sqrt",
+      "max_leaf_nodes": null,
+      "max_samples": null,
+      "min_impurity_decrease": 0.0,
+      "min_samples_leaf": 5,
+      "min_samples_split": 10,
+      "min_weight_fraction_leaf": 0.0,
+      "monotonic_cst": null,
+      "n_estimators": 200,
+      "n_jobs": -1,
+      "oob_score": false,
+      "random_state": 42,
+      "verbose": 0,
+      "warm_start": false
+    },
+    "n_features_in_": 153,
+    "classes_": [
+      0,
+      1
+    ],
+    "n_estimators": 200
+  },
+  "xgboost": {
+    "file": "xgboost.joblib",
+    "size_bytes": 1326267,
+    "md5": "7aedc1f43b6dee86783e2f45b5408027",
+    "class": "xgboost.sklearn.XGBClassifier",
+    "params": {
+      "objective": "binary:logistic",
+      "base_score": null,
+      "booster": null,
+      "callbacks": null,
+      "colsample_bylevel": null,
+      "colsample_bynode": null,
+      "colsample_bytree": 0.8,
+      "device": null,
+      "early_stopping_rounds": null,
+      "enable_categorical": false,
+      "eval_metric": "auc",
+      "feature_types": null,
+      "gamma": null,
+      "grow_policy": null,
+      "importance_type": null,
+      "interaction_constraints": null,
+      "learning_rate": 0.05,
+      "max_bin": null,
+      "max_cat_threshold": null,
+      "max_cat_to_onehot": null,
+      "max_delta_step": null,
+      "max_depth": 6,
+      "max_leaves": null,
+      "min_child_weight": null,
+      "missing": NaN,
+      "monotone_constraints": null,
+      "multi_strategy": null,
+      "n_estimators": 300,
+      "n_jobs": null,
+      "num_parallel_tree": null,
+      "random_state": 42,
+      "reg_alpha": null,
+      "reg_lambda": null,
+      "sampling_method": null,
+      "scale_pos_weight": 11.38746619094205,
+      "subsample": 0.8,
+      "tree_method": null,
+      "validate_parameters": null,
+      "verbosity": 0,
+      "use_label_encoder": false
+    },
+    "n_features_in_": 153,
+    "classes_": [
+      0,
+      1
+    ],
+    "n_estimators": 300
+  },
+  "_best_model_equals_lightgbm": true
+}

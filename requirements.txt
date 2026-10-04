@@ -1,0 +1,36 @@
+# Data Manipulation and Analysis
+pandas==2.1.4
+numpy==1.26.2
+scipy==1.11.4
+
+# Visualization
+matplotlib==3.8.2
+seaborn==0.13.0
+plotly==5.18.0
+
+# Machine Learning
+scikit-learn==1.3.2
+xgboost==2.0.3
+lightgbm==4.1.0
+catboost==1.2.2
+
+# Imbalanced Learning
+imbalanced-learn==0.11.0
+
+# Model Interpretation
+shap==0.44.0
+
+# Progress bars
+tqdm==4.66.1
+
+# Jupyter and Notebook
+jupyter==1.0.0
+notebook==7.0.6
+ipywidgets==8.1.1
+
+# Utilities
+joblib==1.3.2
+python-dotenv==1.0.0
+
+# Optional: Dashboard (if needed)
+streamlit==1.29.0

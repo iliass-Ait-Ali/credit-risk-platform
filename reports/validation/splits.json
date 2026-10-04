@@ -1,0 +1,58 @@
+{
+  "generated_at": "2026-08-19T18:01:06+00:00",
+  "protocol": {
+    "random_seed": 42,
+    "train": 0.7,
+    "validation": 0.15,
+    "test": 0.15,
+    "stratified_on": "TARGET"
+  },
+  "summary": {
+    "seed": 42,
+    "sha256": "32b6b9209253b6c21d5aaef20a557e195e06c5b3609cb37279b9f4ec16da2fb6",
+    "sizes": {
+      "train": 215258,
+      "validation": 46127,
+      "test": 46126
+    },
+    "shares": {
+      "train": 0.700001,
+      "validation": 0.150001,
+      "test": 0.149998
+    },
+    "event_rates": {
+      "train": 0.08073102974105492,
+      "validation": 0.08073362672621241,
+      "test": 0.08071369726401596
+    },
+    "total": 307511,
+    "temporal_split": "NOT AVAILABLE - dataset carries no absolute dates (ADR-005)"
+  },
+  "checks": [
+    {
+      "check": "every_applicant_assigned_once",
+      "status": "PASS",
+      "detail": "307511 of 307511"
+    },
+    {
+      "check": "shares_match_the_protocol",
+      "status": "PASS",
+      "detail": {
+        "train": 0.700001,
+        "validation": 0.150001,
+        "test": 0.149998
+      }
+    },
+    {
+      "check": "stratification_preserves_the_event_rate",
+      "status": "PASS",
+      "detail": {
+        "base_rate": 0.08072881945686496,
+        "train": 0.08073102974105492,
+        "validation": 0.08073362672621241,
+        "test": 0.08071369726401596
+      }
+    }
+  ],
+  "status": "PASS"
+}

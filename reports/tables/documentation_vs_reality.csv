@@ -1,0 +1,29 @@
+documented_claim,stated_in,verdict,repository_evidence
+"""307,511 clients""",README.md,CONFIRMED,"application_train.csv has 307,511 rows"
+"""122 variables in the main table + 7 relational tables""",README.md,CONFIRMED,122 columns; 8 CSV tables total (7 besides application_train)
+"""92% non-default / 8% default""",README.md,CONFIRMED,91.93% / 8.07%
+"Notebook list ""01_EDA, 02_Preprocessing, 03_Modeling, 04_Results_Analysis""",README.md,CONTRADICTED,the fourth notebook on disk is 04_SHAP_Interpretability.ipynb; no 04_Results_Analysis.ipynb exists
+"""Neural Networks (MLP)"" among models tested",README.md §Phase 5,CONTRADICTED,MLPClassifier is defined in src/modeling.py but never instantiated in any notebook; no MLP artefact exists in models/
+"""Ensembles (Stacking, Blending)"" among models tested",README.md §Phase 5,CONTRADICTED,no StackingClassifier / VotingClassifier appears in any notebook or module
+"Under-sampling ""NearMiss, Tomek Links, ENN"" used",README.md §Phase 4,PARTIALLY CONTRADICTED,"imported in 02_Preprocessing cell 2 but never called; only SMOTE was applied, and its output was never used for training"
+"""Résultats seront disponibles après exécution""",README.md §Résultats,OUTDATED,results exist in reports/results/ and are reproduced exactly by this audit; the README was never updated
+"""Only 01_EDA.ipynb exists; create 02/03/04 next""",PROJECT_SUMMARY.md,OUTDATED,all four notebooks exist and have stored outputs
+"""04_Optimization.ipynb — hyper-parameter tuning""",QUICKSTART.md §Workflow,CONTRADICTED,no such notebook; the tuning cell inside 03_Modeling raised ValueError on all 60 fits
+"""Optimisation d'hyperparamètres"" as a demonstrated skill",PROJECT_SUMMARY.md,CONTRADICTED,RandomizedSearchCV failed with LightGBMError; the tuned model was never fitted
+"Success criterion ""ROC-AUC > 0.75 on the test set""",PROJECT_SUMMARY.md,MET,recomputed test ROC-AUC = 0.7711 for LightGBM
+"Success criterion ""Recall > 60% for the positive class""",PROJECT_SUMMARY.md,MET,recomputed test recall = 0.6778 at threshold 0.50
+"Success criterion ""comparison of >= 5 algorithms""",PROJECT_SUMMARY.md,MET,"six models were fitted, scored and persisted"
+"Success criterion ""SHAP interpretability analysis""",PROJECT_SUMMARY.md,MET,04_SHAP_Interpretability.ipynb ran TreeExplainer on 500 test rows
+"Success criterion ""reproducible, industrialisable pipeline""",PROJECT_SUMMARY.md,NOT MET,"no saved preprocessing pipeline, no tests, no environment lock, no entry point; notebooks contain interleaved execution states"
+"""RANDOM_STATE=42 partout"" (everywhere)",PROJECT_SUMMARY.md,MOSTLY CONFIRMED,"seed 42 is set in all four notebooks and every model; but np.random.seed does not cover LightGBM/XGBoost thread scheduling, and no environment lock exists"
+"""Les fichiers CSV sont dans .gitignore"" (data not versioned)",PROJECT_SUMMARY.md,CONFIRMED but moot,".gitignore excludes *.csv and models/*.joblib, yet there is no .git directory - the project was never placed under version control"
+"Structure diagram names the project ""copilote analytics project""","README.md, PROJECT_SUMMARY.md",STALE PATH,notebook outputs embed the absolute path C:\Users\...\Desktop\copilote analytics project; the folder is now CreditRisk_ML_Project_Full
+"""Date de création: Janvier 2026""",PROJECT_SUMMARY.md,CORROBORATED,"notebooks/catboost_info/tmp carries an mtime of 2026-01-11 00:03, the only surviving original timestamp"
+"""streamlit==1.29.0  # Optional: Dashboard (if needed)""",requirements.txt,UNUSED DEPENDENCY,no streamlit import anywhere in the repository
+"GUIDE_INSTALLATION quotes ""AUC ROC 0.7711, Recall 0.6778, Precision 0.1797, F1 0.28""",GUIDE_INSTALLATION.md,CONFIRMED EXACTLY,independently recomputed from best_model.joblib and X_test_scaled.csv to 16 decimal places
+"GUIDE_INSTALLATION says ""pip install -r requirements.txt""",GUIDE_INSTALLATION.md,INCONSISTENT,the same document ships requirements_share.txt and the installers use it; requirements.txt pins versions that conflict with the Python 3.13 kernel actually used
+"COMMANDS.md: ""pytest tests/""",COMMANDS.md,CONTRADICTED,there is no tests/ directory and no test function anywhere in the repository
+COMMANDS.md reads data from data/raw/application_train.csv,COMMANDS.md,WRONG PATH,the file actually lives at data/raw/home-credit-default-risk/application_train.csv
+src/feature_engineering.py defines CREDIT_DURATION_YEARS = AMT_CREDIT/(AMT_ANNUITY*12+1),src/feature_engineering.py,DIVERGES FROM PIPELINE,"02_Preprocessing computes CREDIT_DURATION = AMT_CREDIT/(AMT_ANNUITY+1) - no /12 - so the shipped feature counts instalments, not years"
+src/data_processing.DataSplitter default split is 60/20/20,src/data_processing.py,DIVERGES FROM PIPELINE,the notebook splits 70/15/15; config.py also declares 70/15/15
+config.py MODEL_PARAMS (e.g. decision_tree min_samples_split=20),config.py,NEVER LOADED,"config.py is imported by no notebook and no module; the notebooks hard-code their own hyper-parameters, which mostly - but not exactly - match"

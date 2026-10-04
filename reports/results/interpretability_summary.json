@@ -1,0 +1,15 @@
+{
+  "model": "LGBMClassifier",
+  "n_features": 153,
+  "sample_size": 500,
+  "shap_available": true,
+  "top_5_features": [
+    "EXT_SOURCE_MEAN",
+    "PAYMENT_RATE",
+    "AMT_GOODS_PRICE",
+    "EXT_SOURCE_PROD",
+    "CODE_GENDER_M"
+  ],
+  "features_for_80_pct": 25,
+  "features_for_95_pct": 55
+}

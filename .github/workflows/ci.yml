@@ -1,0 +1,120 @@
+name: CI
+
+# Two lanes, deliberately separated:
+#
+#   fast  - lint, types and every test that needs no data. Runs on every push,
+#           finishes in a couple of minutes, and is the gate for merging.
+#   heavy - the data-dependent suite. It needs the 2.5 GB Kaggle download, so it
+#           cannot run on a hosted runner without credentials; it is wired up as
+#           a manual/self-hosted job rather than pretended to be green.
+#
+# Training is NOT in CI. A 6-model benchmark on 215k rows takes ~9 minutes and
+# would make the pipeline useless as a merge gate; model regression is enforced
+# instead by asserting against the committed benchmark record.
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  fast:
+    name: lint, types, fast tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev,explain,tuning]"
+
+      - name: Lint
+        run: python -m ruff check src scripts tests api
+
+      - name: Type check
+        run: python -m mypy
+
+      - name: Unit tests
+        # Data-dependent tests skip themselves when the artefacts are absent, so
+        # this lane is genuinely green rather than green-because-skipped: the
+        # unit layer alone covers metrics, contracts, features, pipeline,
+        # scorecard, calibration and decisioning.
+        run: python -m pytest tests/unit -q --junitxml=junit-unit.xml
+
+      - name: Schema and declaration invariants
+        run: python -m pytest tests/unit/test_contracts.py tests/unit/test_feature_specs.py -q
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: junit-unit
+          path: junit-unit.xml
+
+  api:
+    name: API contract
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]" fastapi uvicorn httpx
+      - name: Import the app without artefacts
+        # The service must degrade to /ready = not_ready rather than crashing on
+        # import when no model has been trained. That is the behaviour a fresh
+        # clone gets, so it is worth asserting.
+        run: |
+          python - <<'PY'
+          from fastapi.testclient import TestClient
+          from api.main import app
+          with TestClient(app) as client:
+              assert client.get("/health").status_code == 200
+              ready = client.get("/ready").json()
+              print("ready:", ready)
+              assert ready["status"] in {"ready", "not_ready"}
+          PY
+
+  heavy:
+    name: data-dependent suite
+    # Needs the Kaggle dataset (2.5 GB) and a built feature store, so it runs on
+    # demand rather than claiming a green tick it has not earned.
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev,explain,tuning]"
+      - name: Build feature store
+        run: |
+          python scripts/build_bronze.py
+          python scripts/build_silver.py
+          python scripts/build_gold.py
+      - name: Data contracts
+        run: python scripts/validate_data.py
+      - name: Full suite
+        run: python -m pytest -q

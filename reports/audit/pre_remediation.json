@@ -1,0 +1,34 @@
+{
+  "captured_on": "2026-10-04",
+  "purpose": "Immutable starting point for the BCG X portfolio remediation.",
+  "repository_state": {
+    "git_repository_present": false,
+    "source_files_modified_by_capture": false
+  },
+  "sha256": {
+    "pyproject.toml": "71d2503b62fc8ea54b79098ae35f2b6ab1a726f30c8d2294e693aaa05c263bd4",
+    "README.md": "53f2305216f9207c8eb76980d5f31ca8b2971b12c512941ad5ee68e57ab0cca4",
+    "docker-compose.yml": "5dec6bd93cf7b899f8beb1fe320f93b8872666167912470d940027023038162a",
+    "Dockerfile": "33e7fe3098e02bdc9c01b075087042c60a9ebf31326675d5317b5bb83a9bdc0c",
+    "configs/experiment.yaml": "bc68230f96d231975159f58ba0c6fc9ad484d9ce541a651554e9ccd304ca868a",
+    "configs/policy.yaml": "92cb06822099afc4a3dd2d30a6614de31d64c211c136551ee4630ac16c34fea3",
+    "reports/data/gold_manifest.json": "ffa1f51cb2f4953c2d5595cbced344b10cae6c7a4b0b69697460a95c17db0742",
+    "reports/validation/splits.json": "93232c5e834e130bc71bacafc01193ed3ef612f0aba685b3f26eec4c427b77bd",
+    "reports/models/benchmark.json": "ead9f928e037243d9d8bc863327f7eb674391f95c7e2afdf28627a108159c921",
+    "reports/calibration/calibration.json": "2d2b6b62c4ee128247fd5019ce15fdf9f7eac5770401511130f8782bb2c1b955",
+    "reports/decisioning/threshold_lab.json": "76ae3bb70a90427b66b2274a696d29eaeb6a3531a1bad76c3b2d122bd25a7a77",
+    "artifacts/models/lightgbm_calibrated.joblib": "93c1e44e3dca1dfc9f4d0680fe8bf448f2cc3b260582d780627695dbebceab88",
+    "artifacts/policy/policy-v1.json": "c12654a5a5b026c91475087c5ece80c81a40339b05dbd65b1989922d6154661e"
+  },
+  "sqlite_counts": {
+    "model_versions": 7,
+    "policy_versions": 1,
+    "prediction_events": 61,
+    "explanation_events": 16,
+    "human_reviews": 1,
+    "validation_runs": 1,
+    "monitoring_snapshots": 1,
+    "system_events": 1
+  },
+  "known_test_side_effect": "The pre-remediation API E2E suite wrote into artifacts/platform.db; remediation must isolate all test databases."
+}

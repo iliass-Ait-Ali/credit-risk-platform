@@ -1,0 +1,17 @@
+column,nunique,missing,top,top_freq,all_categories
+NAME_CONTRACT_TYPE,2,0,Cash loans,278232,Cash loans | Revolving loans
+CODE_GENDER,3,0,F,202448,F | M | XNA
+FLAG_OWN_CAR,2,0,N,202924,N | Y
+FLAG_OWN_REALTY,2,0,Y,213312,Y | N
+NAME_TYPE_SUITE,7,1292,Unaccompanied,248526,"Unaccompanied | Family | Spouse, partner | Children | Other_B | nan | Other_A | Group of people"
+NAME_INCOME_TYPE,8,0,Working,158774,Working | Commercial associate | Pensioner | State servant | Unemployed | Student | Businessman | Maternity leave
+NAME_EDUCATION_TYPE,5,0,Secondary / secondary special,218391,Secondary / secondary special | Higher education | Incomplete higher | Lower secondary | Academic degree
+NAME_FAMILY_STATUS,6,0,Married,196432,Married | Single / not married | Civil marriage | Separated | Widow | Unknown
+NAME_HOUSING_TYPE,6,0,House / apartment,272868,House / apartment | With parents | Municipal apartment | Rented apartment | Office apartment | Co-op apartment
+OCCUPATION_TYPE,18,96391,nan,96391,nan | Laborers | Sales staff | Core staff | Managers | Drivers | High skill tech staff | Accountants | Medicine staff | Security staff | Cooking staff | Cleaning staff | Private service staff | Low-skill Laborers | Waiters/barmen staff | Secretaries | Realty agents | HR staff | IT staff
+WEEKDAY_APPR_PROCESS_START,7,0,TUESDAY,53901,TUESDAY | WEDNESDAY | MONDAY | THURSDAY | FRIDAY | SATURDAY | SUNDAY
+ORGANIZATION_TYPE,58,0,Business Entity Type 3,67992,Business Entity Type 3 | XNA | Self-employed | Other | Medicine | Business Entity Type 2 | Government | School | Trade: type 7 | Kindergarten | Construction | Business Entity Type 1 | Transport: type 4 | Trade: type 3 | Industry: type 9 | Industry: type 3 | Security | Housing | Industry: type 11 | Military | Bank | Agriculture | Police | Transport: type 2 | Postal | Security Ministries | Trade: type 2 | Restaurant | Services | University | Industry: type 7 | Transport: type 3 | Industry: type 1 | Hotel | Electricity | Industry: type 4 | Trade: type 6 | Industry: type 5 | Insurance | Telecom | Emergency | Industry: type 2 | Advertising | Realtor | Culture | Industry: type 12 | Trade: type 1 | Mobile | Legal Services | Cleaning | Transport: type 1 | Industry: type 6 | Industry: type 10 | Religion | Industry: type 13 | Trade: type 4 | Trade: type 5 | Industry: type 8
+FONDKAPREMONT_MODE,4,210295,nan,210295,nan | reg oper account | reg oper spec account | not specified | org spec account
+HOUSETYPE_MODE,3,154297,nan,154297,nan | block of flats | specific housing | terraced house
+WALLSMATERIAL_MODE,7,156341,nan,156341,"nan | Panel | Stone, brick | Block | Wooden | Mixed | Monolithic | Others"
+EMERGENCYSTATE_MODE,2,145755,No,159428,No | nan | Yes

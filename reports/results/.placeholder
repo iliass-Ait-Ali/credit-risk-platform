@@ -1,0 +1,3 @@
+# Ce dossier contiendra les tableaux de résultats
+# Format: .csv, .xlsx
+# Exemple: model_comparison.csv, metrics_summary.xlsx

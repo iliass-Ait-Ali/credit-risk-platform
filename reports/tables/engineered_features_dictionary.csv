@@ -1,0 +1,13 @@
+feature,type,definition,created_in,lgbm_gain_importance,lgbm_rank,shap_mean_abs,shap_rank
+DAYS_EMPLOYED_ANOMALY,binary flag,"1 when DAYS_EMPLOYED == 365243 (the sentinel used for pensioners/unemployed), 0 otherwise",02_Preprocessing cell 12,0,151,0.0,151
+CREDIT_INCOME_RATIO,ratio,AMT_CREDIT / (AMT_INCOME_TOTAL + 1) - loan size relative to income,02_Preprocessing cell 20,184,18,0.01796,33
+ANNUITY_INCOME_RATIO,ratio,AMT_ANNUITY / (AMT_INCOME_TOTAL + 1) - debt-service-to-income,02_Preprocessing cell 20,220,14,0.02991,24
+PAYMENT_RATE,ratio,AMT_ANNUITY / (AMT_CREDIT + 1) - instalment as a share of principal; inverse proxy for tenor,02_Preprocessing cell 20,603,1,0.1471,2
+CREDIT_DURATION,ratio,"AMT_CREDIT / (AMT_ANNUITY + 1) - implied number of instalments (NOT years: no /12 term, unlike src/feature_engineering.py)",02_Preprocessing cell 20,376,3,0.0573,16
+AGE_YEARS,numeric,DAYS_BIRTH / 365 after abs(); age in years,02_Preprocessing cell 20,85,28,0.01367,40
+EMPLOYED_LIFE_RATIO,ratio,DAYS_EMPLOYED / (DAYS_BIRTH + 1) - share of life spent in the current job,02_Preprocessing cell 20,199,17,0.04709,18
+EXT_SOURCE_MEAN,aggregate,row-wise mean of EXT_SOURCE_1..3 (after median imputation),02_Preprocessing cell 20,336,5,0.42459,1
+EXT_SOURCE_STD,aggregate,row-wise std of EXT_SOURCE_1..3 - disagreement between bureaux,02_Preprocessing cell 20,184,19,0.01157,41
+EXT_SOURCE_PROD,aggregate,row-wise product of EXT_SOURCE_1..3,02_Preprocessing cell 20,288,8,0.12099,4
+DOCUMENTS_PROVIDED_RATIO,ratio,sum(FLAG_DOCUMENT_2..21) / 20,02_Preprocessing cell 20,95,27,0.04982,17
+CHILDREN_RATIO,ratio,CNT_CHILDREN / (CNT_FAM_MEMBERS + 1),02_Preprocessing cell 20,8,95,0.00109,97

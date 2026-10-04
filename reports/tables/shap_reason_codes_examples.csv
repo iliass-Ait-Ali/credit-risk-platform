@@ -1,0 +1,4 @@
+applicant,predicted_score,actual_outcome,top_3_reasons_increasing_risk,top_3_reasons_decreasing_risk
+highest risk,0.9072,repaid,EXT_SOURCE_MEAN (+0.789) | EXT_SOURCE_PROD (+0.348) | PAYMENT_RATE (+0.218),AMT_REQ_CREDIT_BUREAU_YEAR (-0.036) | CODE_GENDER_M (-0.062) | AMT_CREDIT (-0.068)
+median risk,0.3529,repaid,CODE_GENDER_M (+0.166) | EXT_SOURCE_1 (+0.147) | NAME_FAMILY_STATUS_Married (+0.140),AMT_GOODS_PRICE (-0.172) | FLAG_OWN_CAR (-0.189) | CREDIT_DURATION (-0.270)
+lowest risk,0.036,repaid,AMT_ANNUITY (+0.142) | NAME_FAMILY_STATUS_Married (+0.081) | AMT_CREDIT (+0.066),EXT_SOURCE_PROD (-0.429) | PAYMENT_RATE (-0.631) | EXT_SOURCE_MEAN (-0.816)

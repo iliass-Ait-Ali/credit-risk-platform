@@ -1,0 +1,14 @@
+capability,result
+Flask,NOT FOUND anywhere
+FastAPI,1 file(s): Claude Master Prompt — Maximum-Detail Project Report.md
+Django,1 file(s): Claude Master Prompt — Maximum-Detail Project Report.md
+Streamlit,"2 file(s): Claude Master Prompt — Maximum-Detail Project Report.md, requirements.txt"
+Dash/Plotly Dash,NOT FOUND anywhere
+Gradio,NOT FOUND anywhere
+SQL / DB driver,NOT FOUND anywhere
+HTTP server / route,NOT FOUND anywhere
+pytest / unittest,NOT FOUND anywhere
+Docker,1 file(s): Claude Master Prompt — Maximum-Detail Project Report.md
+CI config,NOT FOUND anywhere
+MLflow / DVC / W&B,1 file(s): Claude Master Prompt — Maximum-Detail Project Report.md
+joblib model load (inference),"2 file(s): notebooks/04_SHAP_Interpretability.ipynb, src/modeling.py"

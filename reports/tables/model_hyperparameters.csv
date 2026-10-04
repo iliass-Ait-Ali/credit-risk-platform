@@ -1,0 +1,8 @@
+artifact,class,size_kb,n_features_in_,key_params
+best_model,LGBMClassifier,1056.7,153,"{""class_weight"": ""balanced"", ""colsample_bytree"": 0.8, ""learning_rate"": 0.05, ""max_depth"": 6, ""min_child_samples"": 20, ""n_estimators"": 300, ""n_jobs"": null, ""num_leaves"": 31, ""random_state"": 42, ""subsample"": 0.8, ""verbose"": -1}"
+catboost,CatBoostClassifier,347.5,0,"{""iterations"": 300, ""learning_rate"": 0.05, ""depth"": 6, ""verbose"": 0, ""auto_class_weights"": ""Balanced"", ""random_state"": 42}"
+decision_tree,DecisionTreeClassifier,99.7,153,"{""class_weight"": ""balanced"", ""criterion"": ""gini"", ""max_depth"": 10, ""min_samples_leaf"": 10, ""min_samples_split"": 20, ""random_state"": 42}"
+lightgbm,LGBMClassifier,1056.7,153,"{""class_weight"": ""balanced"", ""colsample_bytree"": 0.8, ""learning_rate"": 0.05, ""max_depth"": 6, ""min_child_samples"": 20, ""n_estimators"": 300, ""n_jobs"": null, ""num_leaves"": 31, ""random_state"": 42, ""subsample"": 0.8, ""verbose"": -1}"
+logistic_regression,LogisticRegression,5.9,153,"{""C"": 1.0, ""class_weight"": ""balanced"", ""max_iter"": 1000, ""n_jobs"": null, ""penalty"": ""deprecated"", ""random_state"": 42, ""solver"": ""lbfgs"", ""verbose"": 0}"
+random_forest,RandomForestClassifier,85937.9,153,"{""bootstrap"": true, ""class_weight"": ""balanced"", ""criterion"": ""gini"", ""max_depth"": 15, ""min_samples_leaf"": 5, ""min_samples_split"": 10, ""n_estimators"": 200, ""n_jobs"": -1, ""random_state"": 42, ""verbose"": 0}"
+xgboost,XGBClassifier,1295.2,153,"{""colsample_bytree"": 0.8, ""learning_rate"": 0.05, ""max_depth"": 6, ""n_estimators"": 300, ""n_jobs"": null, ""random_state"": 42, ""scale_pos_weight"": 11.38746619094205, ""subsample"": 0.8}"

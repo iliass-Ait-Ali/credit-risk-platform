@@ -1,0 +1,151 @@
+{
+  "generated_at": "2026-08-19T19:10:29+00:00",
+  "runtime_seconds": 5.6,
+  "model_artifact": "lightgbm_calibrated.joblib",
+  "costs": {
+    "false_negative": 10.0,
+    "false_positive": 1.0,
+    "true_positive": 0.0,
+    "true_negative": 0.0,
+    "ratio_fn_to_fp": 10.0,
+    "currency": "simulated units",
+    "disclaimer": "SIMULATED ECONOMICS - the cost matrix is invented and configurable; it is not this or any lender's real cost structure"
+  },
+  "optimal": {
+    "threshold": 0.083,
+    "expected_cost": 22256.0,
+    "cost_per_applicant": 0.4824939840006937,
+    "recall": 0.7016648764769066,
+    "precision": 0.18991205756232285,
+    "flag_rate": 0.29828516920675524,
+    "approval_rate": 0.7017148307932448,
+    "default_threshold": {
+      "threshold": 0.5,
+      "expected_cost": 35820.0,
+      "recall": 0.04108485499462943,
+      "flag_rate": 0.005701649792962907
+    },
+    "cost_saving_versus_default": 13564.0,
+    "cost_saving_share": 0.3786711334450028,
+    "disclaimer": "SIMULATED ECONOMICS - the cost matrix is invented and configurable; it is not this or any lender's real cost structure"
+  },
+  "policy": {
+    "version": "policy-v1",
+    "review_threshold": 0.083,
+    "decline_threshold": 0.166,
+    "bands": [
+      {
+        "band": "LOW",
+        "upper_exclusive": 0.0415,
+        "action": "ACCEPT",
+        "description": "well inside appetite"
+      },
+      {
+        "band": "MEDIUM",
+        "upper_exclusive": 0.083,
+        "action": "ACCEPT",
+        "description": "inside appetite, monitored"
+      },
+      {
+        "band": "HIGH",
+        "upper_exclusive": 0.166,
+        "action": "MANUAL_REVIEW",
+        "description": "routed to a human analyst"
+      },
+      {
+        "band": "VERY_HIGH",
+        "upper_exclusive": Infinity,
+        "action": "DECLINE",
+        "description": "outside simulated appetite"
+      }
+    ],
+    "notes": "review threshold chosen by expected-cost minimisation on the validation split with a simulated cost matrix; decline threshold is a multiple of it",
+    "disclaimer": "SIMULATED - not a real lending decision",
+    "metadata": {
+      "model_artifact": "lightgbm_calibrated.joblib",
+      "cost_matrix": {
+        "false_negative": 10.0,
+        "false_positive": 1.0,
+        "true_positive": 0.0,
+        "true_negative": 0.0,
+        "ratio_fn_to_fp": 10.0,
+        "currency": "simulated units",
+        "disclaimer": "SIMULATED ECONOMICS - the cost matrix is invented and configurable; it is not this or any lender's real cost structure"
+      },
+      "decline_multiplier": 2.0,
+      "chosen_on": "validation split"
+    }
+  },
+  "policy_artifact": "artifacts\\policy\\policy-v1.json",
+  "action_rates": {
+    "validation": {
+      "ACCEPT": 0.7017148307932447,
+      "MANUAL_REVIEW": 0.17506015999306263,
+      "DECLINE": 0.12322500921369263
+    },
+    "test": {
+      "ACCEPT": 0.6990200754455188,
+      "MANUAL_REVIEW": 0.17506395525300264,
+      "DECLINE": 0.12591596930147855
+    }
+  },
+  "test_at_threshold": {
+    "threshold": 0.083,
+    "recall": 0.6980929358044587,
+    "precision": 0.18720737592739323,
+    "flag_rate": 0.3009799245544812,
+    "cost_per_applicant": 0.48831461648527946,
+    "tn": 31119,
+    "fp": 11284,
+    "fn": 1124,
+    "tp": 2599
+  },
+  "sensitivity": [
+    {
+      "fn_to_fp_ratio": 2,
+      "optimal_threshold": 0.315,
+      "recall": 0.17078410311493017,
+      "precision": 0.4162303664921466,
+      "flag_rate": 0.033125934918811106,
+      "approval_rate": 0.9668740650811889,
+      "cost_per_applicant": 0.1532291282762807
+    },
+    {
+      "fn_to_fp_ratio": 5,
+      "optimal_threshold": 0.161,
+      "recall": 0.4428034371643394,
+      "precision": 0.27630697050938335,
+      "flag_rate": 0.1293819238190214,
+      "approval_rate": 0.8706180761809786,
+      "cost_per_applicant": 0.3185552929954257
+    },
+    {
+      "fn_to_fp_ratio": 10,
+      "optimal_threshold": 0.083,
+      "recall": 0.7016648764769066,
+      "precision": 0.18991205756232285,
+      "flag_rate": 0.29828516920675524,
+      "approval_rate": 0.7017148307932448,
+      "cost_per_applicant": 0.4824939840006937
+    },
+    {
+      "fn_to_fp_ratio": 20,
+      "optimal_threshold": 0.049,
+      "recall": 0.8426423200859291,
+      "precision": 0.1421066932343085,
+      "flag_rate": 0.47872178984109093,
+      "approval_rate": 0.5212782101589091,
+      "cost_per_applicant": 0.6647733431612721
+    },
+    {
+      "fn_to_fp_ratio": 50,
+      "optimal_threshold": 0.023,
+      "recall": 0.9632116004296455,
+      "precision": 0.10129334688806055,
+      "flag_rate": 0.767706549309515,
+      "approval_rate": 0.23229345069048501,
+      "cost_per_applicant": 0.8384460294404579
+    }
+  ],
+  "status": "PASS"
+}

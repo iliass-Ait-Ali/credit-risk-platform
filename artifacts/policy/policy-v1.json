@@ -1,0 +1,47 @@
+{
+  "version": "policy-v1",
+  "review_threshold": 0.083,
+  "decline_threshold": 0.166,
+  "bands": [
+    {
+      "band": "LOW",
+      "upper_exclusive": 0.0415,
+      "action": "ACCEPT",
+      "description": "well inside appetite"
+    },
+    {
+      "band": "MEDIUM",
+      "upper_exclusive": 0.083,
+      "action": "ACCEPT",
+      "description": "inside appetite, monitored"
+    },
+    {
+      "band": "HIGH",
+      "upper_exclusive": 0.166,
+      "action": "MANUAL_REVIEW",
+      "description": "routed to a human analyst"
+    },
+    {
+      "band": "VERY_HIGH",
+      "upper_exclusive": Infinity,
+      "action": "DECLINE",
+      "description": "outside simulated appetite"
+    }
+  ],
+  "notes": "review threshold chosen by expected-cost minimisation on the validation split with a simulated cost matrix; decline threshold is a multiple of it",
+  "disclaimer": "SIMULATED - not a real lending decision",
+  "metadata": {
+    "model_artifact": "lightgbm_calibrated.joblib",
+    "cost_matrix": {
+      "false_negative": 10.0,
+      "false_positive": 1.0,
+      "true_positive": 0.0,
+      "true_negative": 0.0,
+      "ratio_fn_to_fp": 10.0,
+      "currency": "simulated units",
+      "disclaimer": "SIMULATED ECONOMICS - the cost matrix is invented and configurable; it is not this or any lender's real cost structure"
+    },
+    "decline_multiplier": 2.0,
+    "chosen_on": "validation split"
+  }
+}

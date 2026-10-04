@@ -1,0 +1,9 @@
+file,total_lines,blank,comment_lines,classes,functions_methods,documented,class_names,has_main_guard,prints_emoji
+config.py,226,34,36,0,4,4/4,,True,True
+examples.py,457,106,62,0,6,6/6,,True,True
+src/__init__.py,6,1,0,0,0,0/0,,False,False
+src/data_processing.py,299,61,13,4,9,13/13,"DataLoader, DataCleaner, DataSplitter, DataScaler",True,True
+src/evaluation.py,403,94,10,6,11,17/17,"ModelEvaluator, ConfusionMatrixPlotter, ROCCurvePlotter, PrecisionRecallPlotter, BusinessMetrics, ModelComparison",True,True
+src/feature_engineering.py,341,87,32,6,8,14/14,"FinancialFeatures, DocumentFeatures, ExternalSourceFeatures, TimeFeatures, PolynomialFeatureCreator, FeatureEngineeringPipeline",True,True
+src/modeling.py,392,70,2,7,13,20/20,"BaselineModels, EnsembleModels, BoostingModels, NeuralNetworkModels, ModelTrainer, ModelSaver, ModelFactory",True,True
+src/visualization.py,368,75,10,5,8,13/13,"DataDistributionPlots, CorrelationPlots, FeatureImportancePlots, InteractivePlots, ReportGenerator",True,True

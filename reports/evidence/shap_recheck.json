@@ -1,0 +1,6 @@
+{
+  "expected_value_logodds": -0.5281475042037076,
+  "expected_value_prob": 0.3709490568057415,
+  "max_delta_vs_stored": 9.974659986866641e-17,
+  "additivity_max_error": 6.661338147750939e-15
+}
