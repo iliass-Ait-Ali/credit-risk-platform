@@ -10,10 +10,12 @@ RUN apt-get update \
     && apt-get install -y --no-install-recommends libgomp1 curl \
     && rm -rf /var/lib/apt/lists/*
 
-COPY pyproject.toml README.md LICENSE ./
+COPY --from=ghcr.io/astral-sh/uv:0.9.30 /uv /usr/local/bin/uv
+COPY pyproject.toml uv.lock README.md LICENSE ./
 COPY src ./src
-RUN python -m pip install --upgrade pip \
-    && python -m pip install ".[serving,postgres,explain]"
+# Install exactly the versions in uv.lock, so the image matches the tested environment.
+RUN uv sync --frozen --no-dev --no-editable --extra serving --extra postgres --extra explain
+ENV PATH="/app/.venv/bin:$PATH"
 
 COPY api ./api
 COPY app ./app

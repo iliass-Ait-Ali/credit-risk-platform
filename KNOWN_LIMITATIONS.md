@@ -140,9 +140,6 @@ Each of these was discovered by a test or a validator during construction, not a
 - **Categorical drift was invisible until a simulation caught it.** The first monitoring
   implementation measured only numeric PSI and missed a perturbation that reclassified 30%
   of applicants into a different education band. Categorical PSI was added in response.
-- **The container installs unpinned dependencies.** Docker was built and run on 2026-10-05
-  (see section 7), but the image resolves `pip install .[...]` afresh rather than from `uv.lock`,
-  so it can drift from the tested environment.
 - **Tuning gave a null result on the metric it optimised.** 25 Optuna trials improved
   cross-validated AUC by +0.0066 on a subsample and moved full-split validation AUC by
   -0.00006. The champion was not swapped. What the search did achieve was a 32% reduction in
@@ -179,3 +176,4 @@ Each of these was discovered by a test or a validator during construction, not a
 | Report artefact paths written with Windows backslashes, broke the Linux image | `as_posix()` in every writer; loader normalises | `reports/*/*.json` |
 | `/ready` answered 200 while not ready, so the container healthcheck could never fail | 503 when not ready | `tests/e2e/test_api.py::TestReadinessStatusCode` |
 | Fresh `uv.lock` (pandas 3) silently stopped detecting text columns | `is_text_dtype` helper replaces `dtype == object` | `src/credit_risk/utils/dtypes.py` |
+| Container installed unpinned dependencies | Dockerfile runs `uv sync --frozen`; image reports pandas 3.0.6 / scikit-learn 1.9.1 / lightgbm 4.7.0, identical to the tested environment | `Dockerfile`, `uv.lock` |

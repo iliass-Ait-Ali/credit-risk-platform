@@ -117,8 +117,6 @@ Stated plainly rather than buried in a status table:
    study covered one family.
 3. **The Alembic migration wraps `create_all`.** It is applied and verified on Postgres, but
    there is a single baseline revision; future schema changes need real incremental revisions.
-4. **The container installs unpinned dependencies** (`pip install .[...]`), not `uv.lock`, so the
-   image can drift from the tested environment.
 
 Closed by the 2026-10-05 Docker run (and the defects it surfaced): the image builds, the Postgres
 path works (Postgres rejects the policy's `Infinity` band edge, which SQLite had silently
