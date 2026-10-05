@@ -35,7 +35,7 @@ raw Kaggle CSV  ->  bronze (typed Parquet)  ->  silver (applicant history)  ->  
 | Calibration bias | +0.311 (score called a "probability") | **−0.0003** |
 | Decision threshold | 0.50 (scikit-learn default) | **0.083** (expected-cost minimum) |
 | Reusable inference path | none | persisted pipeline, scores a raw applicant |
-| Tests | 0 | **406** |
+| Tests | 0 | **466** |
 | Leakage analysis | none | 108 features assessed, 1 dropped on measured evidence |
 
 The V0 baseline is reproduced *exactly* (all six documented metrics to 16 decimal places)

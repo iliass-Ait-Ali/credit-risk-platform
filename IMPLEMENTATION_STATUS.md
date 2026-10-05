@@ -6,7 +6,7 @@ tests cover it) · `VERIFIED` (outputs checked against acceptance criteria) · `
 **Nothing is marked `IMPLEMENTED` merely because code exists, and nothing reaches `VERIFIED`
 without an evidence file committed under `reports/`.**
 
-Last updated: 2026-10-05. Test suite: **406 passing** (385 fast + 20 slow, plus the Docker smoke). Lint and types clean across 61 modules.
+Last updated: 2026-10-05. Test suite: **466 passing** (446 fast + 20 slow, 81.6% line+branch coverage on the fast lane, plus the Docker smoke). Lint and types clean across 61 modules.
 
 ---
 
@@ -78,7 +78,7 @@ Last updated: 2026-10-05. Test suite: **406 passing** (385 fast + 20 slow, plus 
 
 | Task | Status | Evidence |
 | --- | --- | --- |
-| Test suite | VERIFIED | **406 tests** across unit / integration / model / e2e |
+| Test suite | VERIFIED | **466 tests** across unit / integration / model / e2e |
 | CI workflow | IMPLEMENTED | `.github/workflows/ci.yml` — fast lane + manual data lane |
 | Monitoring framework | VERIFIED | `reports/monitoring/` — numeric PSI, categorical PSI, data quality |
 | Drift simulation | VERIFIED | 5 perturbations, all detected (after adding categorical PSI) |

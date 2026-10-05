@@ -1303,7 +1303,7 @@ def appendix(document: Document, evidence: dict[str, Any]) -> None:
 
     document.add_heading("Appendix B — Test suite", level=1)
     document.add_paragraph(
-        "The platform ships 406 automated tests across four layers: unit tests for metrics, "
+        "The platform ships 466 automated tests across four layers: unit tests for metrics, "
         "contracts, feature formulas, pipeline, scorecard, calibration, decisioning, "
         "monitoring, counterfactuals, database and assistant; integration tests for the "
         "bronze, silver and gold zones; model-regression tests against the frozen legacy "
