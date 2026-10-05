@@ -334,7 +334,8 @@ def executive_summary(document: Document, evidence: dict[str, Any]) -> None:
         "re-running cells in the correct order. The result is a platform that engineers all "
         "eight tables into an auditable feature store, enforces executable data contracts, "
         "controls leakage by declaration, compares seven models on one split with a paired "
-        "significance test, tests calibration honestly, chooses a threshold on cost, "
+        "significance test (before the feature policy was applied), tests calibration "
+        "honestly, chooses a threshold on cost, "
         "explains each decision deterministically, measures subgroup behaviour, serves "
         "through a versioned API with a persistent audit trail, and grades itself "
         "conservatively."
@@ -413,7 +414,7 @@ def executive_summary(document: Document, evidence: dict[str, Any]) -> None:
             "The interpretable scorecard is genuinely worse than the boosted trees, and the "
             "gap is published rather than argued away.",
             "Hyperparameter tuning did not raise validation performance. It did reduce "
-            "overfitting by roughly a third, which is a different claim and is stated as "
+            "overfitting by roughly two thirds, which is a different claim and is stated as "
             "such.",
         ],
     )
@@ -604,35 +605,56 @@ def leakage_chapter(document: Document, evidence: dict[str, Any]) -> None:
 def modelling_chapter(document: Document, evidence: dict[str, Any]) -> None:
     document.add_heading("5. Champion / challenger modelling", level=1)
     benchmark = evidence["benchmark"]
+    field = evidence.get("benchmark_pre_policy") or benchmark
     if not benchmark:
         document.add_paragraph("Benchmark missing; run `make train`.")
         return
 
-    selection = benchmark["selection"]
-    ranked = sorted(
-        benchmark["models"], key=lambda m: -m["reports"]["validation"]["roc_auc"]
-    )
+    selection = field["selection"]
+    ranked = sorted(field["models"], key=lambda m: -m["reports"]["validation"]["roc_auc"])
     document.add_paragraph(
         "Seven candidates were trained on the identical split, through the identical feature "
         "layout, and scored with the identical metric suite. Only the pipeline flavour "
         "differs: tree models keep NaNs and ordinal codes, linear models impute, one-hot "
-        "encode and scale."
+        "encode and scale. This full-field comparison was run before the feature policy "
+        "(233 inputs, including sex, age, date of birth and family status); its evidence is "
+        "kept in reports/models/benchmark_pre_policy.json."
     )
-    add_table(
-        document,
-        ["Model", "Val ROC-AUC", "Test ROC-AUC", "Brier", "Calib. bias", "Fit (s)"],
+    rows = [
         [
+            model["name"] + (" ★" if model["name"] == selection["champion"] else ""),
+            fmt(model["reports"]["validation"]["roc_auc"]),
+            fmt(model["reports"]["test"]["roc_auc"]),
+            fmt(model["reports"]["test"]["brier"]),
+            f"{model['reports']['test']['calibration_bias']:+.6f}",
+            fmt(model["fit_seconds"], 1),
+        ]
+        for model in ranked
+    ]
+    for model in benchmark["models"]:
+        rows.append(
             [
-                model["name"] + (" ★" if model["name"] == selection["champion"] else ""),
+                model["name"] + " (after feature policy, 229 inputs)",
                 fmt(model["reports"]["validation"]["roc_auc"]),
                 fmt(model["reports"]["test"]["roc_auc"]),
                 fmt(model["reports"]["test"]["brier"]),
                 f"{model['reports']['test']['calibration_bias']:+.6f}",
                 fmt(model["fit_seconds"], 1),
             ]
-            for model in ranked
-        ],
-        "Table 5.1 — ★ marks the selected champion. Source: reports/models/benchmark.json",
+        )
+    add_table(
+        document,
+        ["Model", "Val ROC-AUC", "Test ROC-AUC", "Brier", "Calib. bias", "Fit (s)"],
+        rows,
+        "Table 5.1 — ★ marks the champion selected from the full field. The last row is the "
+        "serving champion retrained under feature policy v1; only LightGBM was retrained. "
+        "Sources: reports/models/benchmark_pre_policy.json, reports/models/benchmark.json",
+    )
+    document.add_paragraph(
+        "Excluding the four demographic attributes cost about 0.0047 test ROC-AUC. The "
+        "post-policy run did not repeat the full field: it is a single explicitly requested "
+        "restricted candidate, so no post-policy paired comparison against other families "
+        "exists. That is a stated limitation, not an omission."
     )
 
     document.add_heading("5.1 A selection rule that was wrong, and how it was caught", level=2)
@@ -660,8 +682,8 @@ def modelling_chapter(document: Document, evidence: dict[str, Any]) -> None:
             ]
             for c in selection.get("paired_comparisons", [])
         ],
-        "Table 5.2 — Paired bootstrap against the highest-AUC model. "
-        "Source: reports/models/benchmark.json",
+        "Table 5.2 — Paired bootstrap against the highest-AUC model (full field, before the "
+        "feature policy). Source: reports/models/benchmark_pre_policy.json",
     )
     add_callout(
         document,
@@ -728,7 +750,8 @@ def scorecard_chapter(document: Document, evidence: dict[str, Any]) -> None:
         document,
         "It is worse, and that is published.",
         f"The scorecard reaches test ROC-AUC {test['roc_auc']:.6f} against the boosted "
-        "trees' 0.785. What it buys is intrinsic interpretability: the explanation is not a "
+        f"trees' {evidence['benchmark']['models'][0]['reports']['test']['roc_auc']:.4f}. "
+        "What it buys is intrinsic interpretability: the explanation is not a "
         "post-hoc approximation of the model, it is the model, and a reviewer can reproduce "
         "any score from the published WoE table with a calculator. A lender that must defend "
         "every decline may rationally pay that price; this report does not decide that for "
@@ -852,10 +875,13 @@ def tuning_chapter(document: Document, evidence: dict[str, Any]) -> None:
             f"The search improved cross-validated AUC by {tuning['improvement']:+.4f} on the "
             "subsample it optimised over, and moved full-split validation AUC by "
             f"{tuned['validation_roc_auc'] - base['validation_roc_auc']:+.6f}, which is "
-            "nothing. Reporting the cross-validated number alone would have overstated the "
-            "result by two orders of magnitude. What the search did achieve is a fall in the "
+            "inside the noise floor. Reporting the cross-validated number alone would have "
+            "overstated the result by two orders of magnitude. What the search did achieve "
+            "is a fall in the "
             f"train-validation gap from {base['overfitting_gap']:.4f} to "
-            f"{tuned['overfitting_gap']:.4f} — roughly a third — by choosing heavier "
+            f"{tuned['overfitting_gap']:.4f} — a "
+            f"{1 - tuned['overfitting_gap'] / base['overfitting_gap']:.0%} "
+            "reduction — by choosing heavier "
             "regularisation. That is a real improvement in the dimension the independent "
             "validator flags, though not in the dimension the objective was measuring.",
         )
@@ -1042,6 +1068,14 @@ def fairness_chapter(document: Document, evidence: dict[str, Any]) -> None:
         "disparate-impact analysis requires business-necessity context this dataset does not "
         "contain.",
         warning=True,
+    )
+    document.add_paragraph(
+        "Feature policy v1 (configs/feature_policy.yaml, ADR-029) excludes sex, age, date of "
+        "birth and family status from model fitting and serving; they are kept only in a "
+        "separate evaluation frame so this analysis can still be computed. Education, income "
+        "and regional population density remain as monitored proxy-risk fields. The exclusion "
+        "removes direct reliance but not correlated inputs, which is why age still shows the "
+        "widest gap below. It is not presented as a fairness control."
     )
     add_table(
         document,
@@ -1334,6 +1368,7 @@ def gather_evidence() -> dict[str, Any]:
         "contracts": read("reports/validation/data_validation.json"),
         "splits": read("reports/validation/splits.json"),
         "benchmark": read("reports/models/benchmark.json"),
+        "benchmark_pre_policy": read("reports/models/benchmark_pre_policy.json"),
         "scorecard": read("reports/scorecard/scorecard.json"),
         "calibration": read("reports/calibration/calibration.json"),
         "tuning": read("reports/tuning/study.json"),
