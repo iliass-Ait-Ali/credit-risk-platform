@@ -24,7 +24,7 @@ jobs:
       - uses: astral-sh/setup-uv@v6
         with:
           enable-cache: true
-      - run: uv sync --locked --extra dev --extra explain --extra serving
+      - run: uv sync --locked --extra dev --extra explain --extra serving --extra tuning --extra tracking
       - run: uv run ruff check src/credit_risk api database scripts tests
       - run: uv run mypy
       - run: uv run pytest tests -m "not slow" -q --cov --cov-report=term-missing --cov-report=xml

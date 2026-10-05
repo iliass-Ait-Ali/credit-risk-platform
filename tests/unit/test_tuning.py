@@ -3,8 +3,8 @@
 from __future__ import annotations
 
 import numpy as np
-import optuna
 import pandas as pd
+import pytest
 from credit_risk.tuning.search import (
     NOISE_FLOOR,
     SPACES,
@@ -14,6 +14,8 @@ from credit_risk.tuning.search import (
     verdict_for,
 )
 from sklearn.linear_model import LogisticRegression
+
+optuna = pytest.importorskip("optuna")
 
 
 class TestVerdict:
