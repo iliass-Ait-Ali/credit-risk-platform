@@ -32,7 +32,6 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
-
 from credit_risk.config.paths import PATHS  # noqa: E402
 from credit_risk.config.settings import load_experiment_config  # noqa: E402
 from credit_risk.explainability.reasons import (  # noqa: E402
@@ -132,7 +131,10 @@ def run(sample: int) -> dict[str, Any]:
         "importance": importance.to_dict(orient="records"),
         "examples": examples,
         "deterministic_reason_codes": deterministic,
-        "template_coverage": template_coverage(explainer.feature_names),
+        "template_coverage": template_coverage(
+            explainer.feature_names,
+            dict(zip(importance["feature"], importance["mean_abs_shap"], strict=True)),
+        ),
         "subgroup_metrics": metrics,
         "disparities": disparities,
         "shap_matrix": shap_matrix,
@@ -187,6 +189,8 @@ def write_explainability(record: dict[str, Any]) -> list[Path]:
         "",
         f"- Template coverage: **{coverage['with_template']} of {coverage['features']}** "
         f"model features ({coverage['coverage']:.1%}).",
+        f"- Cumulative mean absolute SHAP importance covered by templates: "
+        f"**{coverage['importance_coverage']:.1%}** (target: 90%).",
         f"- Determinism check (same applicant scored twice yields identical codes): "
         f"**{'PASS' if record['deterministic_reason_codes'] else 'FAIL'}**.",
         "- Attributes suppressed from *reasons* even when the model uses them: "

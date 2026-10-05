@@ -32,7 +32,6 @@ if __package__ in (None, ""):
 
 import joblib
 import pandas as pd
-
 from credit_risk.config.paths import PATHS
 from credit_risk.features.gold import gold_path
 from credit_risk.governance.validation import run_validation, write_evidence

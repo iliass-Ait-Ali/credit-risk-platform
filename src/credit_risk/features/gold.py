@@ -16,7 +16,6 @@ from pathlib import Path
 from typing import Any
 
 import duckdb
-
 from credit_risk.config.paths import PATHS
 from credit_risk.data.bronze import bronze_relation, quote_path
 from credit_risk.features.application import APPLICATION_FEATURES, application_select_sql

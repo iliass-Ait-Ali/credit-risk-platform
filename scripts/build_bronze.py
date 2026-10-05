@@ -32,7 +32,6 @@ if __package__ in (None, ""):
 import duckdb
 import pandas as pd
 import psutil
-
 from credit_risk.config.paths import PATHS
 from credit_risk.data.bronze import (
     bronze_relation,

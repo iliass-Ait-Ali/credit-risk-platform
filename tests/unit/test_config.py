@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import pytest
-
 from credit_risk.config.paths import PATHS
 from credit_risk.config.settings import SplitConfig, load_experiment_config
 

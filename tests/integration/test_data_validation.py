@@ -9,7 +9,6 @@ from __future__ import annotations
 import json
 
 import pytest
-
 from credit_risk.config.paths import PATHS
 from credit_risk.validation.contracts import CONTRACTS
 

@@ -6,7 +6,6 @@ import json
 
 import pandas as pd
 import pytest
-
 from credit_risk.config.paths import PATHS
 from credit_risk.features.specs import SILVER_BLOCKS, all_features
 

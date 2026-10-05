@@ -10,8 +10,6 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 import pytest
-from sklearn.linear_model import LogisticRegression
-
 from credit_risk.pipelines.preprocessing import (
     ColumnAligner,
     FeatureLayout,
@@ -20,6 +18,7 @@ from credit_risk.pipelines.preprocessing import (
     build_preprocessor,
     infer_layout,
 )
+from sklearn.linear_model import LogisticRegression
 
 
 @pytest.fixture

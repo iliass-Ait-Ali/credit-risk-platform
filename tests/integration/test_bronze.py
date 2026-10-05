@@ -10,7 +10,6 @@ from __future__ import annotations
 import json
 
 import pytest
-
 from credit_risk.config.paths import PATHS
 from credit_risk.data.raw_tables import HISTORY_TABLES, RAW_TABLES
 

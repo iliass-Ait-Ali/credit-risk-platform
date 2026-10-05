@@ -21,7 +21,6 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 import pandas as pd
-
 from credit_risk.config.paths import PATHS
 from credit_risk.config.settings import load_experiment_config
 from credit_risk.features.gold import gold_path

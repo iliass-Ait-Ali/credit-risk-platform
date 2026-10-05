@@ -37,7 +37,6 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
-
 from credit_risk.config.paths import PATHS  # noqa: E402
 from credit_risk.config.settings import load_experiment_config  # noqa: E402
 from credit_risk.features.gold import gold_path  # noqa: E402
@@ -138,7 +137,7 @@ def run(max_features: int) -> dict[str, Any]:
         "example_explanation": example,
         "champion": champion_metrics(),
         "artifact": {
-            "path": str(artefact.relative_to(PATHS.root)),
+            "path": artefact.relative_to(PATHS.root).as_posix(),
             "sha256": file_digest(artefact),
             "bytes": artefact.stat().st_size,
         },

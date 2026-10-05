@@ -37,7 +37,6 @@ import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 import yaml  # noqa: E402
-
 from credit_risk.config.paths import PATHS  # noqa: E402
 from credit_risk.decisioning.policy import build_policy  # noqa: E402
 from credit_risk.decisioning.threshold import (  # noqa: E402
@@ -137,7 +136,7 @@ def run() -> dict[str, Any]:
         "costs": costs.to_dict(),
         "optimal": best,
         "policy": policy.to_dict(),
-        "policy_artifact": str(policy_path.relative_to(PATHS.root)),
+        "policy_artifact": policy_path.relative_to(PATHS.root).as_posix(),
         "action_rates": {"validation": validation_actions, "test": test_actions},
         "test_at_threshold": {
             "threshold": float(test_at_threshold["threshold"]),

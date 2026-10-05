@@ -29,7 +29,6 @@ if __package__ in (None, ""):
 
 import duckdb
 import psutil
-
 from credit_risk.config.paths import PATHS
 from credit_risk.data.bronze import bronze_relation, connect
 from credit_risk.features.silver import (

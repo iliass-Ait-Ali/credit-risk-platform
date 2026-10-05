@@ -48,7 +48,7 @@ class CostMatrix:
         """How many times worse a missed default is than a lost good customer."""
         return self.false_negative / self.false_positive
 
-    def total(self, tn: int, fp: int, fn: int, tp: int) -> float:
+    def total(self, tn: Any, fp: Any, fn: Any, tp: Any) -> Any:
         return (
             tn * self.true_negative
             + fp * self.false_positive

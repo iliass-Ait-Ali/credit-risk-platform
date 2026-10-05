@@ -32,7 +32,6 @@ import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 import optuna  # noqa: E402
 import pandas as pd  # noqa: E402
-
 from credit_risk.config.paths import PATHS  # noqa: E402
 from credit_risk.config.settings import load_experiment_config  # noqa: E402
 from credit_risk.features.gold import gold_path  # noqa: E402
@@ -168,7 +167,7 @@ def confirm_on_validation(result: TuningResult) -> dict[str, Any]:
             PATHS.ensure(path.parent)
             joblib.dump(pipeline, path)
             outcome["artifact"] = {
-                "path": str(path.relative_to(PATHS.root)),
+                "path": path.relative_to(PATHS.root).as_posix(),
                 "sha256": file_digest(path),
             }
     return outcome

@@ -7,7 +7,6 @@ from pathlib import Path
 from typing import Any
 
 import yaml
-
 from credit_risk.config.paths import PATHS
 
 

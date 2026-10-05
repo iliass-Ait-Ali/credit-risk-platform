@@ -8,7 +8,6 @@ be able to answer from anything except the retrieved facts.
 from __future__ import annotations
 
 import pytest
-
 from credit_risk.assistant.analyst import (
     EXAMPLE_QUESTIONS,
     SYSTEM_PROMPT,

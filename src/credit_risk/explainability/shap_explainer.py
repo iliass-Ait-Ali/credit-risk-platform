@@ -18,7 +18,6 @@ from typing import Any
 
 import numpy as np
 import pandas as pd
-
 from credit_risk.explainability.reasons import reason_codes
 from credit_risk.utils.logging import get_logger
 

@@ -18,7 +18,6 @@ from typing import Any
 
 import numpy as np
 import pandas as pd
-
 from credit_risk.utils.logging import get_logger
 
 logger = get_logger(__name__)
@@ -200,16 +199,31 @@ def reason_codes(
     }
 
 
-def template_coverage(feature_names: list[str]) -> dict[str, Any]:
-    """How much of the feature space has a human-written phrase.
+def template_coverage(
+    feature_names: list[str], importance: dict[str, float] | None = None
+) -> dict[str, Any]:
+    """How much cumulative model importance has a human-written phrase.
 
     Published so the gap is visible: an uncovered feature still produces a
     reason, but a mechanical one.
     """
     covered = [name for name in feature_names if name in REASON_TEMPLATES]
+    total_importance = sum(importance.values()) if importance else 0.0
+    covered_importance = (
+        sum(value for name, value in importance.items() if name in REASON_TEMPLATES)
+        if importance
+        else 0.0
+    )
     return {
         "features": len(feature_names),
         "with_template": len(covered),
         "coverage": len(covered) / len(feature_names) if feature_names else 0.0,
+        "importance_coverage": (
+            covered_importance / total_importance if total_importance else None
+        ),
+        "importance_target": 0.90,
+        "importance_target_met": (
+            covered_importance / total_importance >= 0.90 if total_importance else None
+        ),
         "suppressed": sorted(SUPPRESSED_FROM_REASONS & set(feature_names)),
     }

@@ -34,7 +34,6 @@ if __package__ in (None, ""):
 import joblib
 import numpy as np
 import pandas as pd
-
 from credit_risk.config.paths import PATHS
 from credit_risk.config.settings import load_experiment_config
 from credit_risk.features.gold import gold_path
@@ -244,7 +243,14 @@ def run(only: str | None, sample: int | None) -> dict[str, Any]:
     selection = (
         select_champion(models, frames["validation"][1], n_bootstrap, config.random_seed)
         if len(models) > 1
-        else {}
+        else {
+            "champion": models[0]["name"],
+            "leader_by_auc": models[0]["name"],
+            "statistically_tied": [models[0]["name"]],
+            "paired_comparisons": [],
+            "rule": "single explicitly requested restricted candidate",
+            "decided_on": "validation split only - the test split played no part",
+        }
     )
     for model in models:  # numpy arrays are not JSON-serialisable
         model.pop("validation_scores", None)

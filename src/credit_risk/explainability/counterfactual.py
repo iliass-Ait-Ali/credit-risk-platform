@@ -26,7 +26,6 @@ from typing import Any, Literal
 
 import numpy as np
 import pandas as pd
-
 from credit_risk.utils.logging import get_logger
 
 logger = get_logger(__name__)

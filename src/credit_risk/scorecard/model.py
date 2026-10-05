@@ -7,15 +7,15 @@ from typing import Any
 
 import numpy as np
 import pandas as pd
-from sklearn.linear_model import LogisticRegression
-
 from credit_risk.scorecard.woe import (
     FeatureBinning,
     ScoreScaling,
     bin_categorical,
     bin_numeric,
 )
+from credit_risk.utils.dtypes import is_text_dtype
 from credit_risk.utils.logging import get_logger
+from sklearn.linear_model import LogisticRegression
 
 logger = get_logger(__name__)
 
@@ -118,7 +118,7 @@ def fit_scorecard(
     for column in X.columns:
         series = X[column]
         try:
-            if series.dtype == object or isinstance(series.dtype, pd.CategoricalDtype):
+            if is_text_dtype(series):
                 binnings[column] = bin_categorical(series, y, column)
             else:
                 binnings[column] = bin_numeric(series, y, column)

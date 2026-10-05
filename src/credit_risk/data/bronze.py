@@ -15,7 +15,6 @@ from pathlib import Path
 from typing import Any
 
 import duckdb
-
 from credit_risk.config.paths import PATHS
 from credit_risk.data.raw_tables import RAW_TABLES, SENTINELS, RawTableSpec
 from credit_risk.utils.hashing import file_digest

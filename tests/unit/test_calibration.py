@@ -8,8 +8,6 @@ from __future__ import annotations
 
 import numpy as np
 import pytest
-from sklearn.metrics import roc_auc_score
-
 from credit_risk.calibration.calibrate import (
     CalibratedModel,
     IdentityCalibrator,
@@ -20,6 +18,7 @@ from credit_risk.calibration.calibrate import (
     fit_calibrator,
     select_method,
 )
+from sklearn.metrics import roc_auc_score
 
 
 @pytest.fixture(scope="module")

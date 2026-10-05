@@ -11,7 +11,6 @@ from dataclasses import asdict, dataclass
 from typing import Any
 
 import duckdb
-
 from credit_risk.validation.contracts import ColumnContract, TableContract
 
 

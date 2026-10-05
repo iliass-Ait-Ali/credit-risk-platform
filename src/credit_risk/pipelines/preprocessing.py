@@ -22,20 +22,25 @@ from typing import Any, Literal
 
 import numpy as np
 import pandas as pd
+from credit_risk.features.policy import load_feature_policy
+from credit_risk.utils.dtypes import is_text_dtype
+from credit_risk.utils.logging import get_logger
 from sklearn.base import BaseEstimator, TransformerMixin
 from sklearn.compose import ColumnTransformer
 from sklearn.impute import SimpleImputer
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, OrdinalEncoder, StandardScaler
 
-from credit_risk.utils.logging import get_logger
-
 logger = get_logger(__name__)
 
 PipelineKind = Literal["tree", "linear"]
 
 #: Never features: identifiers and the label itself.
-EXCLUDED_COLUMNS: tuple[str, ...] = ("SK_ID_CURR", "TARGET")
+EXCLUDED_COLUMNS: tuple[str, ...] = (
+    "SK_ID_CURR",
+    "TARGET",
+    *load_feature_policy().serving_exclusions,
+)
 
 
 @dataclass(frozen=True)
@@ -71,7 +76,7 @@ def infer_layout(
     categorical = sorted(
         column
         for column in usable
-        if frame[column].dtype == object or isinstance(frame[column].dtype, pd.CategoricalDtype)
+        if is_text_dtype(frame[column])
     )
     numeric = sorted(column for column in usable if column not in set(categorical))
     return FeatureLayout(numeric=tuple(numeric), categorical=tuple(categorical))
@@ -128,7 +133,7 @@ class NumericGuard(BaseEstimator, TransformerMixin):
     def transform(self, X: pd.DataFrame) -> pd.DataFrame:
         out = X.copy()
         for column in out.columns:
-            if out[column].dtype == object:
+            if is_text_dtype(out[column]):
                 try:
                     out[column] = pd.to_numeric(out[column])
                 except (TypeError, ValueError) as error:

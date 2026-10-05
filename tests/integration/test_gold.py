@@ -5,7 +5,6 @@ from __future__ import annotations
 import json
 
 import pytest
-
 from credit_risk.config.paths import PATHS
 from credit_risk.features.application import APPLICATION_FEATURES, DAYS_EMPLOYED_SENTINEL
 from credit_risk.features.gold import history_indicator

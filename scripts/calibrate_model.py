@@ -35,7 +35,6 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
-
 from credit_risk.calibration.calibrate import (  # noqa: E402
     CalibratedModel,
     cross_fitted_scores,
@@ -145,7 +144,7 @@ def run(model_name: str | None) -> dict[str, Any]:
         "validation_in_sample": {m: e.to_dict() for m, e in insample_evals.items()},
         "test": {m: e.to_dict() for m, e in test_evals.items()},
         "artifact": {
-            "path": str(artefact.relative_to(PATHS.root)),
+            "path": artefact.relative_to(PATHS.root).as_posix(),
             "sha256": file_digest(artefact),
             "bytes": artefact.stat().st_size,
         },

@@ -7,7 +7,6 @@ catch a mistyped key or a dangling parent before any 2.5 GB build starts.
 from __future__ import annotations
 
 import pytest
-
 from credit_risk.data.raw_tables import (
     APPLICANT_KEY,
     HISTORY_TABLES,

@@ -15,7 +15,6 @@ from typing import Any
 import joblib
 import numpy as np
 import pandas as pd
-
 from credit_risk.config.paths import PATHS
 from credit_risk.utils.hashing import file_digest
 from credit_risk.utils.logging import get_logger

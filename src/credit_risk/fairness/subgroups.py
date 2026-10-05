@@ -20,7 +20,6 @@ from typing import Any
 
 import numpy as np
 import pandas as pd
-
 from credit_risk.models.metrics import evaluate_scores
 from credit_risk.utils.logging import get_logger
 
@@ -118,6 +117,7 @@ def subgroup_metrics(
     truth = np.asarray(y_true).ravel()
     scores = np.asarray(risk, dtype=float).ravel()
     overall_flag = float((scores >= threshold).mean())
+    rng = np.random.default_rng(42)
 
     for definition in definitions:
         try:
@@ -132,6 +132,10 @@ def subgroup_metrics(
             group_truth = truth[index]
             group_scores = scores[index]
             flagged = group_scores >= threshold
+            # For a binary flag, the non-parametric bootstrap count follows the
+            # same Binomial(n, observed_rate) distribution without allocating a
+            # 500-by-n index matrix for large groups.
+            flag_samples = rng.binomial(n, float(flagged.mean()), size=500) / n
 
             row: dict[str, Any] = {
                 "attribute": definition.name,
@@ -141,10 +145,17 @@ def subgroup_metrics(
                 "event_rate": float(group_truth.mean()) if n else float("nan"),
                 "mean_predicted_risk": float(group_scores.mean()) if n else float("nan"),
                 "flag_rate": float(flagged.mean()) if n else float("nan"),
+                "flag_rate_ci_low": float(np.quantile(flag_samples, 0.025)),
+                "flag_rate_ci_high": float(np.quantile(flag_samples, 0.975)),
                 "flag_rate_ratio": (float(flagged.mean()) / overall_flag)
                 if overall_flag
                 else float("nan"),
                 "reliable": n >= MIN_RELIABLE_GROUP and len(set(group_truth.tolist())) == 2,
+                "warning": (
+                    "minimum group size not met; interpret as unstable"
+                    if n < MIN_RELIABLE_GROUP
+                    else ""
+                ),
             }
             if row["reliable"]:
                 report = evaluate_scores(

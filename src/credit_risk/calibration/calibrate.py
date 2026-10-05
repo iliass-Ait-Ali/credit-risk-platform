@@ -15,12 +15,11 @@ from typing import Any, Literal
 
 import numpy as np
 import pandas as pd
+from credit_risk.models.metrics import calibration_summary, evaluate_scores
+from credit_risk.utils.logging import get_logger
 from sklearn.calibration import calibration_curve
 from sklearn.isotonic import IsotonicRegression
 from sklearn.linear_model import LogisticRegression
-
-from credit_risk.models.metrics import calibration_summary, evaluate_scores
-from credit_risk.utils.logging import get_logger
 
 logger = get_logger(__name__)
 

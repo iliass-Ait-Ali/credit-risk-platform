@@ -7,7 +7,6 @@ malformed declaration reaches a 58-million-row build.
 from __future__ import annotations
 
 import pytest
-
 from credit_risk.features.specs import (
     SILVER_BLOCKS,
     all_features,

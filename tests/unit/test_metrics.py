@@ -8,8 +8,6 @@ from __future__ import annotations
 
 import numpy as np
 import pytest
-from sklearn.metrics import roc_auc_score
-
 from credit_risk.models.metrics import (
     bootstrap_auc_ci,
     calibration_summary,
@@ -17,6 +15,7 @@ from credit_risk.models.metrics import (
     ks_statistic,
     lift_table,
 )
+from sklearn.metrics import roc_auc_score
 
 
 class TestInputValidation:

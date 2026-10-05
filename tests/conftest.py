@@ -6,13 +6,30 @@ marked ``slow`` and skipped automatically when the artefacts are absent.
 
 from __future__ import annotations
 
+import hashlib
 import json
 from pathlib import Path
 
 import numpy as np
 import pytest
-
 from credit_risk.config.paths import PATHS
+
+
+def _snapshot_database(path: Path) -> tuple[str | None, int | None]:
+    if not path.exists():
+        return None, None
+    return hashlib.sha256(path.read_bytes()).hexdigest(), path.stat().st_size
+
+
+@pytest.fixture(scope="session", autouse=True)
+def real_database_is_immutable():
+    """Regression guard: tests may not mutate the repository demonstration DB."""
+    path = PATHS.artifacts / "platform.db"
+    before = _snapshot_database(path)
+    yield
+    assert _snapshot_database(path) == before, (
+        "tests changed artifacts/platform.db; use a temporary DATABASE_URL fixture"
+    )
 
 
 @pytest.fixture(scope="session")

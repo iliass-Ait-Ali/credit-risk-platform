@@ -9,7 +9,6 @@ from __future__ import annotations
 
 import numpy as np
 import pytest
-
 from credit_risk.decisioning.policy import (
     SIMULATED,
     DecisionPolicy,

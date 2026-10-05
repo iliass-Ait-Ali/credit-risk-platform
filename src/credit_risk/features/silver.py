@@ -15,7 +15,6 @@ from typing import Any
 
 import duckdb
 import pandas as pd
-
 from credit_risk.config.paths import PATHS
 from credit_risk.data.bronze import bronze_relation, quote_path
 from credit_risk.features.specs import SILVER_BLOCKS, SilverBlock, all_features

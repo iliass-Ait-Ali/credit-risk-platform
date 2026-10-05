@@ -19,7 +19,7 @@ from typing import Any
 
 import numpy as np
 import pandas as pd
-
+from credit_risk.utils.dtypes import is_text_dtype
 from credit_risk.utils.logging import get_logger
 
 logger = get_logger(__name__)
@@ -148,8 +148,7 @@ def categorical_drift(
     columns = features or [
         column
         for column in reference.columns
-        if reference[column].dtype == object
-        or isinstance(reference[column].dtype, pd.CategoricalDtype)
+        if is_text_dtype(reference[column])
     ]
     rows: list[dict[str, Any]] = []
     for column in columns:

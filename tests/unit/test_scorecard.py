@@ -12,7 +12,6 @@ import math
 import numpy as np
 import pandas as pd
 import pytest
-
 from credit_risk.scorecard.model import fit_scorecard
 from credit_risk.scorecard.woe import (
     LAPLACE,

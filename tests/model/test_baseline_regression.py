@@ -8,7 +8,6 @@ from __future__ import annotations
 
 import numpy as np
 import pytest
-
 from credit_risk.config.paths import PATHS
 
 BASELINE_TEST_AUC = 0.7711093656025646

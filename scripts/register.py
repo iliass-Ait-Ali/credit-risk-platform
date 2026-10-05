@@ -31,6 +31,9 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(_root / "src"))
     sys.path.insert(0, str(_root))  # `database` and `api` live at the repo root
 
+from credit_risk.config.paths import PATHS
+from credit_risk.governance.registry import EXPERIMENT, list_runs, log_run, registry_state
+from credit_risk.utils.logging import get_logger
 from database.repository import (
     init_database,
     promote_model,
@@ -41,10 +44,6 @@ from database.repository import (
     register_policy,
     session_scope,
 )
-
-from credit_risk.config.paths import PATHS
-from credit_risk.governance.registry import EXPERIMENT, list_runs, log_run, registry_state
-from credit_risk.utils.logging import get_logger
 
 logger = get_logger(__name__)
 

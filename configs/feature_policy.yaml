@@ -1,0 +1,20 @@
+version: feature-policy-v1
+scope: simulation-only educational prototype
+serving_exclusions:
+  - CODE_GENDER
+  - DAYS_BIRTH
+  - AGE_YEARS
+  - NAME_FAMILY_STATUS
+fairness_only:
+  - CODE_GENDER
+  - DAYS_BIRTH
+  - AGE_YEARS
+  - NAME_FAMILY_STATUS
+proxy_risk_monitored:
+  - NAME_EDUCATION_TYPE
+  - AMT_INCOME_TOTAL
+  - REGION_POPULATION_RELATIVE
+rationale: >-
+  Designated demographic attributes are excluded from model fitting and serving.
+  They remain available only in a separately constructed evaluation frame for
+  subgroup diagnostics. Proxy-risk fields are retained but explicitly monitored.

@@ -10,7 +10,6 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 import pytest
-
 from credit_risk.decisioning.policy import build_policy
 from credit_risk.explainability.counterfactual import (
     ACTIONABLE,
