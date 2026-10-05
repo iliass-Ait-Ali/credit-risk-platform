@@ -19,17 +19,20 @@ from __future__ import annotations
 import sys
 from contextlib import asynccontextmanager
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 if __package__ in (None, ""):  # pragma: no cover - direct execution convenience
     _root = Path(__file__).resolve().parents[1]
     sys.path.insert(0, str(_root / "src"))
     sys.path.insert(0, str(_root))
 
-from fastapi import FastAPI, HTTPException, Request
+from credit_risk import __version__
+from credit_risk.utils.logging import get_logger
+from fastapi import FastAPI, HTTPException, Request, Response
 from fastapi.responses import JSONResponse, PlainTextResponse
 
 from api.schemas import (
+    ActionName,
     AnalystRequest,
     AnalystResponse,
     BatchPredictRequest,
@@ -46,8 +49,6 @@ from api.schemas import (
     ReviewResponse,
 )
 from api.service import ScoringService, load_service, model_card_text
-from credit_risk import __version__
-from credit_risk.utils.logging import get_logger
 
 logger = get_logger(__name__)
 
@@ -119,22 +120,48 @@ async def health() -> HealthResponse:
 
 
 @app.get("/ready", response_model=ReadyResponse, tags=["ops"])
-async def ready() -> ReadyResponse:
-    """Readiness: artefacts are loaded and the service can actually score."""
+async def ready(response: Response) -> ReadyResponse:
+    """Readiness: artefacts are loaded and the service can actually score.
+
+    Answers 503 when not ready, so ``curl -f`` health checks fail honestly.
+    """
+    result = _readiness()
+    if result.status != "ready":
+        response.status_code = 503
+    return result
+
+
+def _readiness() -> ReadyResponse:
     service = STATE.get("service")
     if service is None:
         return ReadyResponse(
             status="not_ready",
             model_loaded=False,
             policy_loaded=False,
+            database_ready=False,
             explainer_loaded=False,
+            hashes_verified=False,
             detail=STATE.get("error"),
         )
+    database_ok = False
+    detail = None
+    try:
+        from database.repository import get_engine
+        from sqlalchemy import text
+
+        with get_engine().connect() as connection:
+            connection.execute(text("SELECT 1"))
+        database_ok = True
+    except Exception as error:  # noqa: BLE001 - readiness reports the dependency
+        detail = f"database unavailable: {error}"
     return ReadyResponse(
-        status="ready",
+        status="ready" if database_ok and service.explainer is not None else "not_ready",
         model_loaded=True,
         policy_loaded=True,
+        database_ready=database_ok,
         explainer_loaded=service.explainer is not None,
+        hashes_verified=True,
+        detail=detail,
     )
 
 
@@ -255,8 +282,8 @@ async def review(request: ReviewRequest) -> ReviewResponse:
                 review_id=record.id,
                 prediction_id=record.prediction_id,
                 reviewer=record.reviewer,
-                previous_decision=record.previous_decision,
-                new_decision=record.new_decision,
+                previous_decision=cast(ActionName, record.previous_decision),
+                new_decision=cast(ActionName, record.new_decision),
                 is_override=record.is_override,
                 reason=record.reason,
                 reviewed_at=record.created_at.isoformat() if record.created_at else "",

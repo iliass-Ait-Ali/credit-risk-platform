@@ -11,7 +11,10 @@ second implementation waiting to disagree with the first.
 from __future__ import annotations
 
 import json
+import os
 import sys
+import urllib.error
+import urllib.request
 from pathlib import Path
 from typing import Any
 
@@ -22,7 +25,6 @@ if __package__ in (None, ""):
 
 import pandas as pd
 import streamlit as st
-
 from credit_risk.config.paths import PATHS
 
 st.set_page_config(
@@ -32,10 +34,23 @@ st.set_page_config(
 )
 
 BANNER = (
-    "**Demonstration platform.** Trained on the public Home Credit dataset. "
+    "**SIMULATION ONLY — Demonstration platform.** Trained on the public Home Credit dataset. "
     "Not connected to any lender; every decision shown is *simulated* and must "
     "not be used for any real credit decision."
 )
+API_URL = os.environ.get("CREDIT_RISK_API", "http://localhost:8000").rstrip("/")
+
+
+def api_request(path: str, payload: dict[str, Any] | None = None) -> dict[str, Any]:
+    data = json.dumps(payload).encode("utf-8") if payload is not None else None
+    request = urllib.request.Request(
+        f"{API_URL}{path}",
+        data=data,
+        headers={"Content-Type": "application/json"},
+        method="POST" if data is not None else "GET",
+    )
+    with urllib.request.urlopen(request, timeout=30) as response:  # noqa: S310
+        return json.loads(response.read().decode("utf-8"))
 
 
 @st.cache_data(show_spinner=False)
@@ -119,48 +134,70 @@ def screen_overview() -> None:
 
 
 def screen_scoring() -> None:
-    st.header("Applicant scoring")
+    st.header("Applicant decision")
     st.caption(
         "Scores through the persisted artefact - the same code path the API uses. "
         "No model is constructed in this dashboard."
     )
-    gold = PATHS.gold / "application_features.parquet"
-    calibration = load_json("reports/calibration/calibration.json")
-    if not gold.exists() or not calibration:
-        missing("Model artefacts", "make pipeline")
+    demo = load_json("data/demo/synthetic_applicants.json")
+    if not demo:
+        missing("Synthetic demo bundle", "python scripts/export_demo_applicants.py")
         return
 
-    import joblib
-
-    frame = pd.read_parquet(gold).head(500)
-    model = joblib.load(PATHS.root / calibration["artifact"]["path"])
-    threshold = load_json("reports/decisioning/threshold_lab.json")
-
-    identifier = st.selectbox("Applicant", frame["SK_ID_CURR"].tolist())
-    row = frame[frame["SK_ID_CURR"] == identifier].drop(columns=["TARGET"])
-    risk = float(model.predict_risk(row)[0])
+    options = {row["label"]: row for row in demo["applicants"]}
+    selected = options[st.selectbox("Synthetic applicant", list(options), key="score_demo")]
+    if not st.button("Run simulated decision", type="primary"):
+        st.info("A schema-valid synthetic example is ready. No real applicant data is used.")
+        return
+    try:
+        result = api_request(
+            "/predict", {"applicant": selected["features"], "explain": True}
+        )
+    except (urllib.error.URLError, TimeoutError) as error:
+        st.error(f"API unavailable: {error}")
+        return
+    st.session_state["prediction_id"] = result["prediction_id"]
 
     columns = st.columns(3)
-    columns[0].metric("Probability of payment difficulty", f"{risk:.4%}")
-    if threshold:
-        policy = threshold["policy"]
-        band = next(
-            b["band"] for b in policy["bands"] if risk < b["upper_exclusive"]
-        )
-        action = next(
-            b["action"] for b in policy["bands"] if risk < b["upper_exclusive"]
-        )
-        columns[1].metric("Risk band", band)
-        columns[2].metric("Simulated decision", action)
+    columns[0].metric("Probability of payment difficulty", f"{result['risk_probability']:.4%}")
+    columns[1].metric("Risk band", result["risk_band"])
+    columns[2].metric("Simulated decision", result["simulated_decision"])
     st.caption(
         "'Probability of payment difficulty' is deliberate wording: the label is an "
         "early-instalment lateness flag, not a Basel default."
     )
 
     with st.expander("Applicant attributes"):
-        display = row.T.reset_index()
-        display.columns = ["feature", "value"]
-        st.dataframe(display, hide_index=True, use_container_width=True, height=400)
+        st.json(selected["features"])
+    if result.get("explanation"):
+        st.subheader("Deterministic reason codes")
+        st.dataframe(
+            pd.DataFrame(
+                result["explanation"]["risk_increasing"]
+                + result["explanation"]["risk_reducing"]
+            ),
+            hide_index=True,
+            use_container_width=True,
+        )
+
+    st.subheader("Human review")
+    reviewer = st.text_input("Reviewer", value="jury-demo")
+    decision = st.selectbox("Reviewed decision", ["ACCEPT", "MANUAL_REVIEW", "DECLINE"])
+    reason = st.text_input("Review rationale", value="Synthetic jury demonstration review")
+    if st.button("Record simulated review"):
+        try:
+            review = api_request(
+                "/review",
+                {
+                    "prediction_id": result["prediction_id"],
+                    "reviewer": reviewer,
+                    "new_decision": decision,
+                    "reason": reason,
+                },
+            )
+            st.success(f"Review recorded: {review['review_id']}")
+        except urllib.error.HTTPError as error:
+            st.error(error.read().decode("utf-8"))
 
 
 def screen_models() -> None:
@@ -419,48 +456,36 @@ def screen_counterfactual() -> None:
         "COUNTERFACTUAL MODEL SCENARIO. Shows how this model responds to a changed "
         "input. Not a causal effect, not financial advice, not a guarantee."
     )
-    gold = PATHS.gold / "application_features.parquet"
-    calibration = load_json("reports/calibration/calibration.json")
-    threshold = load_json("reports/decisioning/threshold_lab.json")
-    if not gold.exists() or not calibration or not threshold:
-        missing("Model artefacts", "make pipeline")
+    demo = load_json("data/demo/synthetic_applicants.json")
+    if not demo:
+        missing("Synthetic demo bundle", "python scripts/export_demo_applicants.py")
         return
-
-    import joblib
-
-    from credit_risk.decisioning.policy import build_policy
-    from credit_risk.explainability.counterfactual import explore
-
-    frame = pd.read_parquet(gold).head(200)
-    model = joblib.load(PATHS.root / calibration["artifact"]["path"])
-    policy_record = threshold["policy"]
-    policy = build_policy(
-        review_threshold=policy_record["review_threshold"],
-        decline_threshold=policy_record["decline_threshold"],
-        version=policy_record["version"],
-    )
-
-    identifier = st.selectbox("Applicant", frame["SK_ID_CURR"].tolist())
-    row = frame[frame["SK_ID_CURR"] == identifier].drop(columns=["TARGET"]).iloc[0]
+    options = {row["label"]: row for row in demo["applicants"]}
+    selected = options[st.selectbox("Synthetic applicant", list(options), key="cf_demo")]
     steps = st.slider("Points per feature", 5, 21, 9, 2)
-
-    result = explore(model, row, policy, steps=steps)
+    try:
+        result = api_request(
+            "/counterfactual", {"applicant": selected["features"], "steps": steps}
+        )
+    except (urllib.error.URLError, TimeoutError) as error:
+        st.error(f"API unavailable: {error}")
+        return
     columns = st.columns(3)
-    columns[0].metric("Baseline risk", f"{result.baseline_risk:.4%}")
-    columns[1].metric("Band", result.baseline_band)
-    columns[2].metric("Simulated decision", result.baseline_decision)
+    columns[0].metric("Baseline risk", f"{result['baseline_risk']:.4%}")
+    columns[1].metric("Band", result["baseline_band"])
+    columns[2].metric("Simulated decision", result["baseline_decision"])
 
-    for scan in result.scans:
+    for scan in result["scans"]:
         st.subheader(scan["label"])
         points = pd.DataFrame(scan["points"])
         st.line_chart(points.set_index("value")["risk"])
         if scan["note"]:
             st.caption(scan["note"])
 
-    if result.decision_changes:
+    if result["decision_changes"]:
         st.subheader("Where the simulated decision would change")
         st.dataframe(
-            pd.DataFrame(result.decision_changes),
+            pd.DataFrame(result["decision_changes"]),
             hide_index=True,
             use_container_width=True,
         )
@@ -507,17 +532,11 @@ def screen_registry() -> None:
 def screen_audit() -> None:
     st.header("Audit trail")
     try:
-        from database.repository import audit_trail, session_scope, summary
-    except ImportError:
-        missing("Database layer", "pip install -e .")
-        return
-
-    try:
-        with session_scope() as session:
-            counts = summary(session)
-            events = audit_trail(session, limit=200)
-    except Exception as error:  # noqa: BLE001
-        st.warning(f"Audit database unavailable: {error}")
+        payload = api_request("/audit?limit=200")
+        counts = payload["summary"]
+        events = payload["events"]
+    except (urllib.error.URLError, TimeoutError) as error:
+        st.warning(f"Audit API unavailable: {error}")
         return
 
     if not counts["predictions"]:
@@ -574,28 +593,53 @@ def screen_analyst() -> None:
         st.dataframe(pd.DataFrame(answer.facts), hide_index=True, use_container_width=True)
 
 
+def section_decision() -> None:
+    screen_scoring()
+    with st.expander("Counterfactual scenarios"):
+        screen_counterfactual()
+    with st.expander("Audit trail"):
+        screen_audit()
+
+
+def section_evidence() -> None:
+    screen_models()
+    with st.expander("Calibration evidence"):
+        screen_calibration()
+    with st.expander("Threshold economics"):
+        screen_threshold()
+
+
+def section_responsible_ai() -> None:
+    screen_explainability()
+    with st.expander("Subgroup diagnostics"):
+        screen_fairness()
+    with st.expander("Governance evidence"):
+        screen_governance()
+
+
+def section_operations() -> None:
+    screen_monitoring()
+    with st.expander("Model registry"):
+        screen_registry()
+    with st.expander("Tuning record"):
+        screen_tuning()
+    with st.expander("Evidence analyst"):
+        screen_analyst()
+
+
 SCREENS = {
-    "Executive overview": screen_overview,
-    "Applicant scoring": screen_scoring,
-    "Model comparison": screen_models,
-    "Calibration": screen_calibration,
-    "Threshold lab": screen_threshold,
-    "Explainability": screen_explainability,
-    "Fairness centre": screen_fairness,
-    "Monitoring": screen_monitoring,
-    "Tuning": screen_tuning,
-    "Counterfactuals": screen_counterfactual,
-    "Model registry": screen_registry,
-    "Audit trail": screen_audit,
-    "Analyst assistant": screen_analyst,
-    "Governance": screen_governance,
+    "1 · Executive overview": screen_overview,
+    "2 · Applicant decision": section_decision,
+    "3 · Model and data evidence": section_evidence,
+    "4 · Responsible AI": section_responsible_ai,
+    "5 · Operations and monitoring": section_operations,
 }
 
 
 def main() -> None:
     st.title("Credit Risk Decision Intelligence Platform")
     st.warning(BANNER)
-    choice = st.sidebar.radio("Screen", list(SCREENS))
+    choice = st.sidebar.radio("Narrative section", list(SCREENS))
     st.sidebar.caption(
         "Every figure on every screen is read from a committed evidence file under "
         "`reports/`. This dashboard computes no metrics of its own."

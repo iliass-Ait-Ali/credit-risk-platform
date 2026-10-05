@@ -114,6 +114,7 @@ artifacts/models/*
 !artifacts/policy/
 artifacts/policy/*
 !artifacts/policy/policy-v1.json
+!artifacts/runtime_manifest.json
 
 # Local training/tracking state and generated audit databases.
 mlruns/

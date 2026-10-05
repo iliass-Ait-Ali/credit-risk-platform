@@ -318,3 +318,34 @@ class TestReads:
             event = record_system_event(session, "startup", "service loaded", detail="x")
             assert event.kind == "startup"
             assert event.severity == "info"
+
+
+class TestJsonSafety:
+    """Postgres JSON rejects ``Infinity``; the open-ended top band must still persist."""
+
+    def test_non_finite_floats_serialise_as_null(self):
+        from database.repository import _json_serializer
+
+        assert _json_serializer({"upper": float("inf"), "x": [float("nan"), 1.5]}) == (
+            '{"upper": null, "x": [null, 1.5]}'
+        )
+
+    def test_policy_with_open_top_band_round_trips(self, url):
+        bands = [{"band": "LOW", "upper_exclusive": 0.1}, {"band": "HIGH", "upper_exclusive": float("inf")}]
+        with session_scope(url) as session:
+            record = register_policy(
+                session,
+                version="policy-inf",
+                review_threshold=0.1,
+                decline_threshold=0.2,
+                bands=bands,
+                cost_matrix=None,
+                active=True,
+                notes="",
+            )
+            policy_id = record.id
+        with session_scope(url) as session:
+            from database.models import PolicyVersion
+
+            stored = session.get(PolicyVersion, policy_id)
+            assert stored.bands[1]["upper_exclusive"] is None

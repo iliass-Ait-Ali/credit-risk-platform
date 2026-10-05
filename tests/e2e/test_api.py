@@ -8,37 +8,73 @@ rejection cases outnumber the happy path here on purpose.
 
 from __future__ import annotations
 
+import json
+import os
+
 import pytest
 
 pytest.importorskip("fastapi")
-from fastapi.testclient import TestClient  # noqa: E402
-
 from credit_risk.config.paths import PATHS  # noqa: E402
-from credit_risk.features.gold import gold_path  # noqa: E402
+from fastapi.testclient import TestClient  # noqa: E402
 
 
 @pytest.fixture(scope="module")
-def client():
+def client(tmp_path_factory):
     if not (PATHS.reports / "calibration" / "calibration.json").exists():
         pytest.skip("run `make pipeline` first")
+    database_path = tmp_path_factory.mktemp("api-db") / "platform.db"
+    previous_url = os.environ.get("DATABASE_URL")
+    os.environ["DATABASE_URL"] = f"sqlite:///{database_path.as_posix()}"
+
+    from database.repository import init_database, register_model, register_policy, session_scope
+
+    calibration = json.loads(
+        (PATHS.reports / "calibration" / "calibration.json").read_text(encoding="utf-8")
+    )
+    policy = json.loads(
+        (PATHS.artifacts / "policy" / "policy-v1.json").read_text(encoding="utf-8")
+    )
+    init_database(drop=True)
+    with session_scope() as session:
+        model = register_model(
+            session,
+            name=calibration["model"],
+            version=calibration["artifact"]["sha256"][:12],
+            stage="champion",
+            artifact_path=calibration["artifact"]["path"],
+            artifact_sha256=calibration["artifact"]["sha256"],
+            calibration_method=calibration["selection"]["method"],
+            feature_schema_version="gold-v1",
+        )
+        model.stage = "champion"
+        register_policy(
+            session,
+            version=policy["version"],
+            review_threshold=policy["review_threshold"],
+            decline_threshold=policy["decline_threshold"],
+            bands=policy["bands"],
+            cost_matrix=policy["metadata"]["cost_matrix"],
+            active=True,
+        )
     from api.main import app
 
-    with TestClient(app) as test_client:
-        yield test_client
+    try:
+        with TestClient(app) as test_client:
+            yield test_client
+    finally:
+        if previous_url is None:
+            os.environ.pop("DATABASE_URL", None)
+        else:
+            os.environ["DATABASE_URL"] = previous_url
 
 
 @pytest.fixture(scope="module")
 def applicant() -> dict:
-    """A real gold-schema applicant, so the pipeline contract is genuinely met."""
-    import pandas as pd
-
-    if not gold_path().exists():
-        pytest.skip("gold table not built")
-    row = pd.read_parquet(gold_path()).drop(columns=["TARGET"]).iloc[0]
-    return {
-        key: (None if pd.isna(value) else value.item() if hasattr(value, "item") else value)
-        for key, value in row.items()
-    }
+    """A versioned synthetic applicant; the portable test path needs no gold table."""
+    path = PATHS.root / "data" / "demo" / "synthetic_applicants.json"
+    if not path.exists():
+        pytest.skip("run `python scripts/export_demo_applicants.py` first")
+    return json.loads(path.read_text(encoding="utf-8"))["applicants"][0]["features"]
 
 
 class TestOps:
@@ -241,3 +277,13 @@ class TestErrorHygiene:
 
     def test_unknown_route_is_404(self, client):
         assert client.get("/does-not-exist").status_code == 404
+
+
+class TestReadinessStatusCode:
+    def test_not_ready_is_503(self, client, monkeypatch):
+        from api import main
+
+        monkeypatch.setitem(main.STATE, "service", None)
+        response = client.get("/ready")
+        assert response.status_code == 503
+        assert response.json()["status"] == "not_ready"

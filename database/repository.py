@@ -10,17 +10,18 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 import os
 from collections.abc import Iterator
 from contextlib import contextmanager
 from typing import Any
 
+from credit_risk.config.paths import PATHS
+from credit_risk.utils.logging import get_logger
 from sqlalchemy import create_engine, func, select
 from sqlalchemy.engine import Engine
 from sqlalchemy.orm import Session, sessionmaker
 
-from credit_risk.config.paths import PATHS
-from credit_risk.utils.logging import get_logger
 from database.models import (
     Base,
     ExplanationEvent,
@@ -36,6 +37,7 @@ from database.models import (
 logger = get_logger(__name__)
 
 _ENGINE: Engine | None = None
+_ENGINE_TARGET: str | None = None
 _SESSION_FACTORY: sessionmaker[Session] | None = None
 
 
@@ -49,11 +51,32 @@ def database_url() -> str:
     return f"sqlite:///{path}"
 
 
+def _finite_or_none(value: Any) -> Any:
+    """Replace non-finite floats with ``None``, recursively.
+
+    Python's ``json`` happily writes ``Infinity``/``NaN``; Postgres JSON rejects
+    them (SQLite does not). The policy's open-ended top band is the live case.
+    """
+    if isinstance(value, float) and not math.isfinite(value):
+        return None
+    if isinstance(value, dict):
+        return {key: _finite_or_none(item) for key, item in value.items()}
+    if isinstance(value, list | tuple):
+        return [_finite_or_none(item) for item in value]
+    return value
+
+
+def _json_serializer(value: Any) -> str:
+    return json.dumps(_finite_or_none(value), allow_nan=False)
+
+
 def get_engine(url: str | None = None, echo: bool = False) -> Engine:
-    global _ENGINE, _SESSION_FACTORY
+    global _ENGINE, _ENGINE_TARGET, _SESSION_FACTORY
     target = url or database_url()
-    if _ENGINE is None or str(_ENGINE.url) != target:
-        _ENGINE = create_engine(target, echo=echo, future=True)
+    # Compare the requested URL, not ``str(engine.url)``, which masks the password.
+    if _ENGINE is None or target != _ENGINE_TARGET:
+        _ENGINE = create_engine(target, echo=echo, future=True, json_serializer=_json_serializer)
+        _ENGINE_TARGET = target
         _SESSION_FACTORY = sessionmaker(bind=_ENGINE, expire_on_commit=False)
         logger.info("database engine: %s", _ENGINE.url.render_as_string(hide_password=True))
     return _ENGINE

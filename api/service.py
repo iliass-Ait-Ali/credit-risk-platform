@@ -15,7 +15,6 @@ from typing import Any
 
 import joblib
 import pandas as pd
-
 from credit_risk.config.paths import PATHS
 from credit_risk.decisioning.policy import DecisionPolicy, RiskBand, build_policy
 from credit_risk.explainability.counterfactual import explore
@@ -35,6 +34,7 @@ TARGET_DEFINITION = (
     "flag, NOT a Basel default."
 )
 FEATURE_SCHEMA_VERSION = "gold-v1"
+FEATURE_POLICY_VERSION = "feature-policy-v1"
 
 
 @dataclass
@@ -168,6 +168,12 @@ class ScoringService:
             "policy_version": self.policy.version,
             "review_threshold": self.policy.review_threshold,
             "decline_threshold": self.policy.decline_threshold,
+            "evaluation_protocol": (
+                "70/15/15 stratified development split; the test partition is a "
+                "reporting holdout previously exposed during development"
+            ),
+            "feature_policy_version": FEATURE_POLICY_VERSION,
+            "scope": "SIMULATION ONLY",
             "disclaimer": DISCLAIMER,
         }
 
@@ -205,9 +211,19 @@ def load_service(with_explainer: bool = True) -> ScoringService:
             "calibration record missing - run `python scripts/calibrate_model.py`"
         )
     calibration = json.loads(calibration_path.read_text(encoding="utf-8"))
-    model_path = PATHS.root / calibration["artifact"]["path"]
+    manifest_path = PATHS.artifacts / "runtime_manifest.json"
+    if not manifest_path.exists():
+        raise FileNotFoundError("runtime manifest missing")
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    model_path = PATHS.root / str(calibration["artifact"]["path"]).replace("\\", "/")
     if not model_path.exists():
         raise FileNotFoundError(f"{model_path} missing - run `make pipeline`")
+    model_hash = file_digest(model_path)
+    if (
+        model_hash != manifest["model"]["sha256"]
+        or model_hash != calibration["artifact"]["sha256"]
+    ):
+        raise RuntimeError("model hash mismatch; refusing to start")
     model = joblib.load(model_path)
 
     policy_dir = PATHS.artifacts / "policy"
@@ -217,6 +233,8 @@ def load_service(with_explainer: bool = True) -> ScoringService:
             "no policy artefact - run `python scripts/threshold_lab.py`"
         )
     policy = _policy_from_artifact(policies[-1])
+    if file_digest(policies[-1]) != manifest["policy"]["sha256"]:
+        raise RuntimeError("policy hash mismatch; refusing to start")
 
     aligner = model.pipeline.named_steps["align"]
     n_features = len(aligner.columns_)
@@ -225,9 +243,9 @@ def load_service(with_explainer: bool = True) -> ScoringService:
     if with_explainer:
         try:
             from credit_risk.explainability.shap_explainer import build_explainer
-            from credit_risk.features.gold import gold_path
-
-            background = pd.read_parquet(gold_path()).head(200)
+            demo_path = PATHS.root / manifest["explainer_background"]
+            demo = json.loads(demo_path.read_text(encoding="utf-8"))
+            background = pd.DataFrame([row["features"] for row in demo["applicants"]])
             explainer = build_explainer(model.pipeline, background)
         except Exception as error:  # noqa: BLE001 - explanations are optional
             logger.warning("explainer unavailable, /explain will 503: %s", error)

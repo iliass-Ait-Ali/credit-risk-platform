@@ -142,7 +142,9 @@ class ReadyResponse(BaseModel):
     status: Literal["ready", "not_ready"]
     model_loaded: bool
     policy_loaded: bool
+    database_ready: bool
     explainer_loaded: bool
+    hashes_verified: bool
     detail: str | None = None
 
 
@@ -156,6 +158,9 @@ class ModelInfo(BaseModel):
     policy_version: str
     review_threshold: float
     decline_threshold: float
+    evaluation_protocol: str
+    feature_policy_version: str
+    scope: Literal["SIMULATION ONLY"]
     disclaimer: str
 
 

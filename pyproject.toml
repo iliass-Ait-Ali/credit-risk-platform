@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "credit-risk-platform"
-version = "2.0.0.dev0"
+version = "1.0.0"
 description = "Credit Risk Decision Intelligence Platform (V2) - Home Credit payment-difficulty modelling, calibration, decisioning and serving"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -30,13 +30,14 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8.0", "pytest-cov>=5.0", "ruff>=0.6", "mypy>=1.11"]
+dev = ["pytest>=8.0", "pytest-cov>=5.0", "ruff>=0.6", "mypy>=1.11", "httpx>=0.27"]
 explain = ["shap>=0.46"]
 tuning = ["optuna>=4.0"]
 tracking = ["mlflow>=3.0"]
 serving = ["fastapi>=0.115", "uvicorn[standard]>=0.30", "streamlit>=1.40"]
-postgres = ["psycopg2-binary>=2.9"]
+postgres = ["psycopg2-binary>=2.9", "alembic>=1.14"]
 assistant = ["anthropic>=0.40"]
+data = ["kaggle>=1.6"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
@@ -47,7 +48,7 @@ include = ["credit_risk*"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["src", "."]
-addopts = "-p no:cacheprovider"
+addopts = "-p no:cacheprovider --strict-markers"
 markers = [
   "slow: needs the full frozen artefacts or raw Kaggle tables (minutes, GBs)",
 ]
@@ -55,8 +56,9 @@ filterwarnings = ["ignore::DeprecationWarning"]
 
 [tool.ruff]
 line-length = 100
-src = ["src", "scripts", "tests"]
+src = ["src/credit_risk", "api", "database", "scripts", "tests"]
 target-version = "py311"
+extend-exclude = ["legacy_v0", "reports/report_sources"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "SIM"]
@@ -66,6 +68,16 @@ select = ["E", "F", "I", "UP", "B", "SIM"]
 
 [tool.mypy]
 python_version = "3.11"
-files = ["src/credit_risk"]
+files = ["src/credit_risk", "api", "database"]
 ignore_missing_imports = true
 warn_unused_ignores = true
+
+[tool.coverage.run]
+branch = true
+source = ["credit_risk", "api", "database"]
+omit = ["*/__main__.py"]
+
+[tool.coverage.report]
+fail_under = 80
+show_missing = true
+skip_covered = true
