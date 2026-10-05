@@ -29,3 +29,8 @@ uv run streamlit run app/dashboard.py
 The local fallback database is SQLite. Set `DATABASE_URL` explicitly for any
 shared or containerized run. V0 commands are intentionally excluded; see
 `LEGACY_V0.md` for the read-only archive.
+
+## Deploying
+
+See [DEPLOY.md](DEPLOY.md) for the production stack (TLS reverse proxy, basic auth,
+Postgres on an internal network) on a single small server.

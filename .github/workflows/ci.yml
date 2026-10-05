@@ -47,6 +47,8 @@ jobs:
       - run: python scripts/docker_smoke.py
       - run: docker compose restart api
       - run: python scripts/docker_smoke.py --expect-existing-audit
+      - name: Validate the production stack definition
+        run: POSTGRES_PASSWORD=x SITE_ADDRESS=localhost BASIC_AUTH_USER=u BASIC_AUTH_HASH=h docker compose -f docker-compose.prod.yml config -q
       - if: always()
         run: docker compose logs --no-color
       - if: always()

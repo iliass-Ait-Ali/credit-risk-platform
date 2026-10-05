@@ -89,6 +89,7 @@ Last updated: 2026-10-05. Test suite: **466 passing** (446 fast + 20 slow, 81.6%
 
 | Task | Status | Evidence |
 | --- | --- | --- |
+| Production stack (`docker-compose.prod.yml`, Caddy TLS + basic auth) | VERIFIED locally | `DEPLOY.md` - run 2026-10-05 with a self-signed certificate: 401 without credentials, `/healthz` open, API under `/api`, Streamlit websocket through the proxy, smoke test passes. **Not deployed to a public host** and Let's Encrypt not exercised |
 | Docker + compose | VERIFIED | built and run 2026-10-05 on Docker 29.7: Postgres 16 + Alembic + API + dashboard; `scripts/docker_smoke.py` passes, and the audit row survives an API + Postgres restart |
 | Performance & resource notes | IMPLEMENTED | timings and peak RSS in every manifest |
 | Security basics | IMPLEMENTED | input validation, no stack traces, non-root image, external secrets |

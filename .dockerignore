@@ -22,3 +22,5 @@ reports/screenshots/generated/
 reports/*.pdf
 reports/*.docx
 artifacts/*.db
+.env.*
+deploy/

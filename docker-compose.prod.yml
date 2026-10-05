@@ -1,0 +1,85 @@
+# Production-style stack: only the reverse proxy is published (80/443); the
+# database and the services stay on the internal network. Every secret is
+# required - there are no demo defaults here.
+#
+#   cp .env.production.example .env.production   # then edit it
+#   docker compose --env-file .env.production -f docker-compose.prod.yml up -d --build
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-creditrisk}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env.production}
+      POSTGRES_DB: ${POSTGRES_DB:-creditrisk}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-creditrisk} -d ${POSTGRES_DB:-creditrisk}"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    restart: unless-stopped
+
+  migrate:
+    build: .
+    image: credit-risk-platform:prod
+    command: ["sh", "-c", "alembic upgrade head && python scripts/init_runtime_database.py"]
+    environment:
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-creditrisk}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-creditrisk}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: "no"
+
+  api:
+    image: credit-risk-platform:prod
+    command: ["uvicorn", "api.main:app", "--host", "0.0.0.0", "--port", "8000", "--root-path", "/api", "--proxy-headers"]
+    environment:
+      CREDIT_RISK_ROOT: /app
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-creditrisk}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-creditrisk}
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8000/ready"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+    restart: unless-stopped
+
+  dashboard:
+    image: credit-risk-platform:prod
+    command: ["streamlit", "run", "app/dashboard.py", "--server.port=8501", "--server.address=0.0.0.0", "--server.headless=true", "--browser.gatherUsageStats=false"]
+    environment:
+      CREDIT_RISK_ROOT: /app
+      CREDIT_RISK_API: http://api:8000
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+
+  caddy:
+    image: caddy:2-alpine
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS:?set SITE_ADDRESS (a domain name, or localhost for a local test)}
+      BASIC_AUTH_USER: ${BASIC_AUTH_USER:?set BASIC_AUTH_USER}
+      BASIC_AUTH_HASH: ${BASIC_AUTH_HASH:?set BASIC_AUTH_HASH (see DEPLOY.md)}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      api:
+        condition: service_healthy
+      dashboard:
+        condition: service_started
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  caddy_data:
+  caddy_config:
