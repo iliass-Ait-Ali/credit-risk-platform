@@ -6,7 +6,7 @@ tests cover it) · `VERIFIED` (outputs checked against acceptance criteria) · `
 **Nothing is marked `IMPLEMENTED` merely because code exists, and nothing reaches `VERIFIED`
 without an evidence file committed under `reports/`.**
 
-Last updated: 2026-08-19. Test suite: **401 passing**. Lint and types clean across 50 modules.
+Last updated: 2026-10-05. Test suite: **406 passing** (385 fast + 20 slow, plus the Docker smoke). Lint and types clean across 61 modules.
 
 ---
 
@@ -78,7 +78,7 @@ Last updated: 2026-08-19. Test suite: **401 passing**. Lint and types clean acro
 
 | Task | Status | Evidence |
 | --- | --- | --- |
-| Test suite | VERIFIED | **401 tests** across unit / integration / model / e2e |
+| Test suite | VERIFIED | **406 tests** across unit / integration / model / e2e |
 | CI workflow | IMPLEMENTED | `.github/workflows/ci.yml` — fast lane + manual data lane |
 | Monitoring framework | VERIFIED | `reports/monitoring/` — numeric PSI, categorical PSI, data quality |
 | Drift simulation | VERIFIED | 5 perturbations, all detected (after adding categorical PSI) |
@@ -89,7 +89,7 @@ Last updated: 2026-08-19. Test suite: **401 passing**. Lint and types clean acro
 
 | Task | Status | Evidence |
 | --- | --- | --- |
-| Docker + compose | IMPLEMENTED | files written and reviewed; **never built or run here** |
+| Docker + compose | VERIFIED | built and run 2026-10-05 on Docker 29.7: Postgres 16 + Alembic + API + dashboard; `scripts/docker_smoke.py` passes, and the audit row survives an API + Postgres restart |
 | Performance & resource notes | IMPLEMENTED | timings and peak RSS in every manifest |
 | Security basics | IMPLEMENTED | input validation, no stack traces, non-root image, external secrets |
 | Final model comparison | VERIFIED | `reports/final/model_comparison.csv` |
@@ -110,19 +110,21 @@ Last updated: 2026-08-19. Test suite: **401 passing**. Lint and types clean acro
 
 Stated plainly rather than buried in a status table:
 
-1. **Docker was never built or run** in this environment. The `Dockerfile`, compose stack and
-   `.env.example` are written and reviewed; they are not evidenced by a running container, and
-   `reports/final/before_after.md` marks that claim by file existence only.
-2. **The Postgres path is untested.** The schema is database-agnostic SQLAlchemy and runs on
-   SQLite in every test; `$DATABASE_URL` is expected to switch it to the compose Postgres, but
-   that has not been executed here.
-3. **The assistant's language-model path is unexercised.** No `ANTHROPIC_API_KEY` was
+1. **The assistant's language-model path is unexercised.** No `ANTHROPIC_API_KEY` was
    configured, so every answer in this repository was produced in evidence-only mode. The
    generation branch is written and its prompt is asserted in tests, but it has not run.
-4. **Only LightGBM has a declared tuning space.** The Optuna module supports more, but the
+2. **Only LightGBM has a declared tuning space.** The Optuna module supports more, but the
    study covered one family.
-5. **No alembic migrations.** The schema is created with `create_all`; a production database
-   would need versioned migrations, and alembic is a declared dependency but unused.
+3. **The Alembic migration wraps `create_all`.** It is applied and verified on Postgres, but
+   there is a single baseline revision; future schema changes need real incremental revisions.
+4. **The container installs unpinned dependencies** (`pip install .[...]`), not `uv.lock`, so the
+   image can drift from the tested environment.
+
+Closed by the 2026-10-05 Docker run (and the defects it surfaced): the image builds, the Postgres
+path works (Postgres rejects the policy's `Infinity` band edge, which SQLite had silently
+accepted - fixed in `database/repository.py`), artefact paths in reports were written with
+Windows backslashes and broke the Linux container (now POSIX), and `/ready` returned HTTP 200
+while not ready, so the container healthcheck could not fail (now 503).
 
 None of these appear as satisfied claims anywhere in the generated reports. The before/after
 table lists only claims backed by a committed artefact, and the validation matrix reads

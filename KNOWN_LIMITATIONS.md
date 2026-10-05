@@ -140,8 +140,9 @@ Each of these was discovered by a test or a validator during construction, not a
 - **Categorical drift was invisible until a simulation caught it.** The first monitoring
   implementation measured only numeric PSI and missed a perturbation that reclassified 30%
   of applicants into a different education band. Categorical PSI was added in response.
-- **Docker is written but never built.** The image and compose stack are reviewed code, not
-  evidenced deployments.
+- **The container installs unpinned dependencies.** Docker was built and run on 2026-10-05
+  (see section 7), but the image resolves `pip install .[...]` afresh rather than from `uv.lock`,
+  so it can drift from the tested environment.
 - **Tuning gave a null result on the metric it optimised.** 25 Optuna trials improved
   cross-validated AUC by +0.0066 on a subsample and moved full-split validation AUC by
   -0.00006. The champion was not swapped. What the search did achieve was a 32% reduction in
@@ -149,9 +150,8 @@ Each of these was discovered by a test or a validator during construction, not a
 - **The assistant's language-model path has never run.** No API key was configured, so every
   answer produced in this repository came from the deterministic evidence template. The
   generation branch is written and its prompt is asserted in tests, but it is unexercised.
-- **The Postgres path is untested.** Every database test runs on SQLite; `$DATABASE_URL` is
-  expected to switch to the compose Postgres without a schema change, and that has not been
-  executed.
+- **Unit tests still run on SQLite only.** The Postgres path is exercised by the Docker smoke
+  run, not by the pytest suite.
 - **The audit trail has no retention policy.** Prediction events accumulate indefinitely. A
   real deployment would need a retention schedule and a deletion path, neither of which
   exists here.
@@ -174,3 +174,8 @@ Each of these was discovered by a test or a validator during construction, not a
 | Documentation contradicting the code | every report generated from evidence files | `reports/final/before_after.md` |
 | 97% of the dataset unused (six relational tables, 2.4 GB) | bronze + silver layers | `reports/data/silver_report.md` — 58.5M rows reduced to 87 applicant-level features |
 | No leakage analysis of any kind | declarative availability matrix | `reports/feature_availability_matrix.csv` — 88 features assessed, 1 dropped on measured evidence |
+| Docker stack never built; Postgres path untested | built and run on Docker 29.7 with Postgres 16 + Alembic; smoke test passes; audit rows survive an API + Postgres restart (2026-10-05) | `scripts/docker_smoke.py` |
+| Postgres rejected the policy's `Infinity` band edge (SQLite had accepted it) | non-finite floats serialise as `null` at the engine | `tests/unit/test_database.py::TestJsonSafety` |
+| Report artefact paths written with Windows backslashes, broke the Linux image | `as_posix()` in every writer; loader normalises | `reports/*/*.json` |
+| `/ready` answered 200 while not ready, so the container healthcheck could never fail | 503 when not ready | `tests/e2e/test_api.py::TestReadinessStatusCode` |
+| Fresh `uv.lock` (pandas 3) silently stopped detecting text columns | `is_text_dtype` helper replaces `dtype == object` | `src/credit_risk/utils/dtypes.py` |
