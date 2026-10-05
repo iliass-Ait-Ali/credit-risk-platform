@@ -34,25 +34,25 @@
       "dimension": "Discrimination",
       "verdict": "REVIEW",
       "evidence": "reports/models/benchmark.json",
-      "detail": "train-validation gap 0.0766 suggests overfitting"
+      "detail": "train-validation gap 0.0794 suggests overfitting"
     },
     {
       "dimension": "Calibration",
       "verdict": "PASS",
       "evidence": "reports/calibration/calibration.json",
-      "detail": "method 'identity' selected out-of-fold; test bias -0.000339, ECE 0.004797"
+      "detail": "method 'identity' selected out-of-fold; test bias -0.000317, ECE 0.003964"
     },
     {
       "dimension": "Threshold / policy",
       "verdict": "PASS",
       "evidence": "reports/decisioning/threshold_lab.json",
-      "detail": "threshold 0.0830 chosen by expected-cost minimisation (37.9% cheaper than 0.50) under a simulated cost matrix"
+      "detail": "threshold 0.0970 chosen by expected-cost minimisation (36.3% cheaper than 0.50) under a simulated cost matrix"
     },
     {
       "dimension": "Explainability",
       "verdict": "REVIEW",
       "evidence": "reports/explainability/validation.json",
-      "detail": "deterministic reason codes, 32.6% template coverage; the strongest drivers remain the undocumented EXT_SOURCE_* scores, which is an explainability ceiling this dataset cannot lift"
+      "detail": "deterministic reason codes, 31.4% template coverage; the strongest drivers remain the undocumented EXT_SOURCE_* scores, which is an explainability ceiling this dataset cannot lift"
     },
     {
       "dimension": "Subgroup performance",
@@ -82,7 +82,7 @@
       "dimension": "Audit trail",
       "verdict": "PASS",
       "evidence": "reports/validation/audit_summary.json",
-      "detail": "1 prediction(s) persisted with model and policy foreign keys; 1 human review(s), 1 override(s)"
+      "detail": "61 prediction(s) persisted with model and policy foreign keys; 1 human review(s), 1 override(s)"
     },
     {
       "dimension": "Temporal / out-of-time validation",

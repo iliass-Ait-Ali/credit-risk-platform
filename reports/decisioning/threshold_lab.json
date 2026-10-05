@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-08-19T19:10:29+00:00",
-  "runtime_seconds": 5.6,
+  "generated_at": "2026-10-04T02:46:59+00:00",
+  "runtime_seconds": 7.0,
   "model_artifact": "lightgbm_calibrated.joblib",
   "costs": {
     "false_negative": 10.0,
@@ -12,43 +12,43 @@
     "disclaimer": "SIMULATED ECONOMICS - the cost matrix is invented and configurable; it is not this or any lender's real cost structure"
   },
   "optimal": {
-    "threshold": 0.083,
-    "expected_cost": 22256.0,
-    "cost_per_applicant": 0.4824939840006937,
-    "recall": 0.7016648764769066,
-    "precision": 0.18991205756232285,
-    "flag_rate": 0.29828516920675524,
-    "approval_rate": 0.7017148307932448,
+    "threshold": 0.097,
+    "expected_cost": 22837.0,
+    "cost_per_applicant": 0.4950896438094825,
+    "recall": 0.6356068743286788,
+    "precision": 0.203455389375967,
+    "flag_rate": 0.25221670605068613,
+    "approval_rate": 0.7477832939493139,
     "default_threshold": {
       "threshold": 0.5,
-      "expected_cost": 35820.0,
-      "recall": 0.04108485499462943,
-      "flag_rate": 0.005701649792962907
+      "expected_cost": 35863.0,
+      "recall": 0.0397422126745435,
+      "flag_rate": 0.005441498471610987
     },
-    "cost_saving_versus_default": 13564.0,
-    "cost_saving_share": 0.3786711334450028,
+    "cost_saving_versus_default": 13026.0,
+    "cost_saving_share": 0.36321557036500013,
     "disclaimer": "SIMULATED ECONOMICS - the cost matrix is invented and configurable; it is not this or any lender's real cost structure"
   },
   "policy": {
     "version": "policy-v1",
-    "review_threshold": 0.083,
-    "decline_threshold": 0.166,
+    "review_threshold": 0.097,
+    "decline_threshold": 0.194,
     "bands": [
       {
         "band": "LOW",
-        "upper_exclusive": 0.0415,
+        "upper_exclusive": 0.0485,
         "action": "ACCEPT",
         "description": "well inside appetite"
       },
       {
         "band": "MEDIUM",
-        "upper_exclusive": 0.083,
+        "upper_exclusive": 0.097,
         "action": "ACCEPT",
         "description": "inside appetite, monitored"
       },
       {
         "band": "HIGH",
-        "upper_exclusive": 0.166,
+        "upper_exclusive": 0.194,
         "action": "MANUAL_REVIEW",
         "description": "routed to a human analyst"
       },
@@ -76,75 +76,75 @@
       "chosen_on": "validation split"
     }
   },
-  "policy_artifact": "artifacts\\policy\\policy-v1.json",
+  "policy_artifact": "artifacts/policy/policy-v1.json",
   "action_rates": {
     "validation": {
-      "ACCEPT": 0.7017148307932447,
-      "MANUAL_REVIEW": 0.17506015999306263,
-      "DECLINE": 0.12322500921369263
+      "ACCEPT": 0.7477832939493139,
+      "MANUAL_REVIEW": 0.15741322869469074,
+      "DECLINE": 0.09480347735599541
     },
     "test": {
-      "ACCEPT": 0.6990200754455188,
-      "MANUAL_REVIEW": 0.17506395525300264,
-      "DECLINE": 0.12591596930147855
+      "ACCEPT": 0.7443957854572258,
+      "MANUAL_REVIEW": 0.16001821098729566,
+      "DECLINE": 0.09558600355547847
     }
   },
   "test_at_threshold": {
-    "threshold": 0.083,
-    "recall": 0.6980929358044587,
-    "precision": 0.18720737592739323,
-    "flag_rate": 0.3009799245544812,
-    "cost_per_applicant": 0.48831461648527946,
-    "tn": 31119,
-    "fp": 11284,
-    "fn": 1124,
-    "tp": 2599
+    "threshold": 0.097,
+    "recall": 0.6416868117109857,
+    "precision": 0.20262934690415607,
+    "flag_rate": 0.25560421454277416,
+    "cost_per_applicant": 0.49301912153666044,
+    "tn": 33002,
+    "fp": 9401,
+    "fn": 1334,
+    "tp": 2389
   },
   "sensitivity": [
     {
       "fn_to_fp_ratio": 2,
-      "optimal_threshold": 0.315,
-      "recall": 0.17078410311493017,
-      "precision": 0.4162303664921466,
-      "flag_rate": 0.033125934918811106,
-      "approval_rate": 0.9668740650811889,
-      "cost_per_applicant": 0.1532291282762807
+      "optimal_threshold": 0.354,
+      "recall": 0.12459720730397422,
+      "precision": 0.44787644787644787,
+      "flag_rate": 0.0224597307433824,
+      "approval_rate": 0.9775402692566176,
+      "cost_per_applicant": 0.15374943091898455
     },
     {
       "fn_to_fp_ratio": 5,
-      "optimal_threshold": 0.161,
-      "recall": 0.4428034371643394,
-      "precision": 0.27630697050938335,
-      "flag_rate": 0.1293819238190214,
-      "approval_rate": 0.8706180761809786,
-      "cost_per_applicant": 0.3185552929954257
+      "optimal_threshold": 0.153,
+      "recall": 0.45515574650913,
+      "precision": 0.2646370023419204,
+      "flag_rate": 0.13885576777158715,
+      "approval_rate": 0.8611442322284129,
+      "cost_per_applicant": 0.32204565655689726
     },
     {
       "fn_to_fp_ratio": 10,
-      "optimal_threshold": 0.083,
-      "recall": 0.7016648764769066,
-      "precision": 0.18991205756232285,
-      "flag_rate": 0.29828516920675524,
-      "approval_rate": 0.7017148307932448,
-      "cost_per_applicant": 0.4824939840006937
+      "optimal_threshold": 0.097,
+      "recall": 0.6356068743286788,
+      "precision": 0.203455389375967,
+      "flag_rate": 0.25221670605068613,
+      "approval_rate": 0.7477832939493139,
+      "cost_per_applicant": 0.4950896438094825
     },
     {
       "fn_to_fp_ratio": 20,
-      "optimal_threshold": 0.049,
-      "recall": 0.8426423200859291,
-      "precision": 0.1421066932343085,
-      "flag_rate": 0.47872178984109093,
-      "approval_rate": 0.5212782101589091,
-      "cost_per_applicant": 0.6647733431612721
+      "optimal_threshold": 0.048,
+      "recall": 0.8472073039742213,
+      "precision": 0.13979971641261965,
+      "flag_rate": 0.48925791835584365,
+      "approval_rate": 0.5107420816441564,
+      "cost_per_applicant": 0.6675699698658053
     },
     {
       "fn_to_fp_ratio": 50,
-      "optimal_threshold": 0.023,
-      "recall": 0.9632116004296455,
-      "precision": 0.10129334688806055,
-      "flag_rate": 0.767706549309515,
-      "approval_rate": 0.23229345069048501,
-      "cost_per_applicant": 0.8384460294404579
+      "optimal_threshold": 0.019,
+      "recall": 0.9758324382384532,
+      "precision": 0.09453448141307458,
+      "flag_rate": 0.8333730786740954,
+      "approval_rate": 0.16662692132590462,
+      "cost_per_applicant": 0.8521473323649923
     }
   ],
   "status": "PASS"

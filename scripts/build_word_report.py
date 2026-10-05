@@ -33,14 +33,13 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(_root / "src"))
     sys.path.insert(0, str(_root))
 
+from credit_risk.config.paths import PATHS
+from credit_risk.utils.logging import get_logger
 from docx import Document
 from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_BREAK
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Inches, Pt, RGBColor
-
-from credit_risk.config.paths import PATHS
-from credit_risk.utils.logging import get_logger
 
 logger = get_logger(__name__)
 
@@ -1304,7 +1303,7 @@ def appendix(document: Document, evidence: dict[str, Any]) -> None:
 
     document.add_heading("Appendix B — Test suite", level=1)
     document.add_paragraph(
-        "The platform ships 401 automated tests across four layers: unit tests for metrics, "
+        "The platform ships 406 automated tests across four layers: unit tests for metrics, "
         "contracts, feature formulas, pipeline, scorecard, calibration, decisioning, "
         "monitoring, counterfactuals, database and assistant; integration tests for the "
         "bronze, silver and gold zones; model-regression tests against the frozen legacy "
@@ -1382,7 +1381,7 @@ def build(output: Path) -> dict[str, Any]:
 
     document.save(output)
     return {
-        "path": str(output.relative_to(PATHS.root)),
+        "path": output.relative_to(PATHS.root).as_posix(),
         "paragraphs": len(document.paragraphs),
         "tables": len(document.tables),
         "missing_evidence": missing,

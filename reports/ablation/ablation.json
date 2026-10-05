@@ -1,0 +1,31 @@
+{
+  "generated_at": "2026-10-04T02:51:29+00:00",
+  "feature_policy_version": "feature-policy-v1",
+  "protocol": "same split, preprocessing, LightGBM parameters and seed",
+  "holdout_disclosure": "previously exposed during development; reporting holdout only",
+  "results": [
+    {
+      "feature_set": "application_only",
+      "n_features": 117,
+      "validation_roc_auc": 0.756411100454888,
+      "reporting_holdout_roc_auc": 0.7555320094807526,
+      "runtime_seconds": 46.5
+    },
+    {
+      "feature_set": "application_plus_derived",
+      "n_features": 136,
+      "validation_roc_auc": 0.7657526334255832,
+      "reporting_holdout_roc_auc": 0.7645094060534198,
+      "runtime_seconds": 51.0
+    },
+    {
+      "feature_set": "full_relational",
+      "n_features": 229,
+      "validation_roc_auc": 0.7824814950748905,
+      "reporting_holdout_roc_auc": 0.7807224349348277,
+      "runtime_seconds": 47.2
+    }
+  ],
+  "relational_lift_validation": 0.02607039462000249,
+  "relational_lift_reporting_holdout": 0.025190425454075127
+}

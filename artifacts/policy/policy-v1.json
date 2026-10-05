@@ -1,23 +1,23 @@
 {
   "version": "policy-v1",
-  "review_threshold": 0.083,
-  "decline_threshold": 0.166,
+  "review_threshold": 0.097,
+  "decline_threshold": 0.194,
   "bands": [
     {
       "band": "LOW",
-      "upper_exclusive": 0.0415,
+      "upper_exclusive": 0.0485,
       "action": "ACCEPT",
       "description": "well inside appetite"
     },
     {
       "band": "MEDIUM",
-      "upper_exclusive": 0.083,
+      "upper_exclusive": 0.097,
       "action": "ACCEPT",
       "description": "inside appetite, monitored"
     },
     {
       "band": "HIGH",
-      "upper_exclusive": 0.166,
+      "upper_exclusive": 0.194,
       "action": "MANUAL_REVIEW",
       "description": "routed to a human analyst"
     },

@@ -1,15 +1,14 @@
 {
   "deterministic_reason_codes": true,
   "template_coverage": {
-    "features": 233,
-    "with_template": 76,
-    "coverage": 0.3261802575107296,
+    "features": 229,
+    "with_template": 72,
+    "coverage": 0.314410480349345,
+    "importance_coverage": 0.7541441457570922,
+    "importance_target": 0.9,
+    "importance_target_met": false,
     "suppressed": [
-      "AGE_YEARS",
-      "CNT_CHILDREN",
-      "CODE_GENDER",
-      "DAYS_BIRTH",
-      "NAME_FAMILY_STATUS"
+      "CNT_CHILDREN"
     ]
   },
   "model": "lightgbm"

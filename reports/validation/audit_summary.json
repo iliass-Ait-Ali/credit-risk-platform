@@ -1,9 +1,9 @@
 {
-  "predictions": 1,
+  "predictions": 61,
   "decisions": {
-    "DECLINE": 1
+    "DECLINE": 61
   },
-  "explanations": 0,
+  "explanations": 16,
   "reviews": 1,
   "overrides": 1,
   "override_rate": 1.0,

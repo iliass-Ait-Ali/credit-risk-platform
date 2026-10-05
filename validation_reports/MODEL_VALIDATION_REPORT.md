@@ -1,6 +1,6 @@
 # Independent Model Validation Report
 
-_Generated on 2026-08-19T19:49:19+00:00 from committed evidence files._
+_Generated on 2026-10-04T02:51:06+00:00 from committed evidence files._
 
 ## Method
 
@@ -17,15 +17,15 @@ Conservatism is structural: a dimension with no evidence reads `NOT ASSESSED`, a
 | Data contracts | **PASS** | `reports/validation/data_validation.json` | 246 contract checks pass, 0 fail |
 | Leakage control | **PASS** | `reports/data/gold_manifest.json` | 108 features assessed for availability, 1 dropped on measured evidence |
 | Experimental protocol | **PASS** | `reports/validation/splits.json` | stratified 70/15/15; event-rate spread 0.00002 |
-| Discrimination | **REVIEW** | `reports/models/benchmark.json` | train-validation gap 0.0766 suggests overfitting |
-| Calibration | **PASS** | `reports/calibration/calibration.json` | method 'identity' selected out-of-fold; test bias -0.000339, ECE 0.004797 |
-| Threshold / policy | **PASS** | `reports/decisioning/threshold_lab.json` | threshold 0.0830 chosen by expected-cost minimisation (37.9% cheaper than 0.50) under a simulated cost matrix |
-| Explainability | **REVIEW** | `reports/explainability/validation.json` | deterministic reason codes, 32.6% template coverage; the strongest drivers remain the undocumented EXT_SOURCE_* scores, which is an explainability ceiling this dataset cannot lift |
+| Discrimination | **REVIEW** | `reports/models/benchmark.json` | train-validation gap 0.0794 suggests overfitting |
+| Calibration | **PASS** | `reports/calibration/calibration.json` | method 'identity' selected out-of-fold; test bias -0.000317, ECE 0.003964 |
+| Threshold / policy | **PASS** | `reports/decisioning/threshold_lab.json` | threshold 0.0970 chosen by expected-cost minimisation (36.3% cheaper than 0.50) under a simulated cost matrix |
+| Explainability | **REVIEW** | `reports/explainability/validation.json` | deterministic reason codes, 31.4% template coverage; the strongest drivers remain the undocumented EXT_SOURCE_* scores, which is an explainability ceiling this dataset cannot lift |
 | Subgroup performance | **REVIEW** | `reports/fairness/validation.json` | 5 of 6 attributes trip the four-fifths screen (age_band, region_rating, education, family_status, gender); measurement published, no compliance conclusion drawn |
 | Inference contract | **PASS** | `reports/validation/inference_contract.json` | raw gold row scores end to end through the persisted artefact; column order and identifier are inert |
 | Hyperparameter optimisation | **PASS** | `reports/tuning/study.json` | study completed (25 trials); CV improvement +0.0066 did not transfer to validation (-0.000063), but the overfitting gap fell -0.0247. Champion unchanged - a tie on the selection metric is not a reason to swap what is serving |
 | Model registry | **PASS** | `reports/registry/registry.json` | 7 versions registered, exactly one champion (lightgbm:43df9e05e0ab); 8 runs tracked in MLflow |
-| Audit trail | **PASS** | `reports/validation/audit_summary.json` | 1 prediction(s) persisted with model and policy foreign keys; 1 human review(s), 1 override(s) |
+| Audit trail | **PASS** | `reports/validation/audit_summary.json` | 61 prediction(s) persisted with model and policy foreign keys; 1 human review(s), 1 override(s) |
 | Temporal / out-of-time validation | **NOT AVAILABLE** | n/a | the public Home Credit release carries only relative day offsets, so applications cannot be ordered on a calendar (ADR-005). A simulated date split would manufacture a claim the data cannot support |
 | Monitoring | **SIMULATED** | `reports/monitoring/monitoring.json` | drift measured on deliberately perturbed data; this platform has no production traffic and never will in its current form |
 

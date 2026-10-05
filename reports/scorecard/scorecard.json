@@ -627,7 +627,7 @@
     }
   },
   "artifact": {
-    "path": "artifacts\\models\\scorecard.joblib",
+    "path": "artifacts/models/scorecard.joblib",
     "sha256": "0bd5c16a50cf40cc824f4988a8c529eb93c1823167377100972e042291e893fc",
     "bytes": 169277
   },

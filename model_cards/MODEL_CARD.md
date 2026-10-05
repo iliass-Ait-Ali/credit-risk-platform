@@ -1,16 +1,16 @@
 # Model Card - Credit Risk Payment-Difficulty Model
 
-_Generated from evidence files on 2026-08-19. Every number here is read from a committed artefact; none is typed by hand._
+_Generated from evidence files on 2026-10-04. Every number here is read from a committed artefact; none is typed by hand._
 
 ## Model details
 
 | Field | Value |
 | --- | --- |
 | Model | `lightgbm` |
-| Version | `93c1e44e3dca` |
+| Version | `97aa2ae684da` |
 | Type | gradient-boosted trees inside a fitted preprocessing pipeline |
 | Calibration | `identity` (selected out-of-fold on validation) |
-| Features | 235 gold columns (233 used by the estimator) |
+| Features | 235 gold columns (229 used by the estimator) |
 | Training data | Home Credit `application_train`, 307,511 applicants |
 | Split | 70/15/15 stratified, seed 42 |
 | Artefact | `artifacts\models\lightgbm_calibrated.joblib` |
@@ -37,26 +37,26 @@ There is no LGD, no EAD and no exposure at risk in this dataset, so no expected-
 
 | Metric | Validation | Test |
 | --- | ---: | ---: |
-| ROC-AUC | 0.786576 | 0.785439 |
-| PR-AUC | 0.282174 | 0.276978 |
-| Brier | 0.065903 | 0.065997 |
-| KS | 0.4400 | 0.4381 |
-| Top-decile lift | 3.75 | 3.66 |
+| ROC-AUC | 0.782481 | 0.780722 |
+| PR-AUC | 0.275151 | 0.268964 |
+| Brier | 0.066239 | 0.066402 |
+| KS | 0.4268 | 0.4294 |
+| Top-decile lift | 3.67 | 3.64 |
 
-Legacy V0 champion, same task: test ROC-AUC **0.771109**. The V2 model gains **+0.014329**, almost entirely from the relational history features V0 never opened.
+Legacy V0 champion, same task: test ROC-AUC **0.771109**. The V2 model gains **+0.009613**, almost entirely from the relational history features V0 never opened.
 
 ## Calibration
 
 - Method selected: **identity**, chosen on out-of-fold validation log-loss.
-- Test calibration bias: **-0.000339** (mean predicted 0.080375 vs observed 0.080714).
-- Test expected calibration error: **0.004797**.
+- Test calibration bias: **-0.000317** (mean predicted 0.080397 vs observed 0.080714).
+- Test expected calibration error: **0.003964**.
 
 The model is fitted without class weighting precisely so that its output is a probability rather than a rank. V0's class-weighted score carried a **+0.311** bias and was still called a probability.
 
 ## Decision threshold and policy
 
-- Review threshold: **0.0830**, chosen by expected-cost minimisation on validation.
-- Decline threshold: **0.1660**.
+- Review threshold: **0.0970**, chosen by expected-cost minimisation on validation.
+- Decline threshold: **0.1940**.
 - Simulated cost assumption: a missed default costs **10x** a lost good customer.
 
 The cost matrix is **invented and configurable**. The threshold is therefore a demonstration of method, not a business recommendation; the sensitivity of the answer to that assumption is published in `reports/decisioning/`.
@@ -64,7 +64,7 @@ The cost matrix is **invented and configurable**. The threshold is therefore a d
 ## Explainability
 
 - Global: SHAP over the champion; ranking in `reports/explainability/`.
-- Local: deterministic reason codes, 32.6% template coverage.
+- Local: deterministic reason codes, 31.4% template coverage.
 - No generated text anywhere in the explanation path; identical inputs always produce identical reason phrases.
 - Protected attributes are suppressed from reason *phrases* even where the model uses them - which reduces the harm of a stated rationale without pretending the feature is absent from the model.
 

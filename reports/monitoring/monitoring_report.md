@@ -1,6 +1,6 @@
 # Monitoring
 
-Generated: `2026-08-19T19:13:31+00:00` | model: `lightgbm` | runtime: 23.5s | status: **PASS**
+Generated: `2026-10-04T02:50:56+00:00` | model: `lightgbm` | runtime: 43.6s | status: **PASS**
 
 Regenerate with `python scripts/monitoring.py` (or `make monitor`).
 
@@ -15,8 +15,8 @@ Section 2 is the first. Section 3 is a *simulation* of the second, built from de
 
 ## 2. Held-out evaluation (train as reference, test as current)
 
-- Score PSI: **0.0003** (STABLE) - as expected, the test split is drawn from the same population as train, so a stable reading here is a sanity check on the statistic itself rather than news.
-- Test ROC-AUC **0.785439**, Brier **0.065997**, calibration bias **-0.000339**.
+- Score PSI: **0.0005** (STABLE) - as expected, the test split is drawn from the same population as train, so a stable reading here is a sanity check on the statistic itself rather than news.
+- Test ROC-AUC **0.780722**, Brier **0.066402**, calibration bias **-0.000317**.
 - Schema intact: **True**.
 
 | Feature | PSI | Verdict | Reference mean | Current mean |

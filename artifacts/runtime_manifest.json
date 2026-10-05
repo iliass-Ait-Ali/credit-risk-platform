@@ -1,0 +1,13 @@
+{
+  "release": "v1.0.0",
+  "scope": "SIMULATION ONLY",
+  "model": {
+    "path": "artifacts/models/lightgbm_calibrated.joblib",
+    "sha256": "97aa2ae684dab1c7dc61f3268a984bd535b17aaf006398df354e7ea5e004711d"
+  },
+  "policy": {
+    "path": "artifacts/policy/policy-v1.json",
+    "sha256": "b9311ca47e09e35b0870990caa285c18c6fbae42b9ae497011196165ca581a70"
+  },
+  "explainer_background": "data/demo/synthetic_applicants.json"
+}

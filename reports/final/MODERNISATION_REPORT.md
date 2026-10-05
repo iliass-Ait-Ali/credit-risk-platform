@@ -1,7 +1,7 @@
 # Credit Risk Decision Intelligence Platform
 ## Part B - Modernisation Report
 
-_Generated on 2026-08-19T19:58:35+00:00 from committed evidence files. Part A (the forensic audit of the legacy system) is `reports/FINAL_PROJECT_REPORT.pdf`._
+_Generated on 2026-10-05T00:42:09+00:00 from committed evidence files. Part A (the forensic audit of the legacy system) is `reports/FINAL_PROJECT_REPORT.pdf`._
 
 ---
 
@@ -13,13 +13,13 @@ The result is a platform that engineers all eight tables into an auditable featu
 
 | | V0 | V2 |
 | --- | ---: | ---: |
-| Test ROC-AUC | 0.771109 | **0.785439** |
-| Test PR-AUC | 0.253061 | 0.276978 |
-| Test Brier | 0.183805 | 0.065997 |
-| Calibration bias | +0.3112 | -0.000339 |
-| Top-decile lift | 3.47 | 3.66 |
+| Test ROC-AUC | 0.771109 | **0.780722** |
+| Test PR-AUC | 0.253061 | 0.268964 |
+| Test Brier | 0.183805 | 0.066402 |
+| Calibration bias | +0.3112 | -0.000317 |
+| Top-decile lift | 3.47 | 3.64 |
 
-The headline gain is **+0.014329** ROC-AUC, and essentially all of it comes from the relational history the legacy system never opened - not from a better algorithm, and not from tuning, which was never run.
+The headline gain is **+0.009613** ROC-AUC, and essentially all of it comes from the relational history the legacy system never opened - not from a better algorithm, and not from tuning, which was never run.
 
 Two findings run the other way and are reported because they are true: calibration turned out to be unnecessary, and the interpretable scorecard is genuinely worse than the boosted trees.
 
@@ -95,13 +95,7 @@ Seven candidates, identical split, identical feature layout, identical metric su
 
 | Model | Val ROC-AUC | Test ROC-AUC | Brier | Calib. bias |
 | --- | ---: | ---: | ---: | ---: |
-| **lightgbm** | 0.786576 | 0.785439 | 0.065997 | -0.000339 |
-| xgboost | 0.785418 | 0.785701 | 0.065945 | -0.000955 |
-| catboost | 0.781655 | 0.779308 | 0.066340 | +0.000229 |
-| logistic_regression | 0.772810 | 0.770227 | 0.067199 | +0.000554 |
-| random_forest | 0.763720 | 0.760847 | 0.068066 | +0.000385 |
-| decision_tree | 0.727223 | 0.728910 | 0.069582 | +0.000075 |
-| dummy_prior | 0.500000 | 0.500000 | 0.074199 | +0.000017 |
+| **lightgbm** | 0.782481 | 0.780722 | 0.066402 | -0.000317 |
 
 **Champion: `lightgbm`.** The selection rule was fixed before the numbers were read, and it uses a **paired** bootstrap of the AUC difference rather than comparing independent confidence intervals. That distinction is not academic: on 46,000 validation rows each interval is about ±0.008 wide, so the naive test called a 0.014 AUC gap a tie and selected the wrong model. The paired test found only one genuine tie, and the tie-break went to calibration and latency rather than to a third decimal place.
 
@@ -127,9 +121,9 @@ Three methods compared: uncalibrated, Platt, isotonic.
 
 | Method | Val ECE (out-of-fold) | Val ECE (in-sample) | Test log-loss |
 | --- | ---: | ---: | ---: |
-| identity | 0.004728 | 0.004728 | 0.237609 |
-| sigmoid | 0.004906 | 0.004513 | 0.237621 |
-| isotonic | 0.004157 | 0.000000 | 0.242712 |
+| identity | 0.004676 | 0.004676 | 0.239316 |
+| sigmoid | 0.004224 | 0.004358 | 0.239332 |
+| isotonic | 0.004818 | 0.000000 | 0.242736 |
 
 **Selected: `identity`** - that is, no calibrator at all.
 
@@ -141,14 +135,14 @@ Reporting 'we added a calibrator and it helped' would have been easy and false.
 
 _Evidence: `reports/decisioning/threshold_report.md`_
 
-Cost-optimal threshold **0.0830**, against V0's 0.50.
+Cost-optimal threshold **0.0970**, against V0's 0.50.
 
 | | Threshold | Recall | Flag rate |
 | --- | ---: | ---: | ---: |
-| V0 default | 0.5000 | 0.0411 | 0.0057 |
-| Cost-optimal | 0.0830 | 0.7017 | 0.2983 |
+| V0 default | 0.5000 | 0.0397 | 0.0054 |
+| Cost-optimal | 0.0970 | 0.6356 | 0.2522 |
 
-Once the score is a genuine probability of an 8%-base-rate event, 0.50 means 'more likely than not to default' - a bar 0.57% of applicants clear. The move cuts simulated expected cost by **37.9%**.
+Once the score is a genuine probability of an 8%-base-rate event, 0.50 means 'more likely than not to default' - a bar 0.54% of applicants clear. The move cuts simulated expected cost by **36.3%**.
 
 **The economics are invented.** The cost matrix is configurable and fictional, so the sensitivity of the answer to it is published next to it: the optimal threshold moves across the assumed FN:FP ratio, and that dependence is the honest content of this phase.
 
@@ -158,7 +152,7 @@ Model and policy are separate versioned objects. Changing appetite ships a new p
 
 _Evidence: `reports/explainability/report.md`_
 
-Global SHAP ranking plus deterministic local reason codes. Every phrase is a **template attached to a feature**, selected by the sign of that applicant's own SHAP contribution: no text is generated, no language model is involved, and identical inputs always produce identical wording (asserted in the test suite; coverage 32.6% of model features).
+Global SHAP ranking plus deterministic local reason codes. Every phrase is a **template attached to a feature**, selected by the sign of that applicant's own SHAP contribution: no text is generated, no language model is involved, and identical inputs always produce identical wording (asserted in the test suite; coverage 31.4% of model features).
 
 Protected attributes are suppressed from reason *phrases* even where the model uses them. That reduces the harm of a stated rationale without pretending the feature is absent from the model - a distinction the limitations ledger records rather than blurs.
 
@@ -172,12 +166,12 @@ Six attributes measured; **5** trip the four-fifths screen (age_band, region_rat
 
 | Attribute | Flag-rate gap | Four-fifths ratio | Screen |
 | --- | ---: | ---: | :---: |
-| age_band | 0.3485 | 0.286 | **FLAGGED** |
-| region_rating | 0.2797 | 0.356 | **FLAGGED** |
-| education | 0.2058 | 0.464 | **FLAGGED** |
-| family_status | 0.1848 | 0.511 | **FLAGGED** |
-| gender | 0.1394 | 0.645 | **FLAGGED** |
-| income_band | 0.0406 | 0.874 | pass |
+| age_band | 0.3414 | 0.240 | **FLAGGED** |
+| region_rating | 0.2516 | 0.334 | **FLAGGED** |
+| education | 0.1781 | 0.448 | **FLAGGED** |
+| family_status | 0.1516 | 0.527 | **FLAGGED** |
+| gender | 0.0829 | 0.733 | **FLAGGED** |
+| income_band | 0.0355 | 0.870 | pass |
 
 **This project does not claim the model is fair, and never will.** Fairness criteria are mutually incompatible when base rates differ: a model cannot satisfy equalised odds and calibration simultaneously, so any single passing metric is a choice of criterion rather than a verdict. The protected attributes in this dataset are incomplete, and disparate-impact analysis needs business-necessity context it does not contain.
 

@@ -1,6 +1,6 @@
 # Probability Calibration
 
-Generated: `2026-08-19T19:10:19+00:00` | model: `lightgbm` | runtime: 6.2s
+Generated: `2026-10-04T02:46:44+00:00` | model: `lightgbm` | runtime: 10.0s
 Selected method: **uncalibrated** | status: **PASS**
 
 Regenerate with `python scripts/calibrate_model.py` (or `make calibrate`).
@@ -19,15 +19,15 @@ Two validation rows are shown per method, and the difference between them is the
 
 | Split | Method | ROC-AUC | Log-loss | Brier | Mean pred. | Observed | Bias | ECE | MCE |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| validation (out-of-fold) | **uncalibrated** | 0.786576 | 0.237131 | 0.065903 | 0.079369 | 0.080734 | -0.001364 | 0.004728 | 0.016935 |
-| validation (out-of-fold) | Platt (sigmoid) | 0.786445 | 0.237164 | 0.065921 | 0.080733 | 0.080734 | -0.000001 | 0.004906 | 0.017606 |
-| validation (out-of-fold) | isotonic | 0.784417 | 0.237988 | 0.066005 | 0.080714 | 0.080734 | -0.000020 | 0.004157 | 0.013601 |
-| validation (in-sample) | **uncalibrated** | 0.786576 | 0.237131 | 0.065903 | 0.079369 | 0.080734 | -0.001364 | 0.004728 | 0.016935 |
-| validation (in-sample) | Platt (sigmoid) | 0.786576 | 0.237103 | 0.065903 | 0.080715 | 0.080734 | -0.000019 | 0.004513 | 0.018439 |
-| validation (in-sample) | isotonic | 0.788091 | 0.236045 | 0.065677 | 0.080734 | 0.080734 | +0.000000 | 0.000000 | 0.000000 |
-| test | **uncalibrated** | 0.785439 | 0.237609 | 0.065997 | 0.080375 | 0.080714 | -0.000339 | 0.004797 | 0.024905 |
-| test | Platt (sigmoid) | 0.785439 | 0.237621 | 0.066010 | 0.081749 | 0.080714 | +0.001035 | 0.005436 | 0.020819 |
-| test | isotonic | 0.785013 | 0.242712 | 0.066091 | 0.081746 | 0.080714 | +0.001032 | 0.004730 | 0.018489 |
+| validation (out-of-fold) | **uncalibrated** | 0.782481 | 0.238580 | 0.066239 | 0.079395 | 0.080734 | -0.001339 | 0.004676 | 0.013300 |
+| validation (out-of-fold) | Platt (sigmoid) | 0.782351 | 0.238627 | 0.066259 | 0.080735 | 0.080734 | +0.000001 | 0.004224 | 0.019817 |
+| validation (out-of-fold) | isotonic | 0.780170 | 0.240397 | 0.066394 | 0.080689 | 0.080734 | -0.000045 | 0.004818 | 0.013469 |
+| validation (in-sample) | **uncalibrated** | 0.782481 | 0.238580 | 0.066239 | 0.079395 | 0.080734 | -0.001339 | 0.004676 | 0.013300 |
+| validation (in-sample) | Platt (sigmoid) | 0.782481 | 0.238564 | 0.066239 | 0.080736 | 0.080734 | +0.000002 | 0.004358 | 0.019312 |
+| validation (in-sample) | isotonic | 0.784125 | 0.237625 | 0.066049 | 0.080734 | 0.080734 | -0.000000 | 0.000000 | 0.000000 |
+| test | **uncalibrated** | 0.780722 | 0.239316 | 0.066402 | 0.080397 | 0.080714 | -0.000317 | 0.003964 | 0.013785 |
+| test | Platt (sigmoid) | 0.780722 | 0.239332 | 0.066412 | 0.081756 | 0.080714 | +0.001043 | 0.004108 | 0.021269 |
+| test | isotonic | 0.780191 | 0.242736 | 0.066460 | 0.081800 | 0.080714 | +0.001086 | 0.003357 | 0.014167 |
 
 **ECE** is the bin-weighted mean gap between predicted and observed rates over score *quantiles*; **MCE** is the worst single bin. Quantile bins are used because with an 8% event rate equal-width bins would put almost everyone in the first bin and measure the score distribution rather than the calibration.
 
@@ -40,7 +40,7 @@ Two validation rows are shown per method, and the difference between them is the
 
 ### Platt parameters
 
-`logit(p) = 1.019728 * logit(raw) + 0.060716`
+`logit(p) = 1.008185 * logit(raw) + 0.037177`
 
 A slope near 1 and an intercept near 0 mean the raw score was already close to a probability; a slope below 1 means the raw score was over-confident.
 
@@ -57,7 +57,7 @@ Calibration changes the *scale* of the score, so a threshold chosen on the raw s
 ## 6. Artefact
 
 - `artifacts\models\lightgbm_calibrated.joblib` (1.4 MB)
-- SHA-256: `93c1e44e3dca1dfc9f4d0680fe8bf448f2cc3b260582d780627695dbebceab88`
+- SHA-256: `97aa2ae684dab1c7dc61f3268a984bd535b17aaf006398df354e7ea5e004711d`
 
 The artefact wraps the fitted pipeline *and* the calibrator, so the calibrated inference path is a single object: raw applicant frame in, calibrated probability out.
 

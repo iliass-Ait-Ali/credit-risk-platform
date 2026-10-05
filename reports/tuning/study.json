@@ -464,7 +464,7 @@
       "overfitting_gap": 0.05182117714614953
     },
     "artifact": {
-      "path": "artifacts\\models\\lightgbm_tuned.joblib",
+      "path": "artifacts/models/lightgbm_tuned.joblib",
       "sha256": "314b9c6a81f11a3e55d7129b7eddbb8409962b024537d955b9b4f68fcc680b35"
     }
   }
