@@ -226,4 +226,6 @@ def disparity_summary(metrics: pd.DataFrame) -> pd.DataFrame:
                 ),
             }
         )
+    if not rows:
+        return pd.DataFrame(rows)
     return pd.DataFrame(rows).sort_values("flag_rate_gap", ascending=False)

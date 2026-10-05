@@ -27,7 +27,7 @@ jobs:
       - run: uv sync --locked --extra dev --extra explain --extra serving
       - run: uv run ruff check src/credit_risk api database scripts tests
       - run: uv run mypy
-      - run: uv run pytest tests/unit -q --cov --cov-report=term-missing --cov-report=xml
+      - run: uv run pytest tests -m "not slow" -q --cov --cov-report=term-missing --cov-report=xml
       - name: Artifact-free API startup
         run: |
           mv artifacts/runtime_manifest.json artifacts/runtime_manifest.saved

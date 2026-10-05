@@ -1,0 +1,2 @@
+# Hash-verified runtime artefacts must be byte-identical on every platform.
+artifacts/** -text

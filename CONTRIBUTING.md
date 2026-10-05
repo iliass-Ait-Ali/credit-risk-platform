@@ -9,7 +9,7 @@ The supported code is V2: `src/credit_risk/`, `api/`, `database/`, `app/`,
 uv sync --all-extras
 uv run ruff check src/credit_risk api database scripts tests
 uv run mypy
-uv run pytest tests/unit tests/integration -m "not slow"
+uv run pytest tests -m "not slow"
 uv run pytest --cov --cov-report=term-missing
 ```
 
