@@ -70,19 +70,19 @@
       "dimension": "Hyperparameter optimisation",
       "verdict": "PASS",
       "evidence": "reports/tuning/study.json",
-      "detail": "study completed (25 trials); CV improvement +0.0066 did not transfer to validation (-0.000063), but the overfitting gap fell -0.0247. Champion unchanged - a tie on the selection metric is not a reason to swap what is serving"
+      "detail": "study completed (25 trials); CV improvement +0.0094 did not transfer to validation (-0.001617), but the overfitting gap fell -0.0519. Champion unchanged - a tie on the selection metric is not a reason to swap what is serving"
     },
     {
       "dimension": "Model registry",
       "verdict": "PASS",
       "evidence": "reports/registry/registry.json",
-      "detail": "7 versions registered, exactly one champion (lightgbm:43df9e05e0ab); 8 runs tracked in MLflow"
+      "detail": "1 versions registered, exactly one champion (lightgbm:34cc075c2c01); 10 runs tracked in MLflow"
     },
     {
       "dimension": "Audit trail",
       "verdict": "PASS",
       "evidence": "reports/validation/audit_summary.json",
-      "detail": "61 prediction(s) persisted with model and policy foreign keys; 1 human review(s), 1 override(s)"
+      "detail": "3 prediction(s) persisted with model and policy foreign keys; 1 human review(s), 0 override(s)"
     },
     {
       "dimension": "Temporal / out-of-time validation",

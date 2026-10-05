@@ -351,6 +351,9 @@ where it belongs: at the decision threshold (Phase 11), after calibration (Phase
 of discrimination, and the resulting threshold work became meaningful — a cost-optimal cut at
 0.083 on a genuine probability, rather than 0.50 on an inflated score.
 
+*Update 2026-10-05:* after the feature-policy retrain (ADR-029) the cost-optimal threshold is
+**0.0970** (36.3% cheaper than 0.50); the 0.083 figure belongs to the earlier 233-input champion.
+
 ---
 
 ## ADR-019 — Champion selection uses a paired bootstrap, not overlapping CIs
@@ -510,6 +513,12 @@ to **0.0518**, by choosing heavier regularisation. That is a real improvement in
 dimension the independent validator flags, and not one in the dimension the objective was
 measuring.
 
+*Update 2026-10-05:* the study was re-run on the post-remediation champion (229 inputs, 25 trials,
+60,000-row subsample). Cross-validated AUC improved by +0.0094, validation AUC moved by -0.0016
+(inside the 0.002 noise floor), and the train-validation gap fell from 0.0794 to 0.0275. The
+conclusion is unchanged: the champion was not swapped. The figures quoted above (0.0766 to
+0.0518) belong to the earlier 233-input run.
+
 **Consequences.** The champion is not swapped: on the selection metric the two models are
 tied, and a tie is not a reason to change what is serving. The tuned artefact is kept as a
 documented alternative. No report in this project claims a tuned model.
@@ -552,6 +561,27 @@ output a probability of default.
 not a degraded mode: the facts and their sources *are* the answer, and the language model only
 makes them read better. When retrieval finds nothing the answer is "unavailable" — there is no
 fallback to general knowledge, and that behaviour is asserted in the test suite.
+
+---
+
+## ADR-029 — Demographic attributes are excluded from the model and kept for evaluation only
+**2026-10-04 · Accepted**
+
+**Context.** The first V2 champion used 233 inputs, including sex, age, date of birth and family
+status. Earlier documentation only suppressed these attributes from reason *phrases*, which
+reduces the harm of a stated rationale but does not make the model blind to them.
+
+**Decision.** `configs/feature_policy.yaml` (version `feature-policy-v1`) excludes `CODE_GENDER`,
+`DAYS_BIRTH`, `AGE_YEARS` and `NAME_FAMILY_STATUS` from fitting and serving. They remain available
+in a separately built evaluation frame so subgroup diagnostics still work. Education, income and
+regional population density are kept as *proxy-risk* fields and monitored. The champion was
+retrained on the remaining 229 inputs.
+
+**Consequences.** Test ROC-AUC moved from 0.7854 to **0.7807** (about −0.0047), the cost-optimal
+threshold from 0.083 to **0.0970**, and reason-code coverage from 32.6% to 31.4%. The subgroup
+screen still flags 5 of 6 attributes (age ratio 0.24), because correlated inputs remain. This is a
+reduction in direct reliance, not a fairness control, and is documented as such in
+`KNOWN_LIMITATIONS.md`.
 
 ---
 

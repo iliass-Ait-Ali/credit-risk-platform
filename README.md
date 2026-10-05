@@ -30,10 +30,10 @@ raw Kaggle CSV  ->  bronze (typed Parquet)  ->  silver (applicant history)  ->  
 | | Legacy V0 | This platform |
 | --- | ---: | ---: |
 | Tables used | 1 of 8 | **8 of 8** (58.5 M rows) |
-| Features | 153 | **235** (87 relational + 20 derived + 6 history indicators) |
-| Test ROC-AUC | 0.771109 | **0.785439** |
+| Model inputs | 153 | **229** (235-column gold table; 87 relational + 20 derived + 6 history indicators; sex, age and family status excluded from the model) |
+| Test ROC-AUC | 0.771109 | **0.780722** |
 | Calibration bias | +0.311 (score called a "probability") | **−0.0003** |
-| Decision threshold | 0.50 (scikit-learn default) | **0.083** (expected-cost minimum) |
+| Decision threshold | 0.50 (scikit-learn default) | **0.0970** (expected-cost minimum) |
 | Reusable inference path | none | persisted pipeline, scores a raw applicant |
 | Tests | 0 | **466** |
 | Leakage analysis | none | 108 features assessed, 1 dropped on measured evidence |
@@ -136,17 +136,17 @@ This is the part worth reading.
 - **The model is not certified fair.** Subgroup metrics are published and five of six
   attributes trip the four-fifths screen. Fairness criteria are mutually incompatible when
   base rates differ; the project measures and publishes, and stops there.
-- **The economics are invented.** The cost matrix that produces the 0.083 threshold is
+- **The economics are invented.** The cost matrix that produces the 0.0970 threshold is
   configurable and fictional; the sensitivity of the answer to that assumption is published
   next to it.
 - **Monitoring is simulated.** There is no production traffic. Drift is measured on held-out
   data and on deliberate, labelled perturbations.
 - **Calibration turned out to be unnecessary** — and the platform says so. Trained without
   class weighting, the champion is already calibrated; isotonic *looked* better in-sample and
-  was the worst on test, so the honest answer was to add no calibrator at all.
+  had the worst log-loss on test, so the honest answer was to add no calibrator at all.
 - **Hyperparameter tuning produced no measurable gain.** The cross-validated improvement did
-  not transfer to validation. It did cut the overfitting gap by a third, which is a different
-  claim and is reported as one. The champion was not swapped.
+  not transfer to validation. It did cut the overfitting gap by about two thirds (0.0794 to
+  0.0275), which is a different claim and is reported as one. The champion was not swapped.
 
 Full ledger: [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md).
 

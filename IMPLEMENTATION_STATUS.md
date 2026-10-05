@@ -45,18 +45,18 @@ Last updated: 2026-10-05. Test suite: **466 passing** (446 fast + 20 slow, 81.6%
 | Task | Status | Evidence |
 | --- | --- | --- |
 | Canonical split artefact | VERIFIED | `reports/validation/splits.md` — 215,258 / 46,127 / 46,126 |
-| Champion/challenger (7 models) | VERIFIED | `reports/models/benchmark.md` — LightGBM test 0.785439 |
+| Champion/challenger | VERIFIED | `reports/models/benchmark.md` — post-remediation LightGBM, 229 features, test 0.780722. The 7-model field was benchmarked before the feature-policy retrain (commit 8beda06); only LightGBM was retrained afterwards |
 | Paired-bootstrap selection | VERIFIED | corrected a rule that was picking the wrong model |
 | WoE/IV scorecard | VERIFIED | `reports/scorecard/scorecard_report.md` — test 0.7486, 15 features |
 | Calibration comparison | VERIFIED | `reports/calibration/` — out-of-fold selection chose *no* calibrator |
-| Hyperparameter optimisation | VERIFIED | `reports/tuning/tuning_report.md` — 25 Optuna trials; CV gain did not transfer to validation, overfitting gap fell 32%; champion unchanged |
+| Hyperparameter optimisation | VERIFIED | `reports/tuning/tuning_report.md` — 25 Optuna trials; CV gain (+0.0094) did not transfer to validation (-0.0016), overfitting gap fell 0.0794 → 0.0275; champion unchanged |
 
 ## P3 — Decisioning, explanation, validation
 
 | Task | Status | Evidence |
 | --- | --- | --- |
 | Policy engine (bands, versioned) | TESTED | `tests/unit/test_decisioning.py` |
-| Threshold & cost lab | VERIFIED | `reports/decisioning/` — 0.0830, 33% cheaper than 0.50 |
+| Threshold & cost lab | VERIFIED | `reports/decisioning/` — 0.0970, 36.3% cheaper than 0.50 |
 | Sensitivity analysis | VERIFIED | `reports/decisioning/sensitivity.csv` |
 | Global + local explainability | VERIFIED | `reports/explainability/report.md` |
 | Deterministic reason codes | VERIFIED | determinism asserted in tests and at the API |
@@ -82,7 +82,7 @@ Last updated: 2026-10-05. Test suite: **466 passing** (446 fast + 20 slow, 81.6%
 | CI workflow | IMPLEMENTED | `.github/workflows/ci.yml` — fast lane + manual data lane |
 | Monitoring framework | VERIFIED | `reports/monitoring/` — numeric PSI, categorical PSI, data quality |
 | Drift simulation | VERIFIED | 5 perturbations, all detected (after adding categorical PSI) |
-| MLflow tracking + registry | VERIFIED | `reports/registry/registry_report.md` — 8 runs tracked, 7 versions registered, exactly one champion enforced in-transaction |
+| MLflow tracking + registry | VERIFIED | `reports/registry/registry_report.md` — 10 MLflow runs tracked (earlier runs retained), 1 version registered after the post-remediation retrain, exactly one champion enforced in-transaction |
 | Artefact lineage | IMPLEMENTED | every stage manifest carries input/output digests |
 
 ## P6 — Delivery

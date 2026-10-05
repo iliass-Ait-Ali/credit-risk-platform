@@ -1,13 +1,14 @@
 {
-  "predictions": 61,
+  "predictions": 3,
   "decisions": {
-    "DECLINE": 61
+    "ACCEPT": 2,
+    "MANUAL_REVIEW": 1
   },
-  "explanations": 16,
+  "explanations": 3,
   "reviews": 1,
-  "overrides": 1,
-  "override_rate": 1.0,
-  "model_versions": 7,
+  "overrides": 0,
+  "override_rate": 0.0,
+  "model_versions": 1,
   "policy_versions": 1,
-  "mean_risk": 0.3155609283282531
+  "mean_risk": 0.06073225942876043
 }

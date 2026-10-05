@@ -1,7 +1,7 @@
 # Traditional Credit Scorecard
 
-Generated: `2026-08-19T19:10:47+00:00` | runtime: 12.8s
-Selected **15** of 233 candidate features.
+Generated: `2026-10-05T07:53:54+00:00` | runtime: 12.8s
+Selected **15** of 229 candidate features.
 
 Regenerate with `python scripts/train_scorecard.py` (or `make scorecard`).
 
@@ -34,23 +34,23 @@ With base score **600** at base odds **50:1** and **PDO 20**, every 20 points do
 
 | Feature | IV | Coefficient | Points per WoE unit |
 | --- | ---: | ---: | ---: |
-| `EXT_SOURCE_MEAN` | 0.6067 | -0.711226 | +20.52 |
-| `EXT_SOURCE_3` | 0.3270 | -0.213932 | +6.17 |
-| `EXT_SOURCE_1` | 0.1535 | -0.154091 | +4.45 |
-| `CREDIT_TERM` | 0.1465 | -0.502527 | +14.50 |
-| `EMPLOYED_YEARS` | 0.1118 | -0.415140 | +11.98 |
-| `BUREAU_DEBT_CREDIT_RATIO` | 0.0943 | -0.273929 | +7.90 |
-| `AGE_YEARS` | 0.0891 | +0.134412 | -3.88 |
-| `BUREAU_RECENT_12M_COUNT` | 0.0833 | -0.130761 | +3.77 |
-| `BUREAU_ACTIVE_RATIO` | 0.0831 | -0.101374 | +2.93 |
-| `BUREAU_DAYS_CREDIT_MIN` | 0.0788 | -0.079798 | +2.30 |
-| `DOWN_PAYMENT_RATIO` | 0.0750 | -0.533002 | +15.38 |
-| `OCCUPATION_TYPE` | 0.0739 | -0.487071 | +14.05 |
-| `CC_RECENT_12M_UTILISATION_MEAN` | 0.0723 | -0.484159 | +13.97 |
-| `PREV_REFUSAL_RATE` | 0.0702 | -0.486770 | +14.05 |
-| `INST_RECENT_12M_LATE_COUNT` | 0.0627 | -0.482957 | +13.94 |
+| `EXT_SOURCE_MEAN` | 0.6067 | -0.708135 | +20.43 |
+| `EXT_SOURCE_3` | 0.3270 | -0.207623 | +5.99 |
+| `EXT_SOURCE_1` | 0.1535 | -0.134703 | +3.89 |
+| `CREDIT_TERM` | 0.1465 | -0.493521 | +14.24 |
+| `EMPLOYED_YEARS` | 0.1118 | -0.370187 | +10.68 |
+| `BUREAU_DEBT_CREDIT_RATIO` | 0.0943 | -0.270581 | +7.81 |
+| `BUREAU_RECENT_12M_COUNT` | 0.0833 | -0.125025 | +3.61 |
+| `BUREAU_ACTIVE_RATIO` | 0.0831 | -0.106224 | +3.06 |
+| `BUREAU_DAYS_CREDIT_MIN` | 0.0788 | -0.069867 | +2.02 |
+| `DOWN_PAYMENT_RATIO` | 0.0750 | -0.533763 | +15.40 |
+| `OCCUPATION_TYPE` | 0.0739 | -0.476180 | +13.74 |
+| `CC_RECENT_12M_UTILISATION_MEAN` | 0.0723 | -0.474063 | +13.68 |
+| `PREV_REFUSAL_RATE` | 0.0702 | -0.352219 | +10.16 |
+| `INST_RECENT_12M_LATE_COUNT` | 0.0627 | -0.485552 | +14.01 |
+| `PREV_APPROVAL_RATE` | 0.0624 | -0.207812 | +6.00 |
 
-Intercept: `-2.433064` (log-odds of the event).
+Intercept: `-2.433012` (log-odds of the event).
 
 Selection kept features with IV >= 0.02 and dropped any candidate correlating above 0.7 with an already-selected feature: two near-duplicate rows make a scorecard unstable and impossible to explain coherently.
 
@@ -58,29 +58,29 @@ Selection kept features with IV >= 0.02 and dropped any candidate correlating ab
 
 | Split | ROC-AUC | PR-AUC | Brier | KS | Mean points |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| train | 0.748669 | 0.223503 | 0.068619 | 0.3719 | 567.6 |
-| validation | 0.749749 | 0.226415 | 0.068558 | 0.3748 | 567.7 |
-| test | 0.748558 | 0.225784 | 0.068563 | 0.3729 | 567.5 |
+| train | 0.748596 | 0.223655 | 0.068614 | 0.3722 | 567.6 |
+| validation | 0.749485 | 0.226360 | 0.068568 | 0.3738 | 567.7 |
+| test | 0.748590 | 0.225449 | 0.068567 | 0.3736 | 567.5 |
 
 ### Versus the ML champion
 
 | Model | Val ROC-AUC | Test ROC-AUC | Interpretability |
 | --- | ---: | ---: | --- |
-| `lightgbm` | 0.786576 | 0.785439 | post-hoc (SHAP) |
-| scorecard | 0.749749 | 0.748558 | intrinsic - the explanation *is* the model |
+| `lightgbm` | 0.782481 | 0.780722 | post-hoc (SHAP) |
+| scorecard | 0.749485 | 0.748590 | intrinsic - the explanation *is* the model |
 
-The ML champion leads by **+0.036881** ROC-AUC on test. That gap is the honest price of intrinsic interpretability on this dataset; it is not an argument that either family is superior in general. A lender that must explain every decline in a regulator-defensible way may rationally pay it.
+The ML champion leads by **+0.032132** ROC-AUC on test. That gap is the honest price of intrinsic interpretability on this dataset; it is not an argument that either family is superior in general. A lender that must explain every decline in a regulator-defensible way may rationally pay it.
 
 ## 4. Score distribution (test)
 
 | Statistic | Points |
 | --- | ---: |
-| min | 466.1 |
+| min | 466.2 |
 | 5th percentile | 520.2 |
 | median | 569.7 |
 | mean | 567.5 |
 | 95th percentile | 608.2 |
-| max | 636.5 |
+| max | 636.0 |
 
 ![score distribution](score_distribution.png)
 
@@ -90,27 +90,27 @@ The highest-risk applicant in the test split, decomposed into point contribution
 
 | Feature | Value | Bin | WoE | Points |
 | --- | --- | --- | ---: | ---: |
-| `EXT_SOURCE_MEAN` | 0.09584 | [-inf, 0.304) | -1.2226 | -25.09 |
-| `CC_RECENT_12M_UTILISATION_MEAN` | 0.8603 | [0.7427, 0.9154) | -0.7544 | -10.54 |
-| `CREDIT_TERM` | 0.04884 | [0.04538, 0.05) | -0.6431 | -9.32 |
-| `PREV_REFUSAL_RATE` | 0.6364 | [0.4, inf) | -0.5967 | -8.38 |
-| `DOWN_PAYMENT_RATIO` | -0.4224 | [-inf, -0.2772) | -0.5186 | -7.98 |
-| `INST_RECENT_12M_LATE_COUNT` | 3 | [2, inf) | -0.5214 | -7.27 |
-| `EXT_SOURCE_3` | 0.1285 | [-inf, 0.2289) | -1.0443 | -6.45 |
-| `OCCUPATION_TYPE` | Drivers | Drivers | -0.3638 | -5.11 |
-| `BUREAU_DEBT_CREDIT_RATIO` | 0.8161 | [0.7329, inf) | -0.5651 | -4.47 |
-| `EMPLOYED_YEARS` | 2.261 | [1.692, 2.522) | -0.3568 | -4.27 |
-| `BUREAU_DAYS_CREDIT_MIN` | -433 | [-501, inf) | -0.4858 | -1.12 |
-| `BUREAU_ACTIVE_RATIO` | 1 | [0.6667, inf) | -0.3345 | -0.98 |
-| `BUREAU_RECENT_12M_COUNT` | 2 | [2, 3) | -0.1234 | -0.47 |
-| `EXT_SOURCE_1` | nan | MISSING | -0.0536 | -0.24 |
-| `AGE_YEARS` | 39.33 | [35.98, 39.46) | -0.1136 | +0.44 |
+| `EXT_SOURCE_MEAN` | 0.09584 | [-inf, 0.304) | -1.2226 | -24.98 |
+| `CC_RECENT_12M_UTILISATION_MEAN` | 0.8603 | [0.7427, 0.9154) | -0.7544 | -10.32 |
+| `CREDIT_TERM` | 0.04884 | [0.04538, 0.05) | -0.6431 | -9.16 |
+| `DOWN_PAYMENT_RATIO` | -0.4224 | [-inf, -0.2772) | -0.5186 | -7.99 |
+| `INST_RECENT_12M_LATE_COUNT` | 3 | [2, inf) | -0.5214 | -7.30 |
+| `EXT_SOURCE_3` | 0.1285 | [-inf, 0.2289) | -1.0443 | -6.26 |
+| `PREV_REFUSAL_RATE` | 0.6364 | [0.4, inf) | -0.5967 | -6.06 |
+| `OCCUPATION_TYPE` | Drivers | Drivers | -0.3638 | -5.00 |
+| `BUREAU_DEBT_CREDIT_RATIO` | 0.8161 | [0.7329, inf) | -0.5651 | -4.41 |
+| `EMPLOYED_YEARS` | 2.261 | [1.692, 2.522) | -0.3568 | -3.81 |
+| `PREV_APPROVAL_RATE` | 0.1818 | [-inf, 0.3571) | -0.5363 | -3.22 |
+| `BUREAU_ACTIVE_RATIO` | 1 | [0.6667, inf) | -0.3345 | -1.03 |
+| `BUREAU_DAYS_CREDIT_MIN` | -433 | [-501, inf) | -0.4858 | -0.98 |
+| `BUREAU_RECENT_12M_COUNT` | 2 | [2, 3) | -0.1234 | -0.45 |
+| `EXT_SOURCE_1` | nan | MISSING | -0.0536 | -0.21 |
 
 This is the property that keeps scorecards alive in regulated lending: the explanation is not a post-hoc approximation of the model, it *is* the model, and a reviewer can reproduce it from the published WoE table and coefficients with a calculator.
 
 ## 6. Artefacts
 
-- `artifacts\models\scorecard.joblib` - SHA-256 `0bd5c16a50cf40cc824f4988a8c529eb93c1823167377100972e042291e893fc`
+- `artifacts/models/scorecard.joblib` - SHA-256 `17336febc77bd1128df9a2b1cc795a1dc8ce6d90aa9c26bb5d2adad554c9535f`
 - `reports/scorecard/iv_table.csv` - information value for every candidate
 - `reports/scorecard/woe_bins.csv` - every bin of every selected feature
 - `reports/scorecard/coefficients.csv` - fitted coefficients and point weights

@@ -1,6 +1,6 @@
 # Model Card - Credit Risk Payment-Difficulty Model
 
-_Generated from evidence files on 2026-10-04. Every number here is read from a committed artefact; none is typed by hand._
+_Generated from evidence files on 2026-10-05. Every number here is read from a committed artefact; none is typed by hand._
 
 ## Model details
 
@@ -13,7 +13,7 @@ _Generated from evidence files on 2026-10-04. Every number here is read from a c
 | Features | 235 gold columns (229 used by the estimator) |
 | Training data | Home Credit `application_train`, 307,511 applicants |
 | Split | 70/15/15 stratified, seed 42 |
-| Artefact | `artifacts\models\lightgbm_calibrated.joblib` |
+| Artefact | `artifacts/models/lightgbm_calibrated.joblib` |
 | Policy | `policy-v1` |
 
 ## Intended use

@@ -1,7 +1,7 @@
 # Credit Risk Decision Intelligence Platform
 ## Part B - Modernisation Report
 
-_Generated on 2026-10-05T00:42:09+00:00 from committed evidence files. Part A (the forensic audit of the legacy system) is `reports/FINAL_PROJECT_REPORT.pdf`._
+_Generated on 2026-10-05T07:53:11+00:00 from committed evidence files. Part A (the forensic audit of the legacy system) is `reports/FINAL_PROJECT_REPORT.pdf`._
 
 ---
 

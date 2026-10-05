@@ -305,7 +305,7 @@ def write_outputs(record: dict[str, Any]) -> list[Path]:
                 "",
                 "**No.** The search improved cross-validated AUC by "
                 f"{record['improvement']:+.4f} on the subsample it optimised over, and moved "
-                f"validation AUC by {auc_delta:+.6f} - which is nothing. Two things explain "
+                f"validation AUC by {auc_delta:+.6f} - which is not a gain. Two things explain "
                 "the gap and both matter: the study ran on a subsample of the training split, "
                 "and 25 trials of TPE on a 9-dimensional space is a light search. Reporting "
                 "the CV number alone would have overstated the result by two orders of "
@@ -314,8 +314,11 @@ def write_outputs(record: dict[str, Any]) -> list[Path]:
                 "**But the overfitting gap fell from "
                 f"{base['overfitting_gap']:.4f} to {tuned['overfitting_gap']:.4f}** "
                 f"({gap_delta:+.4f}, a {abs(gap_delta) / base['overfitting_gap']:.0%} "
-                "reduction) at no cost to validation performance. The search chose heavier "
-                "regularisation - `reg_alpha` near 9, a shallower tree, larger leaves - and "
+                f"reduction) for a validation-AUC change of {auc_delta:+.4f}, inside the noise "
+                "floor. The search chose heavier regularisation - "
+                f"`reg_alpha` {record['best_params']['reg_alpha']:.2f}, "
+                f"`max_depth` {record['best_params']['max_depth']}, "
+                f"`num_leaves` {record['best_params']['num_leaves']} - and "
                 "that is a real improvement in the dimension the independent validator flags "
                 "as `REVIEW`, even though it is not an improvement in the dimension the "
                 "objective was measuring.",

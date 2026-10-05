@@ -5,13 +5,13 @@ acceptance criteria. Progress is tracked in [IMPLEMENTATION_STATUS.md](IMPLEMENT
 design rationale in [DECISIONS.md](DECISIONS.md); honesty ledger in
 [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md); verdicts in [VALIDATION_MATRIX.md](VALIDATION_MATRIX.md).
 
-Last updated: 2026-08-19.
+Last updated: 2026-10-05.
 
-> **Status: P0–P3 and P5–P6 delivered; P4 partially (API + dashboard, no database);
-> P7 not started.** Test suite 341 passing, lint and types clean. What is *not* done is
-> listed explicitly at the end of [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md) —
-> operational database, MLflow registry, hyperparameter tuning, feature-level
-> counterfactuals, a built Docker image, and the GenAI analyst.
+> **Status: P0–P7 delivered (release v1.0.1).** Test suite 466 passing, lint and types
+> clean, CI green, Docker + Postgres stack built and run. What is *not* done is listed
+> explicitly at the end of [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md) — the
+> assistant's language-model path has never been exercised (no API key by choice), tuning
+> covers LightGBM only, and there is a single baseline Alembic migration.
 
 ---
 

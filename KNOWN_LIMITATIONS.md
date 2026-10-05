@@ -123,27 +123,29 @@ Last updated: 2026-08-19.
 
 Each of these was discovered by a test or a validator during construction, not anticipated:
 
-- **The champion memorises the training split.** Train-validation ROC-AUC gap 0.0766. It
-  generalises fine (validation 0.7866 vs test 0.7854), but the gap is real and the
+- **The champion memorises the training split.** Train-validation ROC-AUC gap 0.0794. It
+  generalises fine (validation 0.7825 vs test 0.7807), but the gap is real and the
   independent validator flags `Discrimination` as `REVIEW` because of it. No tuning was run
   to close it.
 - **Calibration was unnecessary and nearly went wrong.** Selecting on in-sample validation
   metrics chose isotonic regression, which reports a *perfect* in-sample ECE of 0.000000 and
-  is the **worst** of three methods on test. Out-of-fold selection chose no calibrator at
+  has the **worst** test log-loss of the three methods. Out-of-fold selection chose no calibrator at
   all. Anyone reading only the in-sample column would ship the most overfitting option.
-- **Reason-code coverage is 32.6%.** Two thirds of model features fall back to a mechanical
+- **Reason-code coverage is 31.4%.** Two thirds of model features fall back to a mechanical
   sentence naming the feature. That is honest but not good, and it is a ceiling on how much
   of a decision can be narrated.
-- **Protected attributes are suppressed from reason phrases, not from the model.** This
-  reduces the harm of a stated rationale; it does not make the model blind to them. The
-  distinction is deliberate and should not be read as a fairness control.
+- **Demographic attributes are excluded from the model, but proxies remain.** Since feature
+  policy v1 (`configs/feature_policy.yaml`) sex, age, date of birth and family status are
+  excluded from fitting and serving and used only for subgroup diagnostics. Education,
+  income and regional density are kept and monitored as proxy-risk fields, so excluding the
+  direct attributes does not make the model blind to them and is not a fairness control.
 - **Categorical drift was invisible until a simulation caught it.** The first monitoring
   implementation measured only numeric PSI and missed a perturbation that reclassified 30%
   of applicants into a different education band. Categorical PSI was added in response.
 - **Tuning gave a null result on the metric it optimised.** 25 Optuna trials improved
-  cross-validated AUC by +0.0066 on a subsample and moved full-split validation AUC by
-  -0.00006. The champion was not swapped. What the search did achieve was a 32% reduction in
-  the train-validation gap, which is a different claim.
+  cross-validated AUC by +0.0094 on a subsample and moved full-split validation AUC by
+  -0.0016 (inside the noise floor). The champion was not swapped. What the search did achieve
+  was a 65% reduction in the train-validation gap (0.0794 to 0.0275), which is a different claim.
 - **The assistant's language-model path has never run.** No API key was configured, so every
   answer produced in this repository came from the deterministic evidence template. The
   generation branch is written and its prompt is asserted in tests, but it is unexercised.
@@ -165,9 +167,9 @@ Each of these was discovered by a test or a validator during construction, not a
 | 97% of the dataset unused | bronze + silver layers | `reports/data/silver_report.md` |
 | No leakage analysis of any kind | declarative availability matrix | `reports/feature_availability_matrix.csv` |
 | Uncalibrated score presented as a probability | class weighting removed; calibration tested out-of-fold | `reports/calibration/` — test bias −0.0003 |
-| Arbitrary 0.50 threshold | expected-cost minimisation + sensitivity analysis | `reports/decisioning/` — 0.0830 |
+| Arbitrary 0.50 threshold | expected-cost minimisation + sensitivity analysis | `reports/decisioning/` — 0.0970 |
 | No reusable inference path | persisted pipeline + contract check | `reports/validation/inference_contract.json` |
-| No tests at all | 341 automated tests | `pytest -q` |
+| No tests at all | 466 automated tests (446 fast, 20 slow) | `pytest -q` |
 | Documentation contradicting the code | every report generated from evidence files | `reports/final/before_after.md` |
 | 97% of the dataset unused (six relational tables, 2.4 GB) | bronze + silver layers | `reports/data/silver_report.md` — 58.5M rows reduced to 87 applicant-level features |
 | No leakage analysis of any kind | declarative availability matrix | `reports/feature_availability_matrix.csv` — 88 features assessed, 1 dropped on measured evidence |
