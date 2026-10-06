@@ -1,0 +1,12 @@
+# Render Blueprint for the public demo (free plan, code stays in the private repository).
+# Dashboard + API run in ONE container (Dockerfile.demo); only the dashboard port is public.
+# The free plan sleeps after ~15 minutes without traffic (first request then takes ~1 minute)
+# and the SQLite audit database is recreated on every start - both are intentional for a demo.
+services:
+  - type: web
+    name: credit-risk-demo
+    runtime: docker
+    dockerfilePath: ./Dockerfile.demo
+    plan: free
+    healthCheckPath: /_stcore/health
+    autoDeploy: false

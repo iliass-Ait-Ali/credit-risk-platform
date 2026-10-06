@@ -1,2 +1,5 @@
 # Hash-verified runtime artefacts must be byte-identical on every platform.
 artifacts/** -text
+
+# Shell scripts must keep LF line endings (they run inside Linux containers).
+*.sh text eol=lf

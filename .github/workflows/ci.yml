@@ -54,6 +54,27 @@ jobs:
       - if: always()
         run: docker compose down
 
+  demo-image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -f Dockerfile.demo -t credit-risk-demo .
+      - name: Run the public demo image and check it
+        run: |
+          docker run -d --name demo -p 8501:8501 credit-risk-demo
+          for i in $(seq 1 60); do
+            [ "$(docker inspect -f '{{.State.Health.Status}}' demo)" = healthy ] && break
+            sleep 5
+          done
+          test "$(docker inspect -f '{{.State.Health.Status}}' demo)" = healthy
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:8501/)" = 200
+          # the API must not be reachable from outside the container
+          ! curl -s -m 3 http://localhost:8000/health
+          docker exec demo sh -c "cd /app && python scripts/docker_smoke.py"
+      - if: always()
+        run: docker logs demo
+
   full-data-validation:
     if: github.event_name == 'workflow_dispatch' && inputs.full_data_validation
     runs-on: ubuntu-latest

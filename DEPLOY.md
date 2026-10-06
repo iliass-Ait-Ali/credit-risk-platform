@@ -69,6 +69,20 @@ Building the image needs more headroom than running it. Use **2 GB RAM, 1–2 vC
    ```
    Then open `https://YOUR-DOMAIN/`, sign in, score the preloaded example, open the audit view.
 
+## Public demo (recruiter-facing, code stays private)
+
+The authenticated stack above is for reviewers. For a link anyone can open, use the single-container
+demo image (`Dockerfile.demo`, `scripts/start_demo.sh`):
+
+- Dashboard on `$PORT` (the only public port); the API listens on `127.0.0.1` inside the container and is
+  never published. SQLite audit database, recreated on every start, so visitors cannot accumulate state.
+- Image is 1.7 GB (training-only libraries are not installed). Verified 2026-10-05: healthy, dashboard 200,
+  API unreachable from the host, scripted smoke test passes inside the container, audit resets on restart.
+- `render.yaml` is a Render Blueprint for the free plan (builds from the private repository; sleeps after
+  ~15 minutes idle, first request then takes about a minute). **Not deployed yet** - it needs your Render
+  account: New > Blueprint > pick the repository.
+- The same image runs on any container host (`docker run -p 8501:8501 credit-risk-demo`), including the VPS.
+
 ## Operating it
 
 | Task | Command |

@@ -24,3 +24,5 @@ reports/*.docx
 artifacts/*.db
 .env.*
 deploy/
+reports/final/*.pdf
+Dockerfile.demo
