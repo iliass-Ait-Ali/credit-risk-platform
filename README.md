@@ -11,6 +11,15 @@ analysis, governance artefacts, a FastAPI service, a dashboard, monitoring and C
 > *simulated* and must never be used for a real credit decision. The model predicts
 > **probability of early payment difficulty**, not a Basel probability of default.
 
+**Live demo:** not published yet - the public demo image and hosting steps are ready (see
+[DEPLOY.md](DEPLOY.md)). Screenshots of the running dashboard:
+
+| Executive overview | Applicant decision |
+| --- | --- |
+| ![Executive overview](reports/screenshots/01_overview.png) | ![Applicant decision](reports/screenshots/02_applicant_decision.png) |
+
+More in [reports/screenshots/](reports/screenshots/).
+
 ---
 
 ## What it does

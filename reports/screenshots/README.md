@@ -1,40 +1,16 @@
-# reports/screenshots/ — deliberately empty
+# Dashboard screenshots
 
-This directory is part of the report deliverable structure requested by the audit brief,
-which asks for real screenshots of every application screen, dashboard, API documentation
-page or interactive visualisation interface.
+Captured on 2026-10-05 from the single-container demo image (`Dockerfile.demo`) with a headless
+browser. Everything shown is simulation-only and uses the synthetic demonstration applicants.
 
-**It is empty because this project contains no such component.**
+| File | Section |
+| --- | --- |
+| `01_overview.png` | Executive overview: champion, test ROC-AUC vs legacy V0, calibration bias, review threshold, simulated decision mix |
+| `02_applicant_decision.png` | A synthetic applicant scored through the API (probability of payment difficulty, band, simulated decision) with deterministic reason codes |
+| `03_model_evidence.png` | Model and data evidence, with calibration and threshold-economics panels |
+| `04_responsible_ai.png` | Explainability, subgroup diagnostics and governance evidence |
+| `05_operations.png` | Monitoring (drift simulation), registry, tuning record and the evidence analyst |
 
-That is a finding, not an omission. It was established by an exhaustive capability search
-across every text-bearing file in the repository (`.py`, `.ipynb`, `.md`, `.txt`, `.bat`,
-`.sh`, `.yml`, `.yaml`, `.cfg`, `.toml`), looking for:
-
-    Flask · FastAPI · Django · Streamlit · Dash · Gradio
-    @app.route · @router. · uvicorn · gunicorn
-    sqlalchemy · psycopg2 · sqlite3 · pymysql · pymongo · CREATE TABLE
-    pytest · unittest · def test_
-    Dockerfile · github/workflows · gitlab-ci · jenkins
-    mlflow · dvc · wandb
-
-The only hits anywhere in the repository were:
-
-  * `streamlit==1.29.0` in `requirements.txt`, under the comment
-    "# Optional: Dashboard (if needed)" — a dependency declaration with no
-    corresponding code anywhere;
-  * two `joblib.load` calls, in `notebooks/04_SHAP_Interpretability.ipynb`
-    (analysis) and `src/modeling.py` (`ModelSaver.load_model`, never called).
-
-There are also no HTML, CSS, JavaScript, template, static-asset, `.env`, `Procfile`,
-`serverless.yml`, `app.yaml` or Kubernetes manifest files in the repository.
-
-Full evidence: `reports/tables/capability_search.csv`
-Report chapters: 32 (There is no application — the evidence), 33 (The inference path
-that exists, and the six pieces missing), Appendix D, Appendix J.
-
-The only "screens" this project produces are Jupyter notebook cell outputs. Those are
-figures rather than application screenshots; they are catalogued in Appendix H and
-reproduced throughout the report.
-
-Fabricating mock interface screenshots would have violated the brief's rule against
-inventing project facts, so none were produced.
+History: the legacy V0 project had no application, so this folder was deliberately empty when the
+V0 audit (Part A of the report) was written. The V2 platform added the API and dashboard, and these
+screenshots replace that finding for V2.
