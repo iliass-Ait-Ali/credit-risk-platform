@@ -1,6 +1,6 @@
 PYTHON ?= python
 
-.PHONY: help install reproduce-baseline bronze silver gold features validate splits train scorecard calibrate threshold explain tune monitor register governance report demo api dashboard test test-fast lint typecheck check clean-bronze clean-silver clean-gold
+.PHONY: help install reproduce-baseline bronze silver gold features validate splits train scorecard calibrate threshold explain tune monitor register governance report demo api dashboard application-model portal-install portal-build portal-dev portal portal-test test test-fast lint typecheck check clean-bronze clean-silver clean-gold
 
 help:
 	@echo "install             install the platform package in editable mode (+dev extras)"
@@ -25,6 +25,12 @@ help:
 	@echo "demo                Phase 35: score a fixed sample end to end"
 	@echo "api                 run the FastAPI service on :8000"
 	@echo "dashboard           run the Streamlit dashboard on :8501"
+	@echo "application-model   train the form-only risk model behind the CrediFlow portal"
+	@echo "portal-install      npm ci for the CrediFlow front end"
+	@echo "portal-build        build the front end into frontend/dist (served by the API at /)"
+	@echo "portal-dev          Vite dev server on :5173, proxying /v1 to the API on :8000"
+	@echo "portal              build the front end, then serve portal + API on :8000"
+	@echo "portal-test         type-check and unit-test the front end"
 	@echo "test                run the whole test suite"
 	@echo "test-fast           run everything except tests marked 'slow'"
 	@echo "lint                ruff check"
@@ -94,6 +100,23 @@ api:
 
 dashboard:
 	$(PYTHON) -m streamlit run app/dashboard.py
+
+application-model:
+	$(PYTHON) scripts/train_application_model.py
+
+portal-install:
+	cd frontend && npm ci
+
+portal-build:
+	cd frontend && npm run build
+
+portal-dev:
+	cd frontend && npm run dev
+
+portal: portal-build api
+
+portal-test:
+	cd frontend && npm run typecheck && npm test
 
 pipeline: features validate splits train scorecard calibrate threshold explain tune monitor register governance report
 

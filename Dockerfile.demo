@@ -35,6 +35,7 @@ ENV PATH="/app/.venv/bin:$PATH"
 
 COPY --chown=appuser:appuser api ./api
 COPY --chown=appuser:appuser app ./app
+COPY --chown=appuser:appuser .streamlit ./.streamlit
 COPY --chown=appuser:appuser database ./database
 COPY --chown=appuser:appuser scripts ./scripts
 COPY --chown=appuser:appuser configs ./configs

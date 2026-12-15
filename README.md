@@ -42,7 +42,7 @@ raw Kaggle CSV  ->  bronze (typed Parquet)  ->  silver (applicant history)  ->  
 | Model inputs | 153 | **229** (235-column gold table; 87 relational + 20 derived + 6 history indicators; sex, age and family status excluded from the model) |
 | Test ROC-AUC | 0.771109 | **0.780722** |
 | Calibration bias | +0.311 (score called a "probability") | **−0.0003** |
-| Decision threshold | 0.50 (scikit-learn default) | **0.0970** (expected-cost minimum) |
+| Decision threshold | 0.50 (scikit-learn default) | **0.0970** (expected-cost minimum of a binary reject rule; bootstrap 95% interval 0.076–0.102) |
 | Reusable inference path | none | persisted pipeline, scores a raw applicant |
 | Tests | 0 | **466** |
 | Leakage analysis | none | 108 features assessed, 1 dropped on measured evidence |
@@ -78,6 +78,26 @@ or the whole stack:
 cp .env.example .env    # set POSTGRES_PASSWORD
 docker compose up --build
 ```
+
+## CrediFlow customer portal
+
+A customer-facing loan application built on this platform: landing page, four-step
+application, decision (approved / declined with reasons / under review), offer signing, loan
+dashboard with a full amortisation schedule and simulated repayments. React + TypeScript
+(`frontend/`), served by the same FastAPI process (`/v1`).
+
+```bash
+make application-model   # train the form-only risk model (needs data/gold; ~10 s)
+make portal-install      # npm ci
+make portal              # build the UI and serve everything on http://localhost:8000
+```
+
+It is a **simulation**: no credit bureau, identity check or money. Decisions come from written
+affordability rules first; a risk model trained only on the form's own inputs then prices the
+offer or refers the riskiest 8% to a person. It never declines on its own, because at 0.60
+test ROC-AUC it cannot justify it. Why the V1 champion could not be used, and the rest of the
+caveats, are in [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md) section 8 and
+[frontend/README.md](frontend/README.md). Model evidence: `reports/application_model/metrics.md`.
 
 ## Commands
 
@@ -147,7 +167,14 @@ This is the part worth reading.
   base rates differ; the project measures and publishes, and stops there.
 - **The economics are invented.** The cost matrix that produces the 0.0970 threshold is
   configurable and fictional; the sensitivity of the answer to that assumption is published
-  next to it.
+  next to it. The 0.0970 optimum belongs to a binary reject rule (bootstrap 95% interval
+  0.076–0.102). The three-action policy actually served is costed separately in
+  `reports/decisioning/threshold_report.md` §5: under simulated review assumptions it costs
+  more than the binary rule, and a better threshold pair is reported but not served.
+- **About 2.4 AUC points rest on three opaque scores.** Refitting without the `EXT_SOURCE_*`
+  inputs costs −0.0242 validation AUC (paired 95% CI −0.0290 to −0.0197; 5-fold CV
+  −0.0251 ± 0.0026), the same order as the whole relational-history lift. Their construction is
+  undocumented. See `reports/ablation/ablation.md`.
 - **Monitoring is simulated.** There is no production traffic. Drift is measured on held-out
   data and on deliberate, labelled perturbations.
 - **Calibration turned out to be unnecessary** — and the platform says so. Trained without

@@ -1,0 +1,51 @@
+{
+  "name": "application_form_lgbm",
+  "version": "c8aaf25b1625",
+  "artifact": "application_form_lgbm.joblib",
+  "artifact_sha256": "c8aaf25b1625144a95b71f700e69486c348fc3548305b47066e50082bd227f51",
+  "feature_schema_version": "application-form-v1",
+  "features": [
+    "CREDIT_INCOME_RATIO",
+    "ANNUITY_INCOME_RATIO",
+    "EMPLOYED_YEARS",
+    "NAME_INCOME_TYPE"
+  ],
+  "monotone_constraints": {
+    "CREDIT_INCOME_RATIO": 1,
+    "ANNUITY_INCOME_RATIO": 1,
+    "EMPLOYED_YEARS": -1
+  },
+  "calibration_method": "sigmoid (fitted on validation)",
+  "policy": {
+    "version": "application-form-policy-v1",
+    "review_threshold": 0.13125151735075677,
+    "decline_threshold": 0.13125151735075677,
+    "bands": [
+      {
+        "band": "LOW",
+        "upper_exclusive": 0.07950895101473991,
+        "action": "ACCEPT",
+        "description": "lowest-risk half of the validation population"
+      },
+      {
+        "band": "MEDIUM",
+        "upper_exclusive": 0.13125151735075677,
+        "action": "ACCEPT",
+        "description": "average risk"
+      },
+      {
+        "band": "HIGH",
+        "upper_exclusive": Infinity,
+        "action": "MANUAL_REVIEW",
+        "description": "riskiest 8%: a human decides"
+      }
+    ],
+    "notes": "edges are validation-score quantiles 0.50 / 0.92; no automatic model-only decline",
+    "disclaimer": "SIMULATED - not a real lending decision",
+    "metadata": {}
+  },
+  "training_rows": 194703,
+  "population": "Home Credit Cash loans, canonical split",
+  "best_iteration": 33,
+  "trained_at": "2026-10-07T20:07:27+00:00"
+}

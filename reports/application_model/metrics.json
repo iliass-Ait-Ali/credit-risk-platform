@@ -1,0 +1,115 @@
+{
+  "generated_at": "2026-10-07T20:07:27+00:00",
+  "model_version": "c8aaf25b1625",
+  "rows": {
+    "train": 194703,
+    "validation": 41661,
+    "test": 41868
+  },
+  "reports": {
+    "validation": {
+      "dataset": "validation",
+      "n": 41661,
+      "n_events": 3456,
+      "event_rate": 0.0829552819183409,
+      "threshold": 0.5,
+      "roc_auc": 0.6061520838786372,
+      "pr_auc": 0.11379202927489998,
+      "brier": 0.07529803763523928,
+      "log_loss": 0.28083377875678506,
+      "ks": 0.16278178576102603,
+      "gini": 0.21230416775727434,
+      "accuracy": 0.9170447180816591,
+      "balanced_accuracy": 0.5,
+      "precision": 0.0,
+      "recall": 0.0,
+      "specificity": 1.0,
+      "f1": 0.0,
+      "tn": 38205,
+      "fp": 0,
+      "fn": 3456,
+      "tp": 0,
+      "mean_predicted_score": 0.08296546562242421,
+      "calibration_bias": 1.018370408331637e-05,
+      "top_decile_event_rate": 0.13126949844012478,
+      "top_decile_lift": 1.5824127819774416,
+      "extras": {}
+    },
+    "test": {
+      "dataset": "test",
+      "n": 41868,
+      "n_events": 3513,
+      "event_rate": 0.08390656348523932,
+      "threshold": 0.5,
+      "roc_auc": 0.6046544775883738,
+      "pr_auc": 0.1144327373691115,
+      "brier": 0.07607644061410394,
+      "log_loss": 0.28312368522957326,
+      "ks": 0.15747035342553006,
+      "gini": 0.20930895517674752,
+      "accuracy": 0.9160934365147607,
+      "balanced_accuracy": 0.5,
+      "precision": 0.0,
+      "recall": 0.0,
+      "specificity": 1.0,
+      "f1": 0.0,
+      "tn": 38355,
+      "fp": 0,
+      "fn": 3513,
+      "tp": 0,
+      "mean_predicted_score": 0.08323921011083539,
+      "calibration_bias": -0.0006673533744039339,
+      "top_decile_event_rate": 0.13350847862431334,
+      "top_decile_lift": 1.5911565565165815,
+      "extras": {}
+    }
+  },
+  "context": {
+    "test_auc_instalment_to_income_ratio_alone": 0.5152494544816555,
+    "test_auc_logistic_regression_same_inputs": 0.5839553799150319,
+    "v1_champion_test_auc_for_reference": 0.7807
+  },
+  "monotonicity_violations": {
+    "CREDIT_INCOME_RATIO": 0,
+    "ANNUITY_INCOME_RATIO": 0,
+    "EMPLOYED_YEARS": 0
+  },
+  "bands_on_test": [
+    {
+      "band": "LOW",
+      "action": "ACCEPT",
+      "share": 0.4883920894239037,
+      "default_rate": 0.05990805946791862,
+      "upper_exclusive": 0.07950895101473991
+    },
+    {
+      "band": "MEDIUM",
+      "action": "ACCEPT",
+      "share": 0.4281551542944492,
+      "default_rate": 0.1010264420394957,
+      "upper_exclusive": 0.13125151735075677
+    },
+    {
+      "band": "HIGH",
+      "action": "MANUAL_REVIEW",
+      "share": 0.08345275628164708,
+      "default_rate": 0.136519748139668,
+      "upper_exclusive": null
+    }
+  ],
+  "training_feature_range_p0.5_p99.5": {
+    "CREDIT_INCOME_RATIO": [
+      0.489552,
+      15.0
+    ],
+    "ANNUITY_INCOME_RATIO": [
+      0.03632891666666667,
+      0.5599118333333332
+    ],
+    "EMPLOYED_YEARS": [
+      0.2683093771389459,
+      34.371088295687905
+    ]
+  },
+  "disclaimer": "SIMULATED. Trained on the public Home Credit dataset; not validated for any real lender, market or currency."
+}

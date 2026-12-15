@@ -1,6 +1,6 @@
 # Explainability
 
-Generated: `2026-10-04T02:53:16+00:00` | model: `lightgbm` | SHAP sample: 5,000 test applicants
+Generated: `2026-10-23T15:07:14+00:00` | model: `lightgbm` | SHAP sample: 5,000 test applicants
 
 Regenerate with `python scripts/explain_and_fairness.py` (or `make explain`).
 
@@ -39,6 +39,22 @@ Every phrase is a **template attached to a feature**, selected by the sign of th
 | 20 | `POS_ACTIVE_MONTHS` | 0.044618 | +0.001391 |
 
 ![global importance](shap_summary.png)
+
+### Importance by data source
+
+Mean \|SHAP\| summed over **all 229** model inputs (`global_importance_full.csv`), grouped by where each input comes from (`importance_groups.csv`).
+
+| Source | Inputs | Mean \|SHAP\| | Share |
+| --- | ---: | ---: | ---: |
+| application_raw | 114 | 0.7959 | 24.5% |
+| external_scores | 7 | 0.6839 | 21.1% |
+| application_derived | 15 | 0.4288 | 13.2% |
+| history_previous_application | 19 | 0.3783 | 11.7% |
+| history_bureau | 23 | 0.3533 | 10.9% |
+| history_installments_payments | 15 | 0.2995 | 9.2% |
+| history_credit_card_balance | 16 | 0.1462 | 4.5% |
+| history_pos_cash_balance | 11 | 0.1162 | 3.6% |
+| history_bureau_balance | 9 | 0.0409 | 1.3% |
 
 ## 3. Worked local explanations
 

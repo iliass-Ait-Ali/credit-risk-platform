@@ -23,3 +23,24 @@ sensitivity_ratios: [2, 5, 10, 20, 50]
 # How the decline threshold relates to the cost-optimal review threshold.
 # 2.0 means "decline at twice the risk at which we start reviewing".
 decline_multiplier: 2.0
+
+# The served policy has three actions (ACCEPT / MANUAL_REVIEW / DECLINE) but the
+# cost matrix above prices only two. These invented numbers price the review step
+# so the policy that is actually served can be costed (audit item T-1).
+# handling_cost: analyst time per reviewed file, in the same simulated units
+# catch_rate:    share of reviewed payment-difficulty cases the analyst declines
+# clear_rate:    share of reviewed good applicants the analyst approves
+# capacity:      largest share of all applicants the review team can absorb
+review:
+  handling_cost: 0.2
+  catch_rate: 0.5
+  clear_rate: 0.9
+  capacity: 0.20
+
+# Review assumptions explored in the sensitivity table (capacity held fixed).
+review_sensitivity:
+  handling_cost: [0.1, 0.2, 0.5]
+  catch_rate: [0.3, 0.5, 0.7]
+
+# Bootstrap resamples used to put an interval on the cost-optimal threshold.
+threshold_bootstrap_resamples: 300

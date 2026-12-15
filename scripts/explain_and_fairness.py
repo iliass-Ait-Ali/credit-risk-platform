@@ -8,7 +8,8 @@ measures subgroup behaviour under the frozen policy threshold.
     python scripts/explain_and_fairness.py --sample 3000
 
 Outputs:
-    reports/explainability/{global_importance.csv,shap_summary.png,examples.json,report.md}
+    reports/explainability/{global_importance.csv,global_importance_full.csv,
+                            importance_groups.csv,shap_summary.png,examples.json,report.md}
     reports/fairness/{subgroup_metrics.csv,disparity_summary.csv,fairness_report.md}
 """
 
@@ -34,6 +35,7 @@ import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 from credit_risk.config.paths import PATHS  # noqa: E402
 from credit_risk.config.settings import load_experiment_config  # noqa: E402
+from credit_risk.explainability.groups import group_importance  # noqa: E402
 from credit_risk.explainability.reasons import (  # noqa: E402
     SUPPRESSED_FROM_REASONS,
     template_coverage,
@@ -83,7 +85,10 @@ def run(sample: int) -> dict[str, Any]:
     logger.info("explaining %s applicants with SHAP", len(X_sample))
 
     explainer = build_explainer(model.pipeline, X_sample.head(200))
-    importance = explainer.global_importance(X_sample, top_n=30)
+    importance_full = explainer.global_importance(
+        X_sample, top_n=len(explainer.feature_names)
+    )
+    importance = importance_full.head(30)
     shap_matrix = explainer.shap_values(X_sample)
 
     sample_risk = model.predict_risk(X_sample)
@@ -129,6 +134,8 @@ def run(sample: int) -> dict[str, Any]:
         "threshold": threshold,
         "sample_size": int(len(X_sample)),
         "importance": importance.to_dict(orient="records"),
+        "importance_full": importance_full,
+        "importance_groups": group_importance(importance_full),
         "examples": examples,
         "deterministic_reason_codes": deterministic,
         "template_coverage": template_coverage(
@@ -152,6 +159,15 @@ def write_explainability(record: dict[str, Any]) -> list[Path]:
     path = out_dir / "global_importance.csv"
     importance.to_csv(path, index=False)
     written.append(path)
+
+    full_path = out_dir / "global_importance_full.csv"
+    record["importance_full"].to_csv(full_path, index=False)
+    written.append(full_path)
+
+    groups: pd.DataFrame = record["importance_groups"]
+    groups_path = out_dir / "importance_groups.csv"
+    groups.to_csv(groups_path, index=False)
+    written.append(groups_path)
 
     top = importance.head(20).iloc[::-1]
     fig, ax = plt.subplots(figsize=(9, 8))
@@ -214,6 +230,23 @@ def write_explainability(record: dict[str, Any]) -> list[Path]:
     lines += [
         "",
         "![global importance](shap_summary.png)",
+        "",
+        "### Importance by data source",
+        "",
+        f"Mean \\|SHAP\\| summed over **all {len(record['importance_full'])}** model inputs "
+        "(`global_importance_full.csv`), grouped by where each input comes from "
+        "(`importance_groups.csv`).",
+        "",
+        "| Source | Inputs | Mean \\|SHAP\\| | Share |",
+        "| --- | ---: | ---: | ---: |",
+    ]
+    for _, row in groups.iterrows():
+        lines.append(
+            f"| {row['group']} | {row['features']} | {row['mean_abs_shap']:.4f} | "
+            f"{row['share']:.1%} |"
+        )
+
+    lines += [
         "",
         "## 3. Worked local explanations",
         "",

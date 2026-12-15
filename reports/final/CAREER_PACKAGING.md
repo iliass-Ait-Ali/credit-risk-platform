@@ -5,7 +5,8 @@ Every number below is traceable to a committed evidence file (see the executive 
 ## CV bullets (pick 4-5)
 
 - Rebuilt a notebook-only credit-risk study into an end-to-end ML platform on 58.5 M rows (8 relational tables): DuckDB/Parquet data layers, 246 executable data contracts, leakage matrix, calibrated LightGBM scoring (test ROC-AUC 0.771 -> 0.781; calibration bias +0.311 -> -0.0003).
-- Replaced an arbitrary 0.50 decision threshold with a cost-based policy and a published sensitivity analysis (-36% simulated cost), keeping the model and the versioned policy as separate artefacts.
+- Replaced an arbitrary 0.50 decision threshold with a cost-based one (-36% simulated cost for the binary reject rule; bootstrap interval 0.076-0.102), then priced the served accept/review/decline policy including the analyst step, keeping the model and the versioned policy as separate artefacts.
+- Measured the model's dependence on opaque external scores: removing them costs 0.024 AUC (paired 95% CI 0.020-0.029; 5-fold CV 0.025 +/- 0.003), as much as the whole relational-data lift.
 - Shipped a FastAPI service (15 routes), Streamlit dashboard and Postgres audit trail linking every prediction to its model and policy version, with mandatory-reason human review.
 - Built responsible-AI tooling: deterministic reason codes, SHAP, actionable-only counterfactuals, subgroup analysis (5 of 6 attributes flagged by the four-fifths screen, reported rather than hidden) and an independent validation layer that grades itself conservatively ("approved for demonstration only").
 - Engineered delivery: 466 automated tests (81.6% coverage), CI with lint/type/Docker smoke jobs, lockfile-pinned container images, TLS reverse-proxy production stack; found and fixed Postgres/Linux portability defects before release.

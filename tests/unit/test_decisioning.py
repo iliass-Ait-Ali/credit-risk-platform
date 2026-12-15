@@ -17,6 +17,11 @@ from credit_risk.decisioning.policy import (
 )
 from credit_risk.decisioning.threshold import (
     CostMatrix,
+    ReviewAssumptions,
+    band_policy_cost,
+    band_policy_grid,
+    bootstrap_threshold_interval,
+    optimal_band_policy,
     optimal_threshold,
     sensitivity_analysis,
     threshold_sweep,
@@ -220,3 +225,120 @@ class TestSensitivity:
         thresholds = table["optimal_threshold"].to_numpy()
         assert thresholds[0] >= thresholds[-1]
         assert table["recall"].iloc[-1] >= table["recall"].iloc[0]
+
+
+def calibrated_sample(n: int, seed: int) -> tuple[np.ndarray, np.ndarray]:
+    """Scores that are true probabilities, at roughly an 8% base rate."""
+    rng = np.random.default_rng(seed)
+    scores = 1 / (1 + np.exp(-(rng.normal(size=n) - 2.6)))
+    return (rng.random(n) < scores).astype(int), scores
+
+
+class TestReviewAssumptions:
+    def test_review_costs_are_hand_computable(self):
+        review = ReviewAssumptions(handling_cost=0.5, catch_rate=0.5, clear_rate=0.8)
+        costs = CostMatrix(false_negative=10, false_positive=1)
+        assert review.event_cost(costs) == pytest.approx(0.5 + 0.5 * 10)
+        assert review.non_event_cost(costs) == pytest.approx(0.5 + 0.2 * 1)
+
+    @pytest.mark.parametrize(
+        "kwargs, message",
+        [
+            ({"handling_cost": -1, "catch_rate": 0.5, "clear_rate": 0.5}, "non-negative"),
+            ({"handling_cost": 0, "catch_rate": 1.5, "clear_rate": 0.5}, "catch_rate"),
+            ({"handling_cost": 0, "catch_rate": 0.5, "clear_rate": -0.1}, "clear_rate"),
+            ({"handling_cost": 0, "catch_rate": 0.5, "clear_rate": 0.5, "capacity": 0}, "capacity"),
+        ],
+    )
+    def test_invalid_assumptions_are_rejected(self, kwargs, message):
+        with pytest.raises(ValueError, match=message):
+            ReviewAssumptions(**kwargs)
+
+
+class TestBandPolicyCost:
+    """Fixture: scores 0.1, 0.3, 0.6, 0.8 with labels 0, 1, 0, 1."""
+
+    costs = CostMatrix(false_negative=10, false_positive=1)
+    review = ReviewAssumptions(handling_cost=0.5, catch_rate=0.5, clear_rate=0.8)
+
+    def test_cost_of_a_known_policy(self):
+        y, scores = np.array([0, 1, 0, 1]), np.array([0.1, 0.3, 0.6, 0.8])
+        result = band_policy_cost(y, scores, self.costs, self.review, 0.3, 0.7)
+        # accept 0.1 (good, 0); review 0.3 (event, 5.5) and 0.6 (good, 0.7);
+        # decline 0.8 (event, 0)
+        assert result["expected_cost"] == pytest.approx(6.2)
+        assert result["cost_per_applicant"] == pytest.approx(1.55)
+        assert (result["accept_share"], result["review_share"], result["decline_share"]) == (
+            0.25,
+            0.5,
+            0.25,
+        )
+        assert result["accepted_event_rate"] == 0.0
+
+    def test_equal_thresholds_reduce_to_the_binary_rule(self):
+        y, scores = calibrated_sample(5_000, seed=2)
+        for t in (0.05, 0.1, 0.3):
+            band = band_policy_cost(y, scores, self.costs, self.review, t, t)
+            binary = threshold_sweep(y, scores, self.costs, np.array([t])).iloc[0]
+            assert band["review_share"] == 0.0
+            assert band["expected_cost"] == pytest.approx(binary["expected_cost"])
+
+    def test_review_after_decline_is_rejected(self):
+        with pytest.raises(ValueError, match="review <= decline"):
+            band_policy_cost(
+                np.array([0, 1]), np.array([0.1, 0.9]), self.costs, self.review, 0.5, 0.2
+            )
+
+
+class TestOptimalBandPolicy:
+    costs = CostMatrix(false_negative=10, false_positive=1)
+
+    def test_never_worse_than_the_best_binary_rule(self):
+        y, scores = calibrated_sample(20_000, seed=3)
+        review = ReviewAssumptions(handling_cost=0.2, catch_rate=0.5, clear_rate=0.9)
+        best = optimal_band_policy(band_policy_grid(y, scores, self.costs, review))
+        binary = optimal_threshold(threshold_sweep(y, scores, self.costs))
+        assert best["expected_cost"] <= binary["expected_cost"] + 1e-9
+
+    def test_capacity_is_respected(self):
+        y, scores = calibrated_sample(20_000, seed=3)
+        review = ReviewAssumptions(
+            handling_cost=0.2, catch_rate=0.5, clear_rate=0.9, capacity=0.05
+        )
+        best = optimal_band_policy(band_policy_grid(y, scores, self.costs, review))
+        assert best["review_share"] <= 0.05
+
+    def test_useless_review_collapses_to_the_binary_rule(self):
+        y, scores = calibrated_sample(20_000, seed=3)
+        review = ReviewAssumptions(handling_cost=5.0, catch_rate=0.0, clear_rate=0.0)
+        best = optimal_band_policy(band_policy_grid(y, scores, self.costs, review))
+        assert best["review_share"] == 0.0
+
+    def test_matches_the_bayes_thresholds_on_calibrated_scores(self):
+        """With true probabilities the optimal cut-offs have a closed form.
+
+        Review beats accept when h + (1-p)(1-k)FP < p*c*FN, and decline beats
+        review when (1-p)*k*FP - h < p*(1-c)*FN, which for h=0.2, c=0.5, k=0.9,
+        FN=10, FP=1 gives p > 0.3/5.1 and p > 0.7/5.9.
+        """
+        y, scores = calibrated_sample(400_000, seed=5)
+        review = ReviewAssumptions(handling_cost=0.2, catch_rate=0.5, clear_rate=0.9)
+        best = optimal_band_policy(band_policy_grid(y, scores, self.costs, review))
+        assert best["review_threshold"] == pytest.approx(0.3 / 5.1, abs=0.015)
+        assert best["decline_threshold"] == pytest.approx(0.7 / 5.9, abs=0.015)
+
+
+class TestThresholdInterval:
+    def test_interval_brackets_the_bootstrap_median(self):
+        y, scores = calibrated_sample(10_000, seed=7)
+        result = bootstrap_threshold_interval(
+            y, scores, CostMatrix(10, 1), n_resamples=30, seed=1
+        )
+        assert result["ci_low"] <= result["median"] <= result["ci_high"]
+        assert result["near_optimal_low"] <= result["point"] <= result["near_optimal_high"]
+
+    def test_interval_is_deterministic_for_a_seed(self):
+        y, scores = calibrated_sample(5_000, seed=7)
+        first = bootstrap_threshold_interval(y, scores, CostMatrix(10, 1), n_resamples=10)
+        second = bootstrap_threshold_interval(y, scores, CostMatrix(10, 1), n_resamples=10)
+        assert first == second

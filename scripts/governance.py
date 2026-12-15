@@ -102,6 +102,61 @@ def write_audit_evidence() -> None:
     write_evidence(PATHS.reports / "validation" / "audit_summary.json", payload)
 
 
+def ext_dependence_lines(ablation: dict[str, Any]) -> list[str]:
+    """How much of the AUC rests on the opaque EXT_SOURCE scores (audit item E-1)."""
+    rows = {row["feature_set"]: row for row in ablation.get("results", [])}
+    if "no_ext_source" not in rows:
+        return []
+    delta = rows["no_ext_source"]["validation_delta_vs_full"]
+    lines = [
+        "**Dependence on external scores.** Refitting without the "
+        f"{len(ablation['ext_source_inputs'])} `EXT_SOURCE` inputs gives validation ROC-AUC "
+        f"**{rows['no_ext_source']['validation_roc_auc']:.4f}** "
+        f"(Δ {delta['difference']:+.4f}, paired 95% CI [{delta['ci_low']:+.4f}, "
+        f"{delta['ci_high']:+.4f}]).",
+    ]
+    cv = (ablation.get("cross_validation") or {}).get("arms", {}).get("no_ext_source")
+    if cv:
+        lines[0] += (
+            f" Across {ablation['cross_validation']['folds']} CV folds: "
+            f"Δ {cv['delta_vs_full_mean']:+.4f} ± {cv['delta_vs_full_sd']:.4f}."
+        )
+    lines[0] += (
+        " That is the same order as the whole relational-history lift, and these scores "
+        "come from undocumented external sources. See `reports/ablation/`."
+    )
+    return [*lines, ""]
+
+
+def served_policy_lines(
+    threshold: dict[str, Any], three_action: dict[str, Any] | None
+) -> list[str]:
+    """The cost of the three-action policy actually served (audit item T-1)."""
+    lines = [
+        f"- The review threshold is the optimum of a **binary** reject rule "
+        f"({threshold['optimal']['cost_saving_share']:.1%} cheaper than 0.50 for that rule).",
+    ]
+    if three_action:
+        served = three_action["served_policy"]["validation"]
+        best = three_action["best_within_capacity"]["validation"]
+        binary = three_action["binary_rule_validation"]
+        lines.append(
+            "- The served three-action policy, with simulated review assumptions, costs "
+            f"**{served['cost_per_applicant']:.4f}** per applicant on validation, against "
+            f"{binary['cost_per_applicant']:.4f} for the binary rule and "
+            f"{best['cost_per_applicant']:.4f} for the best threshold pair within review "
+            f"capacity (review {best['review_threshold']:.3f}, decline "
+            f"{best['decline_threshold']:.3f}; reported, not served)."
+        )
+    interval = threshold.get("threshold_interval")
+    if interval:
+        lines.append(
+            f"- Bootstrap 95% interval for the binary optimum: "
+            f"[{interval['ci_low']:.3f}, {interval['ci_high']:.3f}]."
+        )
+    return lines
+
+
 def build_model_card() -> str:
     benchmark = read_json("reports/models/benchmark.json")
     calibration = read_json("reports/calibration/calibration.json")
@@ -119,6 +174,8 @@ def build_model_card() -> str:
     calibrated_test = calibration["test"][method]
     policy = threshold["policy"]
     v0_auc = baseline["champion"]["reports"]["test"]["roc_auc"]
+    ablation = read_json("reports/ablation/ablation.json")
+    three_action = threshold.get("three_action_policy")
 
     flagged = [
         row["attribute"]
@@ -188,6 +245,7 @@ def build_model_card() -> str:
             f"gains **{test['roc_auc'] - v0_auc:+.6f}**, almost entirely from the relational "
             "history features V0 never opened.",
             "",
+            *ext_dependence_lines(ablation),
             "## Calibration",
             "",
             f"- Method selected: **{method}**, chosen on out-of-fold validation log-loss.",
@@ -206,8 +264,9 @@ def build_model_card() -> str:
             f"- Review threshold: **{policy['review_threshold']:.4f}**, chosen by "
             "expected-cost minimisation on validation.",
             f"- Decline threshold: **{policy['decline_threshold']:.4f}**.",
-            f"- Simulated cost assumption: a missed default costs "
+            f"- Simulated cost assumption: a missed payment-difficulty event costs "
             f"**{threshold['costs']['ratio_fn_to_fp']:.0f}x** a lost good customer.",
+            *served_policy_lines(threshold, three_action),
             "",
             "The cost matrix is **invented and configurable**. The threshold is therefore a "
             "demonstration of method, not a business recommendation; the sensitivity of the "

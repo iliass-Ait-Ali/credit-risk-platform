@@ -99,6 +99,12 @@ data/demo/*
 !data/demo/README.md
 !data/demo/synthetic_applicants.json
 
+# Freddie Mac licensed data and every local derivative stay out of Git.
+data/freddie/raw/
+data/freddie/extracted/
+data/freddie/interim/
+data/freddie/processed/
+
 # Frozen V0 model binaries are not part of the supported release.
 models/*.pkl
 models/*.joblib
@@ -115,6 +121,10 @@ artifacts/models/*
 artifacts/policy/*
 !artifacts/policy/policy-v1.json
 !artifacts/runtime_manifest.json
+!artifacts/application_model/
+artifacts/application_model/*
+!artifacts/application_model/application_form_lgbm.joblib
+!artifacts/application_model/manifest.json
 
 # Local training/tracking state and generated audit databases.
 mlruns/
@@ -149,3 +159,7 @@ Thumbs.db
 
 # Production secrets
 .env.production
+
+# CrediFlow portal front end (rebuilt by `make portal-build`)
+frontend/node_modules/
+frontend/dist/

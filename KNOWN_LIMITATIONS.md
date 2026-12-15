@@ -35,7 +35,10 @@ Last updated: 2026-08-19.
 - **`EXT_SOURCE_1/2/3` are opaque.** The three strongest predictors are undocumented external
   scores. Their construction is unknown, so their availability at scoring time, their own
   fairness properties, and their stability cannot be audited. This is a material explainability
-  gap that no amount of SHAP fixes.
+  gap that no amount of SHAP fixes. The dependence is measured (`reports/ablation/ablation.md`):
+  without the 7 EXT_SOURCE inputs, validation AUC falls by 0.0242 (paired 95% CI 0.0197–0.0290;
+  5-fold CV 0.0251 ± 0.0026), and those 7 of 229 inputs carry 21% of total mean |SHAP|
+  (`reports/explainability/importance_groups.csv`).
 - **`DAYS_EMPLOYED` sentinel.** 365,243 is a placeholder, not a value; it occupies **18.01%**
   of applications (measured, `reports/data/bronze_report.md`). V0 replaced it with a median
   computed on the full table; V2 treats it as an explicit sentinel.
@@ -179,3 +182,41 @@ Each of these was discovered by a test or a validator during construction, not a
 | `/ready` answered 200 while not ready, so the container healthcheck could never fail | 503 when not ready | `tests/e2e/test_api.py::TestReadinessStatusCode` |
 | Fresh `uv.lock` (pandas 3) silently stopped detecting text columns | `is_text_dtype` helper replaces `dtype == object` | `src/credit_risk/utils/dtypes.py` |
 | Container installed unpinned dependencies | Dockerfile runs `uv sync --frozen`; image reports pandas 3.0.6 / scikit-learn 1.9.1 / lightgbm 4.7.0, identical to the tested environment | `Dockerfile`, `uv.lock` |
+
+## 8. Limitations of the CrediFlow customer portal
+
+The portal (`frontend/`, `api/portal*.py`, `src/credit_risk/lending/`) is a working
+**demonstration**, not a lending product. Found while building it:
+
+- **The V1 champion cannot serve a consumer form.** Given only the fields the form collects
+  (most of its 234 inputs null: bureau history, external scores, housing attributes), it scored *every* profile at 2-6% risk and
+  returned ACCEPT - including a 5,000 MAD/month earner asking 400,000 MAD, whose instalment
+  exceeds their income - and its top "reasons" were artefacts of missing data
+  (`DAYS_REGISTRATION raises the score`). It is therefore not used by the portal.
+- **The form-only model is weak, on purpose reported as such.** Trained on the same Home
+  Credit Cash-loan split from five scale-free inputs, held-out test ROC-AUC is **0.605**
+  (V1 champion: 0.781). Instalment-to-income alone gives 0.515; logistic regression on the same
+  inputs 0.584. Employment length carries ~80% of its gain. It ranks risk modestly (observed
+  default 6.0% / 10.1% / 13.7% in its three bands against 8.3% overall) and nothing more.
+- **So the model never declines.** Declines come only from written, checkable rules
+  (`lending/policy.py`: instalment <= 40% of assessed income, term and employment limits). The
+  model prices the lower 92% and routes the riskiest 8% to a person.
+- **A tempting feature was removed because it measured the lender, not the borrower.**
+  `CREDIT_TERM` (instalment / credit) carried 71% of an earlier model's gain and gave an AUC of
+  0.686, but it encodes Home Credit's own product and pricing tiers: predicted risk halved
+  between a 36- and a 48-month term. For a customer who simply picks a term it is meaningless.
+- **Units are an assumption.** The Home Credit release does not state whether income is monthly
+  or annual or in which currency. The ratios behave as if income and instalment are both
+  per-month (median instalment-to-income 0.18, median term ~20 months), and the portal feeds
+  them that way. MAD-denominated Moroccan consumer loans are out of the training distribution.
+- **No bureau, no identity, no money.** No credit-bureau lookup, KYC, payment rail or e-signature
+  exists. "Disbursed", "paid" and "signed" are labels in a database. The pricing card
+  (9.5 / 10.5 / 12.5%) and every policy threshold are invented product assumptions.
+- **Marital status and dependants are collected but unused** in any decision, deliberately; age
+  only bounds the maximum term. The national ID is never stored (last three characters only).
+- **The review queue has no UI.** Manual review is resolved through `/v1/admin/...`, guarded by a
+  shared key from the environment (`CREDIFLOW_ADMIN_KEY`), and is disabled when it is unset.
+- **Sessions are server-side cookies with no rate limiting beyond a per-account lockout** (5
+  failures, 15 minutes). There is no password reset, e-mail verification or MFA.
+- **Browser coverage is manual.** The journey was driven end to end in Edge through the DevTools
+  protocol (desktop and phone width); there is no automated browser test in CI.

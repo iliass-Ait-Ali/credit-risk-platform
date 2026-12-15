@@ -19,13 +19,21 @@ honest limitations. The full executive report is included:
 | Source tables used | 1 of 8 | **8 of 8** (58.5 M rows) |
 | Test ROC-AUC | 0.7711 | **0.7807** |
 | Calibration bias (mean score − event rate) | +0.311 (score called a "probability") | **−0.0003** |
-| Decision threshold | 0.50 (library default) | **0.097** (simulated expected-cost minimum, −36% simulated cost) |
+| Decision threshold | 0.50 (library default) | **0.097** (simulated expected-cost minimum of a binary reject rule, −36% simulated cost for that rule; 95% bootstrap interval 0.076–0.102) |
 | Reusable scoring path | none | persisted pipeline that scores a raw applicant |
 | Automated tests | 0 | **466**, 81.6% coverage on the CI lane |
 | Leakage analysis | none | 108 features assessed, 1 rejected on measured evidence |
 
 The gain comes almost entirely from using the relational history the original project never
 opened (+0.026 validation AUC over the application table alone), not from a better algorithm.
+
+**Dependencies, measured.** Removing the three opaque external scores (`EXT_SOURCE_1/2/3` and
+the four inputs derived from them) costs **−0.024 validation AUC** (paired 95% CI −0.029 to
+−0.020; 5-fold CV −0.025 ± 0.003) — as much as the whole relational-history lift. Those 7 of 229
+inputs carry 21% of the model's total SHAP importance. The three-action policy actually served
+(accept / review / decline) is costed separately from the binary rule behind the −36%: under
+simulated review assumptions it costs 0.520 per applicant against 0.495 for the binary rule and
+0.476 for the best threshold pair within review capacity.
 
 ## What was built
 

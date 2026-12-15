@@ -22,6 +22,7 @@ from sqlalchemy import create_engine, func, select
 from sqlalchemy.engine import Engine
 from sqlalchemy.orm import Session, sessionmaker
 
+from database import portal_models  # noqa: F401  (registers the portal tables on Base)
 from database.models import (
     Base,
     ExplanationEvent,

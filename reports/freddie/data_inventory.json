@@ -1,0 +1,17 @@
+{
+  "status": "awaiting_official_authenticated_download",
+  "dataset": "Freddie Mac Single-Family Loan-Level Dataset",
+  "proposed_release": "47 (July 2026)",
+  "raw_directory": "data/freddie/raw/",
+  "files_present": [],
+  "observed_schema": null,
+  "row_counts": null,
+  "missingness": null,
+  "date_coverage": null,
+  "unique_loan_counts": null,
+  "duplicate_checks": null,
+  "key_relationships": null,
+  "malformed_records": null,
+  "categorical_cardinalities": null,
+  "reason": "Clarity registration and sign-in are required; no Freddie Mac loan-level files were present locally."
+}

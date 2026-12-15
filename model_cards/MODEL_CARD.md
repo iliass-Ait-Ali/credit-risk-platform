@@ -1,6 +1,6 @@
 # Model Card - Credit Risk Payment-Difficulty Model
 
-_Generated from evidence files on 2026-10-05. Every number here is read from a committed artefact; none is typed by hand._
+_Generated from evidence files on 2026-10-23. Every number here is read from a committed artefact; none is typed by hand._
 
 ## Model details
 
@@ -45,6 +45,8 @@ There is no LGD, no EAD and no exposure at risk in this dataset, so no expected-
 
 Legacy V0 champion, same task: test ROC-AUC **0.771109**. The V2 model gains **+0.009613**, almost entirely from the relational history features V0 never opened.
 
+**Dependence on external scores.** Refitting without the 7 `EXT_SOURCE` inputs gives validation ROC-AUC **0.7583** (Δ -0.0242, paired 95% CI [-0.0290, -0.0197]). Across 5 CV folds: Δ -0.0251 ± 0.0026. That is the same order as the whole relational-history lift, and these scores come from undocumented external sources. See `reports/ablation/`.
+
 ## Calibration
 
 - Method selected: **identity**, chosen on out-of-fold validation log-loss.
@@ -57,7 +59,10 @@ The model is fitted without class weighting precisely so that its output is a pr
 
 - Review threshold: **0.0970**, chosen by expected-cost minimisation on validation.
 - Decline threshold: **0.1940**.
-- Simulated cost assumption: a missed default costs **10x** a lost good customer.
+- Simulated cost assumption: a missed payment-difficulty event costs **10x** a lost good customer.
+- The review threshold is the optimum of a **binary** reject rule (36.3% cheaper than 0.50 for that rule).
+- The served three-action policy, with simulated review assumptions, costs **0.5196** per applicant on validation, against 0.4951 for the binary rule and 0.4760 for the best threshold pair within review capacity (review 0.059, decline 0.109; reported, not served).
+- Bootstrap 95% interval for the binary optimum: [0.076, 0.102].
 
 The cost matrix is **invented and configurable**. The threshold is therefore a demonstration of method, not a business recommendation; the sensitivity of the answer to that assumption is published in `reports/decisioning/`.
 

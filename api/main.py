@@ -63,6 +63,12 @@ async def lifespan(app: FastAPI):
     except Exception as error:  # noqa: BLE001 - reported through /ready
         STATE["error"] = str(error)
         logger.error("startup: artefacts unavailable: %s", error)
+    try:
+        from api.portal import ensure_schema
+
+        ensure_schema()
+    except Exception as error:  # noqa: BLE001 - the portal degrades, scoring keeps working
+        logger.error("startup: portal schema unavailable: %s", error)
     yield
     STATE.clear()
 
@@ -355,3 +361,18 @@ async def monitoring_summary() -> dict[str, Any]:
         "measured on held-out or deliberately perturbed data."
     )
     return record
+
+
+# --- CrediFlow customer portal -------------------------------------------------
+# The portal API lives in its own module; the built front end (if present) is served
+# from the same process so one container runs the whole product. The static mount
+# must stay LAST: a mount at "/" would otherwise shadow routes declared after it.
+from api.portal import router as portal_router  # noqa: E402
+
+app.include_router(portal_router)
+
+_PORTAL_UI = Path(__file__).resolve().parents[1] / "frontend" / "dist"
+if _PORTAL_UI.is_dir():
+    from fastapi.staticfiles import StaticFiles
+
+    app.mount("/", StaticFiles(directory=_PORTAL_UI, html=True), name="portal-ui")

@@ -1,0 +1,152 @@
+{
+  "source": "Freddie Mac Credit Risk Transfer loan-level release",
+  "archive_name": "fre-crt-2025-06-2026-01.zip",
+  "archive_sha256": "8224981295d65ad0b459ef91885598786044828db0f4dad9fbb879071c72086b",
+  "archive_members": 1048,
+  "files_by_kind": {
+    "lld": 1041,
+    "agg_zipcode": 5,
+    "lld_eu": 2
+  },
+  "files_scanned": 1048,
+  "extraction_verified_against_archive": true,
+  "columns": 90,
+  "main_layout": {
+    "files": 953,
+    "deals": 125,
+    "rows": 99498350,
+    "pipes_per_row": 89,
+    "malformed_rows": 0
+  },
+  "legacy_layout": {
+    "files": 48,
+    "deals": [
+      "15SC01",
+      "15SC02",
+      "16SC01",
+      "16SC02",
+      "17SC01",
+      "17SC02"
+    ],
+    "record_bytes": 800,
+    "loan_records": 44744,
+    "parsed": false,
+    "why_not_parsed": "record-typed 800-byte layout (header / loan / performance / trailer)"
+  },
+  "spi_layout": {
+    "files": 40,
+    "deals": [
+      "17SPI1",
+      "18SPI1",
+      "18SPI2",
+      "18SPI3",
+      "18SPI4"
+    ],
+    "columns": 118,
+    "loan_rows": 571712,
+    "parsed": false,
+    "why_not_parsed": "118 columns in a different order from the 90-column layout"
+  },
+  "other_files": {
+    "count": 7,
+    "files": {
+      "25DNA3_20250801_agg_zipcode.txt": {
+        "kind": "agg_zipcode",
+        "rows": 2133,
+        "bytes": 50269
+      },
+      "25DNA3_20250801_lld_eu.txt": {
+        "kind": "lld_eu",
+        "rows": 58669,
+        "bytes": 33292220
+      },
+      "25SPH4_20250701_agg_zipcode.txt": {
+        "kind": "agg_zipcode",
+        "rows": 755,
+        "bytes": 17258
+      },
+      "25SPL2_20251001_agg_zipcode.txt": {
+        "kind": "agg_zipcode",
+        "rows": 785,
+        "bytes": 17985
+      },
+      "26DNA1_20260101_agg_zipcode.txt": {
+        "kind": "agg_zipcode",
+        "rows": 2395,
+        "bytes": 56607
+      },
+      "26DNA1_20260101_lld_eu.txt": {
+        "kind": "lld_eu",
+        "rows": 64434,
+        "bytes": 36664390
+      },
+      "26SPH1_20260101_agg_zipcode.txt": {
+        "kind": "agg_zipcode",
+        "rows": 778,
+        "bytes": 17851
+      }
+    }
+  },
+  "total_text_bytes_converted": 34593901912,
+  "total_parquet_bytes": 3283449246,
+  "months": {
+    "202506": {
+      "files": 118,
+      "deals": 118,
+      "rows": 12582365,
+      "text_bytes": 4371048852,
+      "parquet_bytes": 414809539
+    },
+    "202507": {
+      "files": 119,
+      "deals": 119,
+      "rows": 12499352,
+      "text_bytes": 4343575032,
+      "parquet_bytes": 412582880
+    },
+    "202508": {
+      "files": 119,
+      "deals": 119,
+      "rows": 12532198,
+      "text_bytes": 4354965895,
+      "parquet_bytes": 413825691
+    },
+    "202509": {
+      "files": 119,
+      "deals": 119,
+      "rows": 12499352,
+      "text_bytes": 4344079240,
+      "parquet_bytes": 413099540
+    },
+    "202510": {
+      "files": 121,
+      "deals": 121,
+      "rows": 12585583,
+      "text_bytes": 4375165434,
+      "parquet_bytes": 415295713
+    },
+    "202511": {
+      "files": 119,
+      "deals": 119,
+      "rows": 12306266,
+      "text_bytes": 4281636891,
+      "parquet_bytes": 405373576
+    },
+    "202512": {
+      "files": 118,
+      "deals": 118,
+      "rows": 12201025,
+      "text_bytes": 4245787851,
+      "parquet_bytes": 402498090
+    },
+    "202601": {
+      "files": 120,
+      "deals": 120,
+      "rows": 12292209,
+      "text_bytes": 4277642717,
+      "parquet_bytes": 405964217
+    }
+  },
+  "seconds": 1838.2,
+  "note": "Aggregate summary only. Loan-level Parquet stays in data/freddie/interim (git-ignored)."
+}
